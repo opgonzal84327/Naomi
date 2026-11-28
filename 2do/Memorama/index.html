@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>✨ Memorama Mágico ✨</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decorations" aria-hidden="true">
+    <span>✨</span><span>🦄</span><span>⭐</span><span>🌈</span><span>☁️</span><span>💖</span>
+  </div>
+
+  <div class="app-container">
+    <!-- CABECERA -->
+    <header class="app-header">
+      <h1 class="logo" onclick="goHome()">✨ Memorama Mágico ✨</h1>
+      <div class="voice-controls" title="Velocidad de lectura">
+        <span>🔊 Voz:</span>
+        <select id="voice-speed">
+          <option value="0.65">🐢 Lento</option>
+          <option value="0.95" selected>🐇 Normal</option>
+          <option value="1.2">⚡ Rápido</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- PANTALLA 1: INICIO / PERFIL -->
+    <section id="screen-home" class="screen active">
+      <div class="card-panel">
+        <h2>¡Hola! Elige tu personaje</h2>
+        <div class="avatar-picker" id="avatar-picker">
+          <button type="button" class="avatar-btn selected" data-avatar="🦄">🦄</button>
+          <button type="button" class="avatar-btn" data-avatar="🐱">🐱</button>
+          <button type="button" class="avatar-btn" data-avatar="🧚‍♀️">🧚‍♀️</button>
+          <button type="button" class="avatar-btn" data-avatar="🦊">🦊</button>
+          <button type="button" class="avatar-btn" data-avatar="🐼">🐼</button>
+          <button type="button" class="avatar-btn" data-avatar="🚀">🚀</button>
+        </div>
+
+        <div class="form-group">
+          <label for="player-name">Tu nombre:</label>
+          <input type="text" id="player-name" placeholder="Escribe tu nombre..." maxlength="15" />
+        </div>
+
+        <div class="menu-buttons">
+          <button class="btn btn-primary btn-lg" onclick="showCreateOnline()">🌐 Crear Sala en Línea</button>
+          <div class="join-box">
+            <input type="text" id="room-code-input" placeholder="CÓDIGO (4 letras)" maxlength="4" />
+            <button class="btn btn-secondary" onclick="joinOnlineRoom()">Entrar</button>
+          </div>
+          <button class="btn btn-accent" onclick="showCreateLocal()">📱 Jugar en este dispositivo</button>
+          <button class="btn btn-outline" onclick="openDeckCreator()">🎨 Taller de Mazos (Crear tema)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CONFIGURAR PARTIDA (ONLINE O LOCAL) -->
+    <section id="screen-setup" class="screen">
+      <div class="card-panel">
+        <h2 id="setup-title">Configurar Partida</h2>
+
+        <div class="form-group">
+          <label for="deck-select">Elige el tema para practicar:</label>
+          <select id="deck-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="pairs-select">Cantidad de pares:</label>
+          <select id="pairs-select">
+            <option value="6">🌟 Fácil (6 pares - 12 cartas)</option>
+            <option value="8" selected>🌈 Medio (8 pares - 16 cartas)</option>
+            <option value="12">🚀 Reto (12 pares - 24 cartas)</option>
+            <option value="all">👑 Mazo Completo (todas las palabras)</option>
+          </select>
+        </div>
+
+        <!-- Solo visible en modo local -->
+        <div id="local-players-setup" class="form-group hidden">
+          <label>¿Quiénes juegan en este dispositivo?</label>
+          <div id="local-players-list">
+            <div class="local-player-row">
+              <span>Jugador 1:</span>
+              <input type="text" class="local-name" value="Jugador 1" maxlength="15" />
+              <select class="local-avatar">
+                <option value="🦄">🦄</option><option value="🐱">🐱</option>
+                <option value="🧚‍♀️">🧚‍♀️</option><option value="🦊">🦊</option>
+                <option value="🐼">🐼</option><option value="🚀">🚀</option>
+              </select>
+            </div>
+            <div class="local-player-row">
+              <span>Jugador 2:</span>
+              <input type="text" class="local-name" value="Jugador 2" maxlength="15" />
+              <select class="local-avatar">
+                <option value="🐱" selected>🐱</option><option value="🦄">🦄</option>
+                <option value="🧚‍♀️">🧚‍♀️</option><option value="🦊">🦊</option>
+                <option value="🐼">🐼</option><option value="🚀">🚀</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="addLocalPlayerInput()">+ Agregar otro jugador (máx. 4)</button>
+        </div>
+
+        <div class="row-actions">
+          <button class="btn btn-outline" onclick="goHome()">⬅️ Volver</button>
+          <button class="btn btn-primary" id="btn-start-setup" onclick="confirmSetup()">¡Continuar! ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: SALA DE ESPERA ONLINE -->
+    <section id="screen-lobby" class="screen">
+      <div class="card-panel">
+        <h2>Sala Mágica en Línea</h2>
+        <p class="subtitle">Comparte este código para que se unan (1 a 4 jugadores):</p>
+        <div class="room-code-display">
+          <span id="lobby-code">----</span>
+          <button class="btn btn-sm btn-secondary" onclick="copyRoomCode()">📋 Copiar</button>
+        </div>
+
+        <div class="lobby-info">
+          <span id="lobby-deck-name">Tema: ...</span> • <span id="lobby-pairs-count">8 pares</span>
+        </div>
+
+        <div class="players-waiting" id="lobby-players-list"></div>
+
+        <div class="row-actions">
+          <button class="btn btn-outline" onclick="leaveRoom()">Salir de sala</button>
+          <button class="btn btn-primary hidden" id="btn-host-start" onclick="startOnlineGame()">¡Empezar Partida! 🚀</button>
+        </div>
+        <p id="waiting-host-msg" class="hint-text hidden">Esperando a que el anfitrión inicie la partida...</p>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: TABLERO DE JUEGO -->
+    <section id="screen-game" class="screen">
+      <div class="game-top-bar">
+        <div class="scoreboard" id="scoreboard"></div>
+        <div class="turn-banner" id="turn-banner">Turno de...</div>
+        <button class="btn btn-sm btn-outline" onclick="leaveRoom()">Salir</button>
+      </div>
+
+      <div class="board-grid" id="board-grid"></div>
+    </section>
+
+    <!-- PANTALLA 5: TALLER DE MAZOS PERSONALIZADOS -->
+    <section id="screen-creator" class="screen">
+      <div class="card-panel">
+        <h2>🎨 Taller de Mazos</h2>
+        <p class="subtitle">Crea tus propios temas con palabras, emojis o fotos. ¡Se guardan en la nube!</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="custom-deck-title">Nombre del mazo:</label>
+            <input type="text" id="custom-deck-title" placeholder="Ej. Inglés Unidad 3" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="custom-deck-lang">Idioma de lectura:</label>
+            <select id="custom-deck-lang">
+              <option value="en-US">🇺🇸 Inglés (US)</option>
+              <option value="es-MX">🇲🇽 Español</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="custom-pairs-container" class="custom-pairs-list"></div>
+
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addCustomPairRow()">+ Agregar otro par</button>
+
+        <div class="row-actions" style="margin-top: 1.5rem;">
+          <button class="btn btn-outline" onclick="goHome()">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveCustomDeck()">💾 Guardar Mazo en la Nube</button>
+        </div>
+
+        <hr class="divider" />
+        <h3>Mazos guardados en la nube</h3>
+        <div id="saved-custom-decks-list" class="saved-decks-list"></div>
+      </div>
+    </section>
+
+    <!-- MODAL DE VICTORIA Y REVANCHA -->
+    <div id="victory-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="trophy-anim">🏆✨</div>
+        <h2 id="victory-title">¡Felicidades!</h2>
+        <div id="victory-ranking" class="victory-ranking"></div>
+        <div class="row-actions">
+          <button class="btn btn-outline" onclick="leaveRoom()">Cambiar tema / Salir</button>
+          <button class="btn btn-primary" id="btn-play-again" onclick="playAgain()">🔄 ¡Jugar de nuevo!</button>
+        </div>
+        <p id="rematch-wait-msg" class="hint-text hidden">Esperando si el anfitrión inicia otra ronda...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat para funcionar directo sin compiladores) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <!-- Archivos del juego -->
+  <script src="decks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

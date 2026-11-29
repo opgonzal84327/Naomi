@@ -178,6 +178,17 @@
         <hr class="divider" />
         <h3>Mazos guardados en la nube</h3>
         <div id="saved-custom-decks-list" class="saved-decks-list"></div>
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <button type="button" class="btn btn-sm btn-outline" id="btn-admin-login" onclick="toggleAdminMode()">🔒 Soy el Administrador</button>
+        </div>
+
+        <div id="admin-panel" class="hidden" style="margin-top: 1.5rem;">
+          <hr class="divider" />
+          <h3>🛡️ Buzón de Mazos Pendientes</h3>
+          <p class="subtitle">Revisa, edita o aprueba los mazos enviados por otros papás:</p>
+          <div id="pending-decks-list" class="saved-decks-list"></div>
+        </div>
+
       </div>
     </section>
 

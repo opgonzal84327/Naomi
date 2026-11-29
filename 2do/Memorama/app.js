@@ -763,7 +763,6 @@ function toggleSideInputs(selectEl) {
   }
 }
 
-// Comprime imágenes subidas desde cel/compu para guardarlas ligeras en Firebase
 function handleImageUpload(fileInput) {
   const file = fileInput.files[0];
   if (!file) return;
@@ -788,6 +787,33 @@ function handleImageUpload(fileInput) {
   reader.readAsDataURL(file);
 }
 
+const ADMIN_PASS = "papa2026"; // <-- Cambia esta contraseña por la tuya
+state.isAdmin = false;
+state.pendingDecks = {};
+
+function toggleAdminMode() {
+  if (state.isAdmin) {
+    state.isAdmin = false;
+    document.getElementById("admin-panel").classList.add("hidden");
+    document.getElementById("btn-admin-login").textContent = "🔒 Soy el Administrador";
+    renderSavedCustomDecks();
+    return;
+  }
+
+  const pass = prompt("Ingresa la contraseña de Administrador:");
+  if (pass !== ADMIN_PASS) return alert("Contraseña incorrecta.");
+
+  state.isAdmin = true;
+  document.getElementById("admin-panel").classList.remove("hidden");
+  document.getElementById("btn-admin-login").textContent = "🔓 Salir de Modo Admin";
+  renderSavedCustomDecks();
+
+  db.ref("pendingDecks").on("value", snap => {
+    state.pendingDecks = snap.val() || {};
+    renderPendingDecks();
+  });
+}
+
 function saveCustomDeck() {
   const title = document.getElementById("custom-deck-title").value.trim();
   const lang = document.getElementById("custom-deck-lang").value;
@@ -798,22 +824,33 @@ function saveCustomDeck() {
 
   pairCards.forEach(card => {
     const boxes = card.querySelectorAll(".side-box");
-    const sideA = extractSideData(boxes[0]);
-    const sideB = extractSideData(boxes[1]);
+    const sideA = extractSideData(boxes);
+    const sideB = extractSideData(boxes);
     if (sideA && sideB) pairs.push({ a: sideA, b: sideB });
   });
 
-  if (pairs.length < 3) return alert("Agrega al menos 3 pares completos para guardar el mazo.");
+  if (pairs.length < 3) return alert("Agrega al menos 3 pares completos.");
+  if (pairs.length > 35) return alert("El máximo permitido por mazo es de 35 pares.");
 
   const id = "custom_" + Date.now();
-  db.ref("customDecks/" + id).set({
+  const deckData = {
     id,
     title: `⭐ ${title}`,
-    category: "Personalizado",
+    category: "Comunidad",
     lang,
+    createdAt: Date.now(),
     pairs
-  }).then(() => {
-    alert("¡Mazo guardado en la nube con éxito! ✨");
+  };
+
+  // Si tú estás en modo Admin, se publica directo; si es otro papá, va a revisión
+  const targetRef = state.isAdmin ? "customDecks/" + id : "pendingDecks/" + id;
+
+  db.ref(targetRef).set(deckData).then(() => {
+    alert(
+      state.isAdmin
+        ? "¡Mazo publicado directamente en la lista! ✨"
+        : "¡Gracias! Tu mazo fue enviado a revisión y aparecerá en cuanto el administrador lo apruebe. 🌟"
+    );
     goHome();
   });
 }
@@ -833,24 +870,100 @@ function renderSavedCustomDecks() {
   const decks = Object.values(state.customDecks);
 
   if (decks.length === 0) {
-    list.innerHTML = `<p class="hint-text">Aún no hay mazos personalizados guardados.</p>`;
+    list.innerHTML = `<p class="hint-text">Aún no hay mazos de la comunidad publicados.</p>`;
     return;
   }
 
   decks.forEach(d => {
     const item = document.createElement("div");
     item.className = "saved-deck-item";
-    item.innerHTML = `
-      <span>${d.title} (${d.pairs.length} pares)</span>
-      <button type="button" class="btn btn-sm btn-outline" onclick="deleteCustomDeck('${d.id}')">🗑️ Borrar</button>
-    `;
+    const deleteBtn = state.isAdmin
+      ? `<button type="button" class="btn btn-sm btn-outline" onclick="deleteCustomDeck('${d.id}')">🗑️ Borrar</button>`
+      : "";
+    item.innerHTML = `<span>${d.title} (${d.pairs.length} pares)</span>${deleteBtn}`;
     list.appendChild(item);
   });
 }
 
-function deleteCustomDeck(id) {
-  if (confirm("¿Seguro que quieres eliminar este mazo?")) {
-    db.ref("customDecks/" + id).remove();
+function renderPendingDecks() {
+  const list = document.getElementById("pending-decks-list");
+  if (!list) return;
+  list.innerHTML = "";
+  const decks = Object.values(state.pendingDecks);
+
+  if (decks.length === 0) {
+    list.innerHTML = `<p class="hint-text">No hay mazos pendientes por revisar. 🎉</p>`;
+    return;
+  }
+
+  decks.forEach(d => {
+    const card = document.createElement("div");
+    card.className = "custom-pair-card";
+    const previewItems = d.pairs
+      .map((p, idx) => `<li><strong>#${idx + 1}:</strong> ${p.a.value} ↔️ ${p.b.type === "image" ? "[Imagen]" : p.b.value}</li>`)
+      .join("");
+
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>${d.title} (${d.lang})</strong>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="loadPendingToEdit('${d.id}')">✏️ Editar</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="approvePendingDeck('${d.id}')">✅ Aprobar</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="rejectPendingDeck('${d.id}')">🗑️ Rechazar</button>
+        </div>
+      </div>
+      <ul style="margin-top:8px; padding-left:18px; font-size:0.9rem;">${previewItems}</ul>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function loadPendingToEdit(id) {
+  const d = state.pendingDecks[id];
+  if (!d) return;
+
+  document.getElementById("custom-deck-title").value = d.title.replace(/^⭐\s*/, "");
+  document.getElementById("custom-deck-lang").value = d.lang || "en-US";
+
+  const container = document.getElementById("custom-pairs-container");
+  container.innerHTML = "";
+
+  d.pairs.forEach(pair => {
+    addCustomPairRow();
+    const lastCard = container.lastElementChild;
+    const boxes = lastCard.querySelectorAll(".side-box");
+
+    [pair.a, pair.b].forEach((side, i) => {
+      const select = boxes[i].querySelector(".side-type");
+      const valInput = boxes[i].querySelector(".side-val");
+      select.value = side.type;
+      toggleSideInputs(select);
+      valInput.value = side.value;
+    });
+  });
+
+  // Borra el borrador viejo de pendientes para que al guardar quede la versión editada
+  db.ref("pendingDecks/" + id).remove();
+  alert("Mazo cargado arriba para editar. Cuando termines, dale a Guardar para publicarlo.");
+}
+
+function approvePendingDeck(id) {
+  const d = state.pendingDecks[id];
+  if (!d) return;
+  db.ref("customDecks/" + id).set(d).then(() => {
+    db.ref("pendingDecks/" + id).remove();
+    alert("¡Mazo aprobado y publicado! ✨");
+  });
+}
+
+function rejectPendingDeck(id) {
+  if (confirm("¿Rechazar y eliminar este mazo pendiente?")) {
+    db.ref("pendingDecks/" + id).remove();
   }
 }
 
+function deleteCustomDeck(id) {
+  if (confirm("¿Seguro que quieres eliminar este mazo publicado?")) {
+    db.ref("customDecks/" + id).remove();
+  }
+}

@@ -22,8 +22,8 @@ const TEMAS = {
       { id: "f8", frontText: "Pineapple", boardText: "Pineapple", emoji: "🍍", img: "", required: true },
 
       // --- 38 EXTRAS (TU VOCABULARIO + FRUTAS/VERDURAS CON EMOJIS 100% ÚNICOS) ---
-      { id: "x1", frontText: "Bowl", boardText: "Bowl", emoji: "🥣", img: "imagenes/soup.webp" },
-      { id: "x2", frontText: "Fork", boardText: "Fork", emoji: "🍴", img: "imagenes/bowl.webp" },
+      { id: "x1", frontText: "Bowl", boardText: "Bowl", emoji: "🥣", img: "imagenes/bowl.webp" },
+      { id: "x2", frontText: "Fork", boardText: "Fork", emoji: "🍴", img: "imagenes/fork.webp" },
       { id: "x3", frontText: "Glass", boardText: "Glass", emoji: "🥛", img: "imagenes/glass.webp" },
       { id: "x4", frontText: "Knife", boardText: "Knife", emoji: "🔪", img: "" },
       { id: "x5", frontText: "Plate", boardText: "Plate", emoji: "🍽️", img: "imagenes/plate.webp" },

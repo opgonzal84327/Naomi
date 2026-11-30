@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🖼️ Estudio de Imágenes - Memorama Mágico</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ec4899; --secondary: #8b5cf6; --accent: #06b6d4;
+      --bg: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 50%, #e0f2fe 100%);
+      --text: #3b2d54; --muted: #7c6f96;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: rgba(255,255,255,0.95); border-radius: 24px; padding: 24px; box-shadow: 0 12px 30px rgba(139,92,246,0.15); border: 3px solid #fff; }
+    h1 { font-family: 'Fredoka', sans-serif; color: var(--secondary); text-align: center; margin-bottom: 6px; font-size: 1.7rem; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+    .hidden { display: none !important; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 800; margin-bottom: 6px; font-size: 0.95rem; }
+    select, input[type="password"], input[type="file"] { width: 100%; padding: 11px 14px; border-radius: 14px; border: 2px solid #e9d5ff; font-family: inherit; font-weight: 700; font-size: 1rem; background: #fff; }
+    .btn { font-family: 'Fredoka', sans-serif; font-size: 1rem; padding: 12px 18px; border-radius: 14px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #f43f5e); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg, var(--secondary), #6366f1); color: #fff; }
+    .btn-accent { background: linear-gradient(135deg, var(--accent), #3b82f6); color: #fff; }
+    .btn-outline { background: #fff; color: var(--secondary); border: 2px solid #e9d5ff; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .box { background: #faf5ff; border: 2px solid #e9d5ff; border-radius: 18px; padding: 14px; text-align: center; }
+    .crop-stage { width: 240px; height: 240px; margin: 10px auto; border-radius: 18px; border: 3px dashed var(--primary); background: #fff; overflow: hidden; position: relative; cursor: grab; touch-action: none; }
+    .crop-stage:active { cursor: grabbing; }
+    canvas { display: block; width: 240px; height: 240px; }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 800; font-size: 0.85rem; }
+    input[type="range"] { flex: 1; accent-color: var(--primary); }
+    .stats-badge { display: inline-block; background: #ecfdf5; color: #059669; border: 1.5px solid #a7f3d0; padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 0.85rem; margin-top: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+    .current-preview { font-size: 3.5rem; margin: 12px 0; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+    .current-preview img { max-width: 110px; max-height: 110px; border-radius: 12px; border: 2px solid #e9d5ff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🖼️ Estudio de Imágenes</h1>
+    <p class="subtitle">Recorta, comprime a peso pluma (~10 KB) y actualiza las cartas del Memorama Mágico</p>
+
+    <!-- LOGIN ADMIN -->
+    <div id="auth-box" style="max-width:380px; margin: 20px auto; text-align:center;">
+      <div class="form-group">
+        <label for="admin-pass-input">🔒 Contraseña de Administrador:</label>
+        <input type="password" id="admin-pass-input" placeholder="Escribe tu contraseña..." />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="unlockStudio()">Entrar al Estudio ✨</button>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div id="studio-panel" class="hidden">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="studio-deck-select">1. Elige el mazo oficial:</label>
+          <select id="studio-deck-select" onchange="loadDeckWords()"></select>
+        </div>
+        <div class="form-group">
+          <label for="studio-word-select">2. Elige la palabra / carta:</label>
+          <select id="studio-word-select" onchange="showCurrentCard()"></select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- VISTA ACTUAL -->
+        <div class="box">
+          <strong>Carta actual en el juego</strong>
+          <div id="current-card-display" class="current-preview">❓</div>
+          <button type="button" id="btn-revert-emoji" class="btn btn-outline hidden" onclick="revertToEmoji()">↩️ Restaurar Emoji Original</button>
+        </div>
+
+        <!-- EDITOR Y RECORTE -->
+        <div class="box">
+          <strong>3. Sube y encuadra la nueva foto</strong>
+          <input type="file" id="image-file-input" accept="image/*" style="margin-top:8px;" onchange="handleFileSelect(event)" />
+
+          <div class="crop-stage" id="crop-stage" title="Arrastra con el mouse o dedo para centrar">
+            <canvas id="crop-canvas" width="240" height="240"></canvas>
+          </div>
+
+          <div class="slider-row">
+            <span>🔍 Zoom:</span>
+            <input type="range" id="zoom-slider" min="0.4" max="3" step="0.05" value="1" oninput="drawCanvas()" />
+            <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="centerImage()">Centrar</button>
+          </div>
+
+          <div id="size-stats" class="stats-badge hidden">Peso optimizado: -- KB</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="index.html" class="btn btn-outline">⬅️ Volver al Juego</a>
+        <button type="button" class="btn btn-accent" onclick="downloadWebp()">⬇️ Descargar .webp (GitHub)</button>
+        <button type="button" class="btn btn-primary" onclick="saveToFirebase()">☁️ Guardar directo en el Juego</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="decks.js"></script>
+
+  <script>
+    // =========================================================
+    // PEGA AQUÍ TU MISMA CONFIGURACIÓN DE FIREBASE DE app.js
+    // =========================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyDp7DahOOlfCd6SeUwu_4FW-h1VPV7jEGA",
+    authDomain: "memorama-magico.firebaseapp.com",
+    databaseURL: "https://memorama-magico-default-rtdb.firebaseio.com",
+    projectId: "memorama-magico",
+    storageBucket: "memorama-magico.firebasestorage.app",
+    messagingSenderId: "771240987889",
+    appId: "1:771240987889:web:9e031210a5f9f7d0686d50"
+  };
+    const STUDIO_PASS = "papa2026"; // <-- Tu contraseña de administrador
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let overrides = {};
+    let loadedImg = null;
+    let imgX = 120, imgY = 120, baseScale = 1;
+    let isDragging = false, startX = 0, startY = 0;
+    let originalSizeKB = 0;
+
+    const canvas = document.getElementById("crop-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function unlockStudio() {
+      const val = document.getElementById("admin-pass-input").value;
+      if (val !== STUDIO_PASS) return alert("Contraseña incorrecta.");
+      document.getElementById("auth-box").classList.add("hidden");
+      document.getElementById("studio-panel").classList.remove("hidden");
+      initStudio();
+    }
+
+    function initStudio() {
+      const deckSel = document.getElementById("studio-deck-select");
+      deckSel.innerHTML = "";
+      DEFAULT_DECKS.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.title;
+        deckSel.appendChild(opt);
+      });
+
+      db.ref("deckOverrides").on("value", snap => {
+        overrides = snap.val() || {};
+        showCurrentCard();
+      });
+
+      loadDeckWords();
+      setupDragEvents();
+      drawPlaceholder();
+    }
+
+    function loadDeckWords() {
+      const deckId = document.getElementById("studio-deck-select").value;
+      const deck = DEFAULT_DECKS.find(d => d.id === deckId);
+      const wordSel = document.getElementById("studio-word-select");
+      wordSel.innerHTML = "";
+      if (!deck) return;
+
+      deck.pairs.forEach((pair, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${pair.a.value} (${pair.b.value})`;
+        wordSel.appendChild(opt);
+      });
+      showCurrentCard();
+    }
+
+    function showCurrentCard() {
+      const deckId = document.getElementById("studio-deck-select").value;
+      const idx = parseInt(document.getElementById("studio-word-select").value, 10);
+      const deck = DEFAULT_DECKS.find(d => d.id === deckId);
+      if (!deck || isNaN(idx)) return;
+
+      const pair = deck.pairs[idx];
+      const customImg = overrides[deckId] && overrides[deckId][idx];
+      const display = document.getElementById("current-card-display");
+      const revertBtn = document.getElementById("btn-revert-emoji");
+
+      if (customImg) {
+        display.innerHTML = `<img src="${customImg}" alt="actual" />`;
+        revertBtn.classList.remove("hidden");
+      } else {
+        display.textContent = pair.b.value;
+        revertBtn.classList.add("hidden");
+      }
+    }
+
+    function drawPlaceholder() {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 240, 240);
+      ctx.fillStyle = "#a78bfa";
+      ctx.font = "bold 15px Nunito, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Sube una imagen arriba", 120, 115);
+      ctx.fillText("y arrástrala para centrar", 120, 138);
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      originalSizeKB = (file.size / 1024).toFixed(1);
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          baseScale = Math.min(220 / img.width, 220 / img.height);
+          document.getElementById("zoom-slider").value = 1;
+          centerImage();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function centerImage() {
+      imgX = 120;
+      imgY = 120;
+      drawCanvas();
+    }
+
+    function drawCanvas() {
+      if (!loadedImg) return drawPlaceholder();
+      const zoom = parseFloat(document.getElementById("zoom-slider").value);
+      const scale = baseScale * zoom;
+      const w = loadedImg.width * scale;
+      const h = loadedImg.height * scale;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 240, 240);
+      ctx.drawImage(loadedImg, imgX - w / 2, imgY - h / 2, w, h);
+
+      const dataUrl = canvas.toDataURL("image/webp", 0.80);
+      const newKB = ((dataUrl.length * 3) / 4 / 1024).toFixed(1);
+      const stats = document.getElementById("size-stats");
+      stats.classList.remove("hidden");
+      stats.textContent = `Antes: ${originalSizeKB} KB ➡️ Ahora: ${newKB} KB (240×240 px)`;
+    }
+
+    function setupDragEvents() {
+      const getPos = e => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const start = e => { if (!loadedImg) return; isDragging = true; const p = getPos(e); startX = p.x - imgX; startY = p.y - imgY; };
+      const move = e => { if (!isDragging) return; e.preventDefault(); const p = getPos(e); imgX = p.x - startX; imgY = p.y - startY; drawCanvas(); };
+      const end = () => { isDragging = false; };
+
+      canvas.addEventListener("mousedown", start);
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      window.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end);
+    }
+
+    function downloadWebp() {
+      if (!loadedImg) return alert("Primero sube una imagen.");
+      const deckId = document.getElementById("studio-deck-select").value;
+      const idx = parseInt(document.getElementById("studio-word-select").value, 10);
+      const deck = DEFAULT_DECKS.find(d => d.id === deckId);
+      const wordName = deck.pairs[idx].a.value.toLowerCase().replace(/\s+/g, "-");
+
+      const link = document.createElement("a");
+      link.download = `${wordName}.webp`;
+      link.href = canvas.toDataURL("image/webp", 0.80);
+      link.click();
+    }
+
+    function saveToFirebase() {
+      if (!loadedImg) return alert("Primero sube una imagen.");
+      const deckId = document.getElementById("studio-deck-select").value;
+      const idx = document.getElementById("studio-word-select").value;
+      const dataUrl = canvas.toDataURL("image/webp", 0.80);
+
+      db.ref(`deckOverrides/${deckId}/${idx}`).set(dataUrl).then(() => {
+        alert("¡Imagen optimizada y guardada en el juego! ✨");
+      });
+    }
+
+    function revertToEmoji() {
+      const deckId = document.getElementById("studio-deck-select").value;
+      const idx = document.getElementById("studio-word-select").value;
+      if (confirm("¿Quitar la imagen personalizada y regresar al emoji original?")) {
+        db.ref(`deckOverrides/${deckId}/${idx}`).remove();
+      }
+    }
+  </script>
+</body>
+</html>
+

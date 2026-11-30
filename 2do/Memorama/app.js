@@ -43,8 +43,10 @@ const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 // =========================================================
 window.addEventListener("DOMContentLoaded", () => {
   setupAvatarPicker();
+  populateDeckSelect();
   cleanupInactiveRooms();
   listenCustomDecks();
+  listenDeckOverrides();
 });
 
 function setupAvatarPicker() {
@@ -82,9 +84,33 @@ function listenCustomDecks() {
   });
 }
 
+// Escucha actualizaciones de imágenes hechas desde imagenes.html
+function listenDeckOverrides() {
+  if (!db) return;
+  db.ref("deckOverrides").on("value", snap => {
+    state.deckOverrides = snap.val() || {};
+    populateDeckSelect();
+  });
+}
+
 function getAllDecks() {
-  const customList = Object.values(state.customDecks);
-  return [...DEFAULT_DECKS, ...customList];
+  const baseWithOverrides = DEFAULT_DECKS.map(deck => {
+    const overrides = (state.deckOverrides && state.deckOverrides[deck.id]) || null;
+    if (!overrides) return deck;
+    const updatedPairs = deck.pairs.map((pair, idx) => {
+      if (overrides[idx]) {
+        return {
+          ...pair,
+          b: { type: "image", value: overrides[idx], fallbackEmoji: pair.b.value }
+        };
+      }
+      return pair;
+    });
+    return { ...deck, pairs: updatedPairs };
+  });
+
+  const customList = Object.values(state.customDecks || {});
+  return [...baseWithOverrides, ...customList];
 }
 
 function populateDeckSelect() {
@@ -108,6 +134,7 @@ function populateDeckSelect() {
 // =========================================================
 // 4. NAVEGACIÓN ENTRE PANTALLAS Y AUDIO (VOZ + EFECTOS)
 // =========================================================
+
 function showScreen(screenId) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(screenId).classList.add("active");

@@ -5,16 +5,50 @@ const cuentos = [
     tema: "🧚‍♀️ Fairies & Magic",
     imagen: "./img/pip-fairy.webp",
     parrafos: [
-      "Pip is a tiny fairy with bright blue wings. She lives inside a big yellow flower.",
-      "Every morning, Pip wakes up and drinks sweet dew from a green leaf.",
-      "Today, she finds a lost baby ladybug under a mushroom. The ladybug is sad.",
-      "Pip waves her magic wand and makes a glowing bridge of light. The ladybug walks home safely!"
+      "Pip is a small fairy with blue wings. She lives inside a big yellow flower.",
+      "Every morning, Pip wakes up and drinks sweet water from a green leaf.",
+      "Today, she finds a sad baby ladybug on the grass. The little bug is lost.",
+      "Pip uses her magic wand and makes a bridge of light. The ladybug walks home happy!"
+    ],
+    verbos: [
+      {
+        palabra: "Wake up",
+        significado: "Despertar",
+        ejemplo: "I wake up at seven in the morning.",
+        traduccionEjemplo: "Me despierto a las siete de la mañana."
+      },
+      {
+        palabra: "Drink",
+        significado: "Beber / Tomar",
+        ejemplo: "I drink water after I play.",
+        traduccionEjemplo: "Tomo agua después de jugar."
+      },
+      {
+        palabra: "Find",
+        significado: "Encontrar",
+        ejemplo: "I always find my toys in my room.",
+        traduccionEjemplo: "Siempre encuentro mis juguetes en mi cuarto."
+      }
     ],
     vocabulario: [
-      { palabra: "Wings", significado: "Alas" },
-      { palabra: "Leaf", significado: "Hoja" },
-      { palabra: "Ladybug", significado: "Catarina / Mariquita" },
-      { palabra: "Magic wand", significado: "Varita mágica" }
+      {
+        palabra: "Wings",
+        significado: "Alas",
+        ejemplo: "Birds use their wings to fly.",
+        traduccionEjemplo: "Los pájaros usan sus alas para volar."
+      },
+      {
+        palabra: "Leaf",
+        significado: "Hoja (de planta)",
+        ejemplo: "A green leaf falls from the tree.",
+        traduccionEjemplo: "Una hoja verde cae del árbol."
+      },
+      {
+        palabra: "Bridge",
+        significado: "Puente",
+        ejemplo: "We walk over the bridge to cross the park.",
+        traduccionEjemplo: "Caminamos sobre el puente para cruzar el parque."
+      }
     ],
     preguntas: [
       {
@@ -23,7 +57,7 @@ const cuentos = [
         correcta: 0
       },
       {
-        pregunta: "Who is lost under a mushroom?",
+        pregunta: "Who is lost on the grass?",
         opciones: ["A green frog", "A baby ladybug", "A little bird"],
         correcta: 1
       },
@@ -40,51 +74,119 @@ const cuentos = [
     tema: "🦊 Animals & Adventure",
     imagen: "./img/barnaby-fox.webp",
     parrafos: [
-      "Barnaby is a curious red fox who loves exploring the Whispering Woods.",
-      "One night, he sees a trail of glowing purple stones near the river.",
-      "He follows the stones into a secret cave. Inside, hundreds of crystals shine like stars!",
-      "Barnaby meets a friendly owl who gives him a crystal to light his way back home."
+      "Barnaby is a red fox. He lives in the forest and likes to walk at night.",
+      "Tonight, he sees shiny purple rocks near the river.",
+      "He follows the rocks and enters a dark cave. Inside, white crystals shine like stars!",
+      "Barnaby meets a nice owl. The owl gives him a small crystal to light his way home."
+    ],
+    verbos: [
+      {
+        palabra: "Walk",
+        significado: "Caminar",
+        ejemplo: "I walk to school with my mom.",
+        traduccionEjemplo: "Camino a la escuela con mi mamá."
+      },
+      {
+        palabra: "See",
+        significado: "Ver",
+        ejemplo: "I see many stars in the sky.",
+        traduccionEjemplo: "Veo muchas estrellas en el cielo."
+      },
+      {
+        palabra: "Give",
+        significado: "Dar",
+        ejemplo: "I give a hug to my family.",
+        traduccionEjemplo: "Le doy un abrazo a mi familia."
+      }
     ],
     vocabulario: [
-      { palabra: "Woods", significado: "Bosque" },
-      { palabra: "River", significado: "Río" },
-      { palabra: "Cave", significado: "Cueva" },
-      { palabra: "Owl", significado: "Búho" }
+      {
+        palabra: "Forest",
+        significado: "Bosque",
+        ejemplo: "Many animals live in the forest.",
+        traduccionEjemplo: "Muchos animales viven en el bosque."
+      },
+      {
+        palabra: "River",
+        significado: "Río",
+        ejemplo: "Fish swim in the cold river.",
+        traduccionEjemplo: "Los peces nadan en el río frío."
+      },
+      {
+        palabra: "Owl",
+        significado: "Búho",
+        ejemplo: "The owl has big round eyes.",
+        traduccionEjemplo: "El búho tiene ojos grandes y redondos."
+      }
     ],
     preguntas: [
       {
-        pregunta: "What color are the glowing stones?",
+        pregunta: "What color are the shiny rocks?",
         opciones: ["Red", "Purple", "Green"],
         correcta: 1
       },
       {
         pregunta: "What shines like stars inside the cave?",
-        opciones: ["Fireflies", "Crystals", "Gold coins"],
-        correcta: 1
+        opciones: ["White crystals", "Yellow flowers", "Gold coins"],
+        correcta: 0
       },
       {
         pregunta: "Who helps Barnaby light his way home?",
-        opciones: ["A friendly owl", "A bear", "A fairy"],
+        opciones: ["A nice owl", "A big bear", "A little fairy"],
         correcta: 0
       }
     ]
-  }  ,
+  },
   {
     id: "luna-unicorn",
     titulo: "Luna and the Rainbow Cloud",
     tema: "🦄 Magic & Animals",
     imagen: "./img/luna-unicorn.webp",
     parrafos: [
-      "Luna is a small white unicorn with a shiny silver horn. She loves running in the sky.",
+      "Luna is a small white unicorn with a silver horn. She loves to run in the sky.",
       "One morning, a grey cloud covers the sun. The birds stop singing because it is dark.",
-      "Luna jumps high and taps the cloud with her magic horn. Sparks of pink and gold fly everywhere!",
-      "The grey cloud turns into a bright rainbow, and the warm sun shines again."
+      "Luna jumps high and touches the cloud with her magic horn. Pink and gold lights fly out!",
+      "The grey cloud turns into a big rainbow, and the warm sun shines again."
+    ],
+    verbos: [
+      {
+        palabra: "Run",
+        significado: "Correr",
+        ejemplo: "I run fast in the park.",
+        traduccionEjemplo: "Corro rápido en el parque."
+      },
+      {
+        palabra: "Jump",
+        significado: "Saltar",
+        ejemplo: "I like to jump on my bed.",
+        traduccionEjemplo: "Me gusta saltar en mi cama."
+      },
+      {
+        palabra: "Touch",
+        significado: "Tocar",
+        ejemplo: "Do not touch the hot stove.",
+        traduccionEjemplo: "No toques la estufa caliente."
+      }
     ],
     vocabulario: [
-      { palabra: "Horn", significado: "Cuerno" },
-      { palabra: "Cloud", significado: "Nube" },
-      { palabra: "Dark", significado: "Oscuro" },
-      { palabra: "Rainbow", significado: "Arcoíris" }
+      {
+        palabra: "Cloud",
+        significado: "Nube",
+        ejemplo: "That white cloud looks like a dog.",
+        traduccionEjemplo: "Esa nube blanca parece un perro."
+      },
+      {
+        palabra: "Dark",
+        significado: "Oscuro",
+        ejemplo: "My room is dark when I turn off the light.",
+        traduccionEjemplo: "Mi cuarto está oscuro cuando apago la luz."
+      },
+      {
+        palabra: "Rainbow",
+        significado: "Arcoíris",
+        ejemplo: "We see a rainbow after the rain.",
+        traduccionEjemplo: "Vemos un arcoíris después de la lluvia."
+      }
     ],
     preguntas: [
       {
@@ -94,12 +196,12 @@ const cuentos = [
       },
       {
         pregunta: "Why do the birds stop singing?",
-        opciones: ["Because it is dark", "Because they are sleeping", "Because it is snowing"],
+        opciones: ["Because it is dark", "Because they are sleeping", "Because it is cold"],
         correcta: 0
       },
       {
         pregunta: "What does the grey cloud turn into?",
-        opciones: ["A big castle", "A bright rainbow", "A yellow star"],
+        opciones: ["A big castle", "A big rainbow", "A yellow star"],
         correcta: 1
       }
     ]
@@ -110,16 +212,50 @@ const cuentos = [
     tema: "🗺️ Adventure",
     imagen: "./img/leo-map.webp",
     parrafos: [
-      "Leo is a little squirrel who lives in a tall oak tree. He loves finding treasures.",
-      "Under a pile of dry leaves, Leo finds an old paper map with a red X.",
-      "He follows the map past three big rocks and crosses a small wooden bridge.",
-      "At the red X, Leo digs in the dirt and finds a chest full of sweet acorns for winter!"
+      "Leo is a little squirrel who lives in a tall tree. He likes to look for treasures.",
+      "Under some dry leaves, Leo finds an old paper map with a red X.",
+      "He follows the map past three big rocks and crosses a small wood bridge.",
+      "At the red X, Leo digs in the dirt and finds a box full of sweet nuts to eat!"
+    ],
+    verbos: [
+      {
+        palabra: "Look for",
+        significado: "Buscar",
+        ejemplo: "I look for my shoes under the table.",
+        traduccionEjemplo: "Busco mis zapatos debajo de la mesa."
+      },
+      {
+        palabra: "Cross",
+        significado: "Cruzar",
+        ejemplo: "We look both ways before we cross the street.",
+        traduccionEjemplo: "Miramos a ambos lados antes de cruzar la calle."
+      },
+      {
+        palabra: "Dig",
+        significado: "Cavar / Escarbar",
+        ejemplo: "Dogs like to dig in the sand.",
+        traduccionEjemplo: "A los perros les gusta cavar en la arena."
+      }
     ],
     vocabulario: [
-      { palabra: "Squirrel", significado: "Ardilla" },
-      { palabra: "Treasure", significado: "Tesoro" },
-      { palabra: "Bridge", significado: "Puente" },
-      { palabra: "Acorn", significado: "Bellota" }
+      {
+        palabra: "Squirrel",
+        significado: "Ardilla",
+        ejemplo: "The squirrel climbs the tree very fast.",
+        traduccionEjemplo: "La ardilla sube al árbol muy rápido."
+      },
+      {
+        palabra: "Treasure",
+        significado: "Tesoro",
+        ejemplo: "Pirates look for a hidden treasure.",
+        traduccionEjemplo: "Los piratas buscan un tesoro escondido."
+      },
+      {
+        palabra: "Nuts",
+        significado: "Nueces / Semillas",
+        ejemplo: "I eat nuts for a healthy snack.",
+        traduccionEjemplo: "Como nueces como un bocadillo saludable."
+      }
     ],
     preguntas: [
       {
@@ -129,37 +265,71 @@ const cuentos = [
       },
       {
         pregunta: "What does Leo cross to follow the map?",
-        opciones: ["A wooden bridge", "A high mountain", "A flower garden"],
+        opciones: ["A small bridge", "A high mountain", "A flower garden"],
         correcta: 0
       },
       {
-        pregunta: "What is inside the treasure chest?",
-        opciones: ["Gold coins", "Magic wands", "Sweet acorns"],
+        pregunta: "What is inside the box at the red X?",
+        opciones: ["Gold coins", "Magic wands", "Sweet nuts"],
         correcta: 2
       }
     ]
-  }  ,
+  },
   {
     id: "sparky-dragon",
     titulo: "Sparky the Tiny Dragon",
     tema: "🐉 Magic & Animals",
     imagen: "./img/sparky-dragon.webp",
     parrafos: [
-      "Sparky is a small green dragon who lives on top of a grassy hill. He is very friendly.",
-      "All the big dragons can breathe hot fire, but Sparky only blows shiny soap bubbles!",
-      "One hot afternoon, the forest animals are thirsty and tired. Sparky blows hundreds of cool bubbles into the air.",
-      "The animals jump and pop the bubbles to cool down. Sparky feels proud of his special magic!"
+      "Sparky is a small green dragon. He lives on a green hill and is very nice.",
+      "Big dragons blow hot fire, but Sparky only blows shiny soap bubbles!",
+      "One hot afternoon, the animals are very tired. Sparky blows cold bubbles into the air.",
+      "The animals jump and pop the bubbles to feel fresh. Sparky smiles and feels happy!"
+    ],
+    verbos: [
+      {
+        palabra: "Blow",
+        significado: "Soplar",
+        ejemplo: "I blow the candles on my birthday cake.",
+        traduccionEjemplo: "Soplo las velas en mi pastel de cumpleaños."
+      },
+      {
+        palabra: "Pop",
+        significado: "Reventar / Explotar",
+        ejemplo: "My baby brother likes to pop bubbles.",
+        traduccionEjemplo: "A mi hermanito le gusta reventar burbujas."
+      },
+      {
+        palabra: "Smile",
+        significado: "Sonreír",
+        ejemplo: "I smile when I take a photo.",
+        traduccionEjemplo: "Sonrío cuando me tomo una foto."
+      }
     ],
     vocabulario: [
-      { palabra: "Hill", significado: "Colina" },
-      { palabra: "Fire", significado: "Fuego" },
-      { palabra: "Bubbles", significado: "Burbujas" },
-      { palabra: "Thirsty", significado: "Sediento" }
+      {
+        palabra: "Hill",
+        significado: "Colina",
+        ejemplo: "We roll down the grassy hill.",
+        traduccionEjemplo: "Rodamos por la colina con pasto."
+      },
+      {
+        palabra: "Fire",
+        significado: "Fuego",
+        ejemplo: "The camp fire keeps us warm.",
+        traduccionEjemplo: "El fuego del campamento nos mantiene calientes."
+      },
+      {
+        palabra: "Tired",
+        significado: "Cansado",
+        ejemplo: "I feel tired after swimming.",
+        traduccionEjemplo: "Me siento cansado después de nadar."
+      }
     ],
     preguntas: [
       {
         pregunta: "Where does Sparky live?",
-        opciones: ["Inside a dark cave", "On top of a grassy hill", "Under the ocean"],
+        opciones: ["Inside a dark cave", "On a green hill", "Under the ocean"],
         correcta: 1
       },
       {
@@ -168,8 +338,8 @@ const cuentos = [
         correcta: 1
       },
       {
-        pregunta: "How do the forest animals feel at the end?",
-        opciones: ["Scared and cold", "Happy and cool", "Angry and sleepy"],
+        pregunta: "How do the animals feel at the end?",
+        opciones: ["Scared and cold", "Fresh and happy", "Angry and sleepy"],
         correcta: 1
       }
     ]
@@ -180,33 +350,275 @@ const cuentos = [
     tema: "🧚‍♀️ Fairies & Adventure",
     imagen: "./img/stella-fairy.webp",
     parrafos: [
-      "Stella is a night fairy with a dress made of silver stardust. Her job is to light the sky.",
-      "One evening, the big round moon is too sleepy to wake up. The night sky is completely black.",
-      "Stella flies up with her glowing lantern and sings a soft lullaby to the moon.",
-      "The moon opens its eyes, smiles at Stella, and shines brightly over the sleeping town."
+      "Stella is a night fairy with a shiny silver dress. Her job is to light the night sky.",
+      "One night, the big round moon is very sleepy and does not wake up. The sky is dark.",
+      "Stella flies up with her yellow light and sings a soft song to the moon.",
+      "The moon opens its eyes, smiles at Stella, and shines over the sleeping houses."
+    ],
+    verbos: [
+      {
+        palabra: "Fly",
+        significado: "Volar",
+        ejemplo: "Airplanes fly high above the clouds.",
+        traduccionEjemplo: "Los aviones vuelan alto sobre las nubes."
+      },
+      {
+        palabra: "Sing",
+        significado: "Cantar",
+        ejemplo: "I sing my favorite song in the car.",
+        traduccionEjemplo: "Canto mi canción favorita en el coche."
+      },
+      {
+        palabra: "Open",
+        significado: "Abrir",
+        ejemplo: "Please open the door.",
+        traduccionEjemplo: "Por favor abre la puerta."
+      }
     ],
     vocabulario: [
-      { palabra: "Stardust", significado: "Polvo de estrellas" },
-      { palabra: "Moon", significado: "Luna" },
-      { palabra: "Lantern", significado: "Linterna / Farol" },
-      { palabra: "Lullaby", significado: "Canción de cuna" }
+      {
+        palabra: "Dress",
+        significado: "Vestido",
+        ejemplo: "She wears a pretty blue dress.",
+        traduccionEjemplo: "Ella usa un vestido azul bonito."
+      },
+      {
+        palabra: "Moon",
+        significado: "Luna",
+        ejemplo: "We see the moon at night.",
+        traduccionEjemplo: "Vemos la luna en la noche."
+      },
+      {
+        palabra: "Sleepy",
+        significado: "Con sueño / Dormilón",
+        ejemplo: "I feel sleepy at nine o'clock.",
+        traduccionEjemplo: "Tengo sueño a las nueve en punto."
+      }
     ],
     preguntas: [
       {
-        pregunta: "What is Stella's dress made of?",
-        opciones: ["Green leaves", "Silver stardust", "Blue water"],
+        pregunta: "What color is Stella's dress?",
+        opciones: ["Green", "Silver", "Red"],
         correcta: 1
       },
       {
-        pregunta: "Why is the night sky completely black?",
-        opciones: ["Because the moon is too sleepy", "Because it is raining", "Because the sun is hiding"],
+        pregunta: "Why is the sky dark?",
+        opciones: ["Because the moon is sleepy", "Because it is raining", "Because the sun is hiding"],
         correcta: 0
       },
       {
-        pregunta: "What does Stella use to wake up the moon?",
-        opciones: ["A magic bell", "A glowing lantern and a lullaby", "A loud drum"],
+        pregunta: "What does Stella do to wake up the moon?",
+        opciones: ["She rings a bell", "She sings a soft song", "She plays a drum"],
+        correcta: 1
+      }
+    ]
+  },  ,
+  {
+    id: "forest-market-shop",
+    titulo: "Milo's Forest Market",
+    tema: "🦊 Animals & Shopping",
+    imagen: "./img/milo-market.webp",
+    parrafos: [
+      "Milo is a friendly bear who goes shopping for food at the forest market.",
+      "He puts three orange carrots and two yellow peppers into his brown basket.",
+      "Milo wants to make a sweet fruit salad, too. He asks the squirrel, 'Do you have any mangoes or pineapples?'",
+      "The squirrel smiles and says, 'I do not have any pineapples, but I have some sweet mangoes and kiwis!'"
+    ],
+    verbos: [
+      {
+        palabra: "Go shopping",
+        significado: "Ir de compras",
+        ejemplo: "I go shopping with my dad on Saturday.",
+        traduccionEjemplo: "Voy de compras con mi papá el sábado."
+      },
+      {
+        palabra: "Put",
+        significado: "Poner / Meter",
+        ejemplo: "I put my books inside my backpack.",
+        traduccionEjemplo: "Pongo mis libros dentro de mi mochila."
+      },
+      {
+        palabra: "Want",
+        significado: "Querer",
+        ejemplo: "I want a cold glass of water.",
+        traduccionEjemplo: "Quiero un vaso de agua fría."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Market",
+        significado: "Mercado",
+        ejemplo: "We buy fresh food at the market.",
+        traduccionEjemplo: "Compramos comida fresca en el mercado."
+      },
+      {
+        palabra: "Basket",
+        significado: "Canasta",
+        ejemplo: "She carries apples in a small basket.",
+        traduccionEjemplo: "Ella lleva manzanas en una canasta pequeña."
+      },
+      {
+        palabra: "Salad",
+        significado: "Ensalada",
+        ejemplo: "My mom makes a delicious salad for lunch.",
+        traduccionEjemplo: "Mi mamá hace una ensalada deliciosa para la comida."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "Where does Milo go shopping for food?",
+        opciones: ["At the forest market", "Inside a dark cave", "At the beach"],
+        correcta: 0
+      },
+      {
+        pregunta: "How many carrots does Milo put in his basket?",
+        opciones: ["Two carrots", "Three carrots", "Five carrots"],
+        correcta: 1
+      },
+      {
+        pregunta: "What fruit does the squirrel have?",
+        opciones: ["Pineapples and lemons", "Mangoes and kiwis", "Coconuts and pears"],
+        correcta: 1
+      }
+    ]
+  },
+  {
+    id: "fairy-picnic-baskets",
+    titulo: "Whose Picnic Bag Is This?",
+    tema: "🧚‍♀️ Fairies & Magic",
+    imagen: "./img/fairy-picnic.webp",
+    parrafos: [
+      "Tilly and Nora are two garden fairies. They bring food for a sunny picnic in the park.",
+      "Tilly opens a green bag with two pears, three oranges, and some green peas. She asks, 'Whose bag is this?'",
+      "Nora laughs and says, 'That green bag is mine! Yours is the pink bag next to the tree.'",
+      "Tilly opens hers and finds sweet coconuts, yellow lemons, and a tiny magic cake to share."
+    ],
+    verbos: [
+      {
+        palabra: "Bring",
+        significado: "Traer / Llevar",
+        ejemplo: "I bring my lunch to school every day.",
+        traduccionEjemplo: "Traigo mi almuerzo a la escuela todos los días."
+      },
+      {
+        palabra: "Laugh",
+        significado: "Reír",
+        ejemplo: "We laugh when we play funny games.",
+        traduccionEjemplo: "Nos reímos cuando jugamos juegos divertidos."
+      },
+      {
+        palabra: "Share",
+        significado: "Compartir",
+        ejemplo: "I share my toys with my friends.",
+        traduccionEjemplo: "Comparto mis juguetes con mis amigos."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Picnic",
+        significado: "Día de campo / Picnic",
+        ejemplo: "We eat sandwiches on a blanket at our picnic.",
+        traduccionEjemplo: "Comemos sándwiches sobre una manta en nuestro picnic."
+      },
+      {
+        palabra: "Bag",
+        significado: "Bolsa / Mochila",
+        ejemplo: "My blue bag is on the chair.",
+        traduccionEjemplo: "Mi bolsa azul está en la silla."
+      },
+      {
+        palabra: "Tiny",
+        significado: "Diminuto / Muy pequeño",
+        ejemplo: "Look at that tiny ant on the floor.",
+        traduccionEjemplo: "Mira esa hormiga diminuta en el piso."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "Whose bag is the green bag?",
+        opciones: ["It is Tilly's", "It is Nora's", "It is the bird's"],
+        correcta: 1
+      },
+      {
+        pregunta: "What color is Tilly's bag?",
+        opciones: ["Green", "Yellow", "Pink"],
+        correcta: 2
+      },
+      {
+        pregunta: "What is inside Tilly's bag?",
+        opciones: ["Coconuts, lemons, and a cake", "Carrots and onions", "Mushrooms and corn"],
+        correcta: 0
+      }
+    ]
+  },
+  {
+    id: "magic-soup-pot",
+    titulo: "The Magic Soup Adventure",
+    tema: "🐉 Magic & Adventure",
+    imagen: "./img/magic-soup.webp",
+    parrafos: [
+      "Oliver is a young wizard who wants to cook a magic soup for his hungry friends.",
+      "He looks inside his kitchen cupboard. He has some corn, two onions, and four white mushrooms.",
+      "Oliver asks his cat, 'Do we have any beans or cabbages for the pot?' The cat shakes its head.",
+      "Oliver waves his wand, adds green limes to the pot, and the soup turns into warm golden magic!"
+    ],
+    verbos: [
+      {
+        palabra: "Cook",
+        significado: "Cocinar",
+        ejemplo: "My parents cook dinner in the kitchen.",
+        traduccionEjemplo: "Mis papás cocinan la cena en la cocina."
+      },
+      {
+        palabra: "Wave",
+        significado: "Agitar / Mover (la mano o varita)",
+        ejemplo: "I wave my hand to say hello.",
+        traduccionEjemplo: "Muevo mi mano para decir hola."
+      },
+      {
+        palabra: "Add",
+        significado: "Agregar / Añadir",
+        ejemplo: "We add milk to our cereal.",
+        traduccionEjemplo: "Agregamos leche a nuestro cereal."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Wizard",
+        significado: "Mago",
+        ejemplo: "The wizard wears a tall hat with stars.",
+        traduccionEjemplo: "El mago usa un sombrero alto con estrellas."
+      },
+      {
+        palabra: "Hungry",
+        significado: "Hambriento / Con hambre",
+        ejemplo: "I am hungry before lunchtime.",
+        traduccionEjemplo: "Tengo hambre antes de la hora de comer."
+      },
+      {
+        palabra: "Pot",
+        significado: "Olla",
+        ejemplo: "The hot soup is inside the big pot.",
+        traduccionEjemplo: "La sopa caliente está dentro de la olla grande."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "What does Oliver want to cook?",
+        opciones: ["A fruit salad", "A magic soup", "A sweet cake"],
+        correcta: 1
+      },
+      {
+        pregunta: "How many mushrooms does Oliver have?",
+        opciones: ["Four mushrooms", "Two mushrooms", "Six mushrooms"],
+        correcta: 0
+      },
+      {
+        pregunta: "Does Oliver have any beans or cabbages?",
+        opciones: ["Yes, he has many", "No, he does not have any", "Yes, inside his hat"],
         correcta: 1
       }
     ]
   }
 ];
+

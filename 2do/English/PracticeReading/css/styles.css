@@ -78,3 +78,16 @@ body { background-color: var(--bg-color); color: var(--text-main); margin: 0; pa
 .btn-opcion { min-height: 48px; padding: 10px 14px; border: 2px solid #E0E0E0; background: #FAFAFA; border-radius: 12px; font-size: 1.05rem; cursor: pointer; text-align: left; transition: all 0.2s; }
 .btn-opcion.correcta { background: #D8F3DC; border-color: var(--success); color: #1B4332; font-weight: bold; }
 .btn-opcion.incorrecta { background: #FFE5EC; border-color: #FF4D6D; color: #590D22; }
+
+/* Panel oculto de Vocabulario y Verbos */
+.ayuda-wrapper { margin-top: 25px; text-align: center; }
+.btn-ayuda { min-height: 50px; padding: 12px 24px; border-radius: 14px; border: 2px solid var(--primary); background: #F0EBFF; color: var(--primary); font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; max-width: 360px; }
+.vocabulario-box { text-align: left; background: #F8F9FA; border-radius: 18px; padding: 20px; margin-top: 15px; border: 2px solid #E9ECEF; }
+.vocabulario-box.oculto { display: none; }
+.ayuda-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+.ayuda-card { background: white; padding: 14px; border-radius: 14px; border: 1px solid #E0E0E0; cursor: pointer; transition: transform 0.15s; }
+.ayuda-card:active { transform: scale(0.98); background: #FFF3B0; }
+.ayuda-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; margin-bottom: 6px; }
+.ayuda-ejemplo { font-size: 0.95rem; color: #4A4E69; background: #F4F6F8; padding: 8px 10px; border-radius: 8px; margin-top: 6px; line-height: 1.4; }
+.ayuda-ejemplo small { display: block; color: #6C757D; margin-top: 2px; }

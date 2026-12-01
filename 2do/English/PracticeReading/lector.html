@@ -24,14 +24,20 @@
   <main class="container lector-container">
     <h1 id="titulo-cuento" class="story-title"></h1>
     <img id="imagen-cuento" class="story-image" src="" alt="Story illustration">
-
     
     <div id="contenedor-parrafos" class="story-paragraphs"></div>
 
-    <section class="vocabulario-box">
-      <h3>🪄 Magic Words (Vocabulary)</h3>
-      <div id="lista-vocabulario" class="vocab-grid"></div>
-    </section>
+    <div class="ayuda-wrapper">
+      <button id="btn-toggle-ayuda" class="btn-ayuda">💡 Show Words & Verbs Help</button>
+      
+      <section id="panel-ayuda" class="vocabulario-box oculto">
+        <h3>🏃‍♀️ Action Verbs (Everyday Life)</h3>
+        <div id="lista-verbos" class="ayuda-grid"></div>
+
+        <h3 style="margin-top: 20px;">📖 Story Words</h3>
+        <div id="lista-vocabulario" class="ayuda-grid"></div>
+      </section>
+    </div>
 
     <section class="quiz-box">
       <h3>🧠 Comprehension Check</h3>
@@ -41,7 +47,6 @@
     <div class="footer-actions">
       <button id="btn-completado" class="btn-complete">⭐ Mark as Read!</button>
     </div>
-
   </main>
 
   <script src="./js/cuentos.js"></script>

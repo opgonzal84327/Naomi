@@ -1,18 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Si no estamos en lector.html, detiene el script sin marcar error
+  const tituloEl = document.getElementById("titulo-cuento");
+  if (!tituloEl) return;
+
+  if (typeof cuentos === "undefined" || !Array.isArray(cuentos) || cuentos.length === 0) {
+    tituloEl.textContent = "Error: Revisa las comas en cuentos.js";
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const cuentoId = params.get("id");
-  const cuento = cuentos.find(c => c.id === cuentoId) || cuentos[0];
+  const cuento = cuentos.find(c => c && c.id === cuentoId) || cuentos[0];
 
-  document.getElementById("titulo-cuento").textContent = cuento.titulo;
+  tituloEl.textContent = cuento.titulo;
   const imgEl = document.getElementById("imagen-cuento");
-  imgEl.src = cuento.imagen;
-  imgEl.onerror = () => { imgEl.src = 'https://placehold.co'; };
+  imgEl.src = `${cuento.imagen}?v=${Date.now()}`;
+  imgEl.onerror = () => { 
+    imgEl.onerror = null;
+    imgEl.src = 'https://placehold.co'; 
+  };
 
   const contenedor = document.getElementById("contenedor-parrafos");
   const selectVelocidad = document.getElementById("velocidad");
   const btnToggleAudio = document.getElementById("btn-toggle-audio");
   let audioActivo = false;
-
 
   function leerTexto(texto, elementoFila = null) {
     window.speechSynthesis.cancel();
@@ -64,16 +75,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // 2. Renderizar vocabulario
+  // 2. Panel oculto y renderizado de Verbos + Palabras
+  const btnToggleAyuda = document.getElementById("btn-toggle-ayuda");
+  const panelAyuda = document.getElementById("panel-ayuda");
+
+  btnToggleAyuda.onclick = () => {
+    const estaOculto = panelAyuda.classList.toggle("oculto");
+    btnToggleAyuda.textContent = estaOculto ? "💡 Show Words & Verbs Help" : "🙈 Hide Words & Verbs Help";
+  };
+
+  function crearTarjetaAyuda(item, contenedorDestino) {
+    const div = document.createElement("div");
+    div.className = "ayuda-card";
+    div.innerHTML = `
+      <div class="ayuda-top">
+        <span><strong>${item.palabra}</strong> — ${item.significado}</span>
+        <span>🔊</span>
+      </div>
+      <div class="ayuda-ejemplo">
+        "${item.ejemplo}"
+        <small>${item.traduccionEjemplo}</small>
+      </div>
+    `;
+    div.onclick = () => leerTexto(`${item.palabra}. ${item.ejemplo}`);
+    contenedorDestino.appendChild(div);
+  }
+
+  const verbosGrid = document.getElementById("lista-verbos");
+  if (cuento.verbos) {
+    cuento.verbos.forEach(v => crearTarjetaAyuda(v, verbosGrid));
+  }
+
   const vocabGrid = document.getElementById("lista-vocabulario");
   if (cuento.vocabulario) {
-    cuento.vocabulario.forEach(item => {
-      const div = document.createElement("div");
-      div.className = "vocab-item";
-      div.innerHTML = `<span><strong>${item.palabra}</strong>: ${item.significado}</span> <span>🔊</span>`;
-      div.onclick = () => leerTexto(item.palabra);
-      vocabGrid.appendChild(div);
-    });
+    cuento.vocabulario.forEach(p => crearTarjetaAyuda(p, vocabGrid));
   }
 
   // 3. Renderizar preguntas de comprensión

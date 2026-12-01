@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Story</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <nav class="top-bar">
+    <a href="./index.html" class="btn-nav">⬅️ Back</a>
+    
+    <div class="controles-audio">
+      <button id="btn-toggle-audio" class="btn-control">🔇 Audio Buttons: OFF</button>
+      <label for="velocidad">Speed:</label>
+      <select id="velocidad" class="select-speed">
+        <option value="0.65">🐢 Slow</option>
+        <option value="0.9" selected>🐇 Normal</option>
+        <option value="1.1">🐆 Fast</option>
+      </select>
+    </div>
+  </nav>
+
+  <main class="container lector-container">
+    <h1 id="titulo-cuento" class="story-title"></h1>
+    <img id="imagen-cuento" class="story-image" src="" alt="Story illustration">
+
+    
+    <div id="contenedor-parrafos" class="story-paragraphs"></div>
+
+    <section class="vocabulario-box">
+      <h3>🪄 Magic Words (Vocabulary)</h3>
+      <div id="lista-vocabulario" class="vocab-grid"></div>
+    </section>
+
+    <section class="quiz-box">
+      <h3>🧠 Comprehension Check</h3>
+      <div id="contenedor-quiz"></div>
+    </section>
+
+    <div class="footer-actions">
+      <button id="btn-completado" class="btn-complete">⭐ Mark as Read!</button>
+    </div>
+
+  </main>
+
+  <script src="./js/cuentos.js"></script>
+  <script src="./js/lector.js"></script>
+</body>
+</html>

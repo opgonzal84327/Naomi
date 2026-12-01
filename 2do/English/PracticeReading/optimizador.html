@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimizador de Imágenes para Cuentos</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+    .drop-zone { border: 3px dashed #7c5dfa; border-radius: 16px; padding: 40px; text-align: center; background: #fff; cursor: pointer; margin: 20px 0; }
+    .preview-card { background: #fff; padding: 15px; border-radius: 12px; margin-top: 15px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <h1>🖼️ Optimizador de Imágenes</h1>
+    <p>Convierte tus ilustraciones a WebP ligero (máx. 800px) para la carpeta <code>/img/</code></p>
+  </header>
+
+  <main class="container">
+    <div class="drop-zone" id="drop-zone">
+      <p>Toca aquí o arrastra tus imágenes (PNG, JPG)</p>
+      <input type="file" id="file-input" accept="image/*" multiple hidden>
+    </div>
+    <div id="resultados"></div>
+  </main>
+
+  <script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const resultados = document.getElementById('resultados');
+
+    dropZone.onclick = () => fileInput.click();
+    fileInput.onchange = (e) => procesarArchivos(e.target.files);
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.style.background = '#f0ebff'; };
+    dropZone.ondragleave = () => { dropZone.style.background = '#fff'; };
+    dropZone.ondrop = (e) => { e.preventDefault(); dropZone.style.background = '#fff'; procesarArchivos(e.dataTransfer.files); };
+
+    function procesarArchivos(files) {
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_WIDTH = 800;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > MAX_WIDTH) {
+              height = Math.round((height * MAX_WIDTH) / width);
+              width = MAX_WIDTH;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob((blob) => {
+              const nombreBase = file.name.replace(/\.[^/.]+$/, "").toLowerCase().replace(/\s+/g, '-');
+              const nuevoNombre = `${nombreBase}.webp`;
+              const url = URL.createObjectURL(blob);
+              const ahorro = Math.round((1 - (blob.size / file.size)) * 100);
+
+              const card = document.createElement('div');
+              card.className = 'preview-card';
+              card.innerHTML = `
+                <div>
+                  <strong>${nuevoNombre}</strong><br>
+                  <small>Original: ${(file.size/1024).toFixed(1)} KB ➔ Nuevo: ${(blob.size/1024).toFixed(1)} KB (${ahorro}% menos)</small>
+                </div>
+                <a href="${url}" download="${nuevoNombre}" class="btn-nav">⬇️ Descargar</a>
+              `;
+              resultados.appendChild(card);
+            }, 'image/webp', 0.80);
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>

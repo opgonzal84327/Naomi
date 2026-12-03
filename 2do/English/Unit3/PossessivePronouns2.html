@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Possessive Pronouns — 2nd Grade</title>
+<style>
+  :root {
+    --bg-color: #f0f7ff;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --secondary: #0d9488;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    background-color: var(--bg-color);
+    color: #1e293b;
+    padding-bottom: 60px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    border: 3px solid #bfdbfe;
+  }
+
+  h1 {
+    margin: 0 0 10px 0;
+    color: #1e3a8a;
+    font-size: 1.7rem;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .count-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eff6ff;
+    padding: 6px 12px;
+    border-radius: 14px;
+    border: 2px solid #93c5fd;
+    font-weight: bold;
+    color: #1e3a8a;
+  }
+
+  .count-btn {
+    border: none;
+    background: white;
+    color: #1e3a8a;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 6px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid #cbd5e1;
+  }
+
+  .count-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #1d4ed8;
+  }
+
+  .mastery-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fefce8;
+    border: 2px solid #facc15;
+    color: #854d0e;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: bold;
+  }
+
+  .reset-progress-btn {
+    border: none;
+    background: #fde047;
+    color: #713f12;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Cuadro fijo superior con los 7 pronombres */
+  .sticky-bank {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: #ffffff;
+    border: 3px solid #0d9488;
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.18);
+    text-align: center;
+  }
+
+  .bank-hint {
+    font-size: 0.92rem;
+    color: #0f766e;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .pronouns-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pronoun-chip {
+    background: #ccfbf1;
+    border: 2px solid #0d9488;
+    color: #115e59;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 8px 18px;
+    border-radius: 14px;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 3px 0 #0f766e;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  .pronoun-chip:active {
+    cursor: grabbing;
+    transform: scale(0.96);
+  }
+
+  .pronoun-chip.selected-chip {
+    background: #fef08a;
+    border-color: #eab308;
+    color: #854d0e;
+    box-shadow: 0 3px 0 #ca8a04;
+    transform: translateY(-2px);
+  }
+
+  /* Tarjetas de ejercicios */
+  .exercise-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border: 2px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+
+  .exercise-card.previously-mastered {
+    border-left: 8px solid #22c55e;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q-number {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #64748b;
+  }
+
+  .mastered-badge {
+    font-size: 0.82rem;
+    font-weight: bold;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .prompt-sentence {
+    font-size: 1.18rem;
+    color: #475569;
+    font-style: italic;
+  }
+
+  .answer-line {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #0f172a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .drop-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 3px dashed #3b82f6;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .drop-slot.drag-over {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+    transform: scale(1.04);
+  }
+
+  .drop-slot.filled {
+    border-style: solid;
+    background: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+  .drop-slot.correct-slot {
+    background: #dcfce7 !important;
+    border-color: var(--correct) !important;
+    color: #166534 !important;
+  }
+
+  .drop-slot.wrong-slot {
+    background: #fee2e2 !important;
+    border-color: var(--wrong) !important;
+    color: #991b1b !important;
+  }
+
+  .actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .action-btn {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+  }
+
+  .btn-check { background: #16a34a; }
+  .btn-new   { background: #ea580c; }
+
+  #score-banner {
+    display: none;
+    margin-top: 20px;
+    background: #fef9c3;
+    border: 3px solid #eab308;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #854d0e;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎒 Possessive Pronouns — 2nd Grade</h1>
+    <div class="controls-bar">
+      <div class="count-group">
+        <span>Questions:</span>
+        <button type="button" class="count-btn active" id="btnCount5" onclick="setQuestionCount(5)">5</button>
+        <button type="button" class="count-btn" id="btnCount10" onclick="setQuestionCount(10)">10</button>
+        <button type="button" class="count-btn" id="btnCount15" onclick="setQuestionCount(15)">15</button>
+      </div>
+      <div class="mastery-bar">
+        <span id="masteryText">🌟 Mastered: 0 / 50</span>
+        <button type="button" class="reset-progress-btn" onclick="resetMastery()" title="Reset progress">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cuadro fijo con únicamente los 7 pronombres -->
+  <div class="sticky-bank">
+    <div class="bank-hint">👇 Drag a pronoun to the blank box (or tap a pronoun, then tap the box)</div>
+    <div class="pronouns-list" id="pronounsBank"></div>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="actions-bar">
+    <button type="button" class="action-btn btn-check" onclick="gradeAll()">✅ Check Answers</button>
+    <button type="button" class="action-btn btn-new" onclick="generateSession()">🎲 New Questions</button>
+  </div>
+
+  <div id="score-banner"></div>
+</div>
+
+<script>
+const PRONOUNS = ["mine", "yours", "his", "hers", "its", "ours", "theirs"];
+
+const BANK_50 = [
+  // MINE (8)
+  { id: 1,  prompt: "This is my backpack.", prefix: "This backpack is", suffix: ".", answer: "mine" },
+  { id: 2,  prompt: "These are my crayons.", prefix: "These crayons are", suffix: ".", answer: "mine" },
+  { id: 3,  prompt: "That is my red lunchbox.", prefix: "That red lunchbox is", suffix: ".", answer: "mine" },
+  { id: 4,  prompt: "This is my teddy bear.", prefix: "This teddy bear is", suffix: ".", answer: "mine" },
+  { id: 5,  prompt: "Those are my blue sneakers.", prefix: "Those blue sneakers are", suffix: ".", answer: "mine" },
+  { id: 6,  prompt: "This is my coloring book.", prefix: "This coloring book is", suffix: ".", answer: "mine" },
+  { id: 7,  prompt: "That is my water bottle.", prefix: "That water bottle is", suffix: ".", answer: "mine" },
+  { id: 8,  prompt: "These are my stickers.", prefix: "These stickers are", suffix: ".", answer: "mine" },
+
+  // YOURS (7)
+  { id: 9,  prompt: "This is your pencil case.", prefix: "This pencil case is", suffix: ".", answer: "yours" },
+  { id: 10, prompt: "That is your yellow umbrella.", prefix: "That yellow umbrella is", suffix: ".", answer: "yours" },
+  { id: 11, prompt: "These are your building blocks.", prefix: "These building blocks are", suffix: ".", answer: "yours" },
+  { id: 12, prompt: "This is your sandwich.", prefix: "This sandwich is", suffix: ".", answer: "yours" },
+  { id: 13, prompt: "Those are your sunglasses.", prefix: "Those sunglasses are", suffix: ".", answer: "yours" },
+  { id: 14, prompt: "That is your notebook.", prefix: "That notebook is", suffix: ".", answer: "yours" },
+  { id: 15, prompt: "This is your skateboard.", prefix: "This skateboard is", suffix: ".", answer: "yours" },
+
+  // HIS (8)
+  { id: 16, prompt: "This is his soccer ball.", prefix: "This soccer ball is", suffix: ".", answer: "his" },
+  { id: 17, prompt: "That is Leo's green jacket.", prefix: "That green jacket is", suffix: ".", answer: "his" },
+  { id: 18, prompt: "These are his toy cars.", prefix: "These toy cars are", suffix: ".", answer: "his" },
+  { id: 19, prompt: "This is my brother's guitar.", prefix: "This guitar is", suffix: ".", answer: "his" },
+  { id: 20, prompt: "That is his baseball cap.", prefix: "That baseball cap is", suffix: ".", answer: "his" },
+  { id: 21, prompt: "Those are Mateo's boots.", prefix: "Those boots are", suffix: ".", answer: "his" },
+  { id: 22, prompt: "This is his dinosaur toy.", prefix: "This dinosaur toy is", suffix: ".", answer: "his" },
+  { id: 23, prompt: "That is Grandpa's hat.", prefix: "That hat is", suffix: ".", answer: "his" },
+
+  // HERS (8)
+  { id: 24, prompt: "This is her bicycle.", prefix: "This bicycle is", suffix: ".", answer: "hers" },
+  { id: 25, prompt: "That is Sofia's pink dress.", prefix: "That pink dress is", suffix: ".", answer: "hers" },
+  { id: 26, prompt: "These are her paintbrushes.", prefix: "These paintbrushes are", suffix: ".", answer: "hers" },
+  { id: 27, prompt: "This is my sister's doll.", prefix: "This doll is", suffix: ".", answer: "hers" },
+  { id: 28, prompt: "That is her jump rope.", prefix: "That jump rope is", suffix: ".", answer: "hers" },
+  { id: 29, prompt: "Those are Naomi's hair clips.", prefix: "Those hair clips are", suffix: ".", answer: "hers" },
+  { id: 30, prompt: "This is her purple tablet.", prefix: "This purple tablet is", suffix: ".", answer: "hers" },
+  { id: 31, prompt: "That is Mom's coffee mug.", prefix: "That coffee mug is", suffix: ".", answer: "hers" },
+
+  // ITS (5)
+  { id: 32, prompt: "This is the puppy's bone.", prefix: "This bone is", suffix: ".", answer: "its" },
+  { id: 33, prompt: "That is the cat's soft bed.", prefix: "That soft bed is", suffix: ".", answer: "its" },
+  { id: 34, prompt: "This is the bird's little nest.", prefix: "This little nest is", suffix: ".", answer: "its" },
+  { id: 35, prompt: "That is the dog's food bowl.", prefix: "That food bowl is", suffix: ".", answer: "its" },
+  { id: 36, prompt: "This is the bunny's carrot.", prefix: "This carrot is", suffix: ".", answer: "its" },
+
+  // OURS (7)
+  { id: 37, prompt: "This is our classroom.", prefix: "This classroom is", suffix: ".", answer: "ours" },
+  { id: 38, prompt: "That is our family dog.", prefix: "That family dog is", suffix: ".", answer: "ours" },
+  { id: 39, prompt: "These are our board games.", prefix: "These board games are", suffix: ".", answer: "ours" },
+  { id: 40, prompt: "This is our treehouse.", prefix: "This treehouse is", suffix: ".", answer: "ours" },
+  { id: 41, prompt: "That is our school bus.", prefix: "That school bus is", suffix: ".", answer: "ours" },
+  { id: 42, prompt: "Those are our beach towels.", prefix: "Those beach towels are", suffix: ".", answer: "ours" },
+  { id: 43, prompt: "This is our picnic basket.", prefix: "This picnic basket is", suffix: ".", answer: "ours" },
+
+  // THEIRS (7)
+  { id: 44, prompt: "This is their big house.", prefix: "This big house is", suffix: ".", answer: "theirs" },
+  { id: 45, prompt: "That is the twins' kite.", prefix: "That kite is", suffix: ".", answer: "theirs" },
+  { id: 46, prompt: "These are their roller skates.", prefix: "These roller skates are", suffix: ".", answer: "theirs" },
+  { id: 47, prompt: "This is my cousins' puppy.", prefix: "This puppy is", suffix: ".", answer: "theirs" },
+  { id: 48, prompt: "That is their blue tent.", prefix: "That blue tent is", suffix: ".", answer: "theirs" },
+  { id: 49, prompt: "Those are the kids' puzzles.", prefix: "Those puzzles are", suffix: ".", answer: "theirs" },
+  { id: 50, prompt: "This is their soccer team trophy.", prefix: "This trophy is", suffix: ".", answer: "theirs" }
+];
+
+const STORAGE_KEY = "naomi_possessive_mastered_v1";
+let questionCount = 5;
+let selectedChipValue = null;
+
+function getMasteredSet() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveMasteredSet(set) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+  } catch (e) {}
+  updateMasteryUI();
+}
+
+function updateMasteryUI() {
+  const mastered = getMasteredSet();
+  document.getElementById("masteryText").textContent = `🌟 Mastered: ${mastered.size} / ${BANK_50.length}`;
+}
+
+function resetMastery() {
+  localStorage.removeItem(STORAGE_KEY);
+  updateMasteryUI();
+  generateSession();
+}
+
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderBank() {
+  const bankEl = document.getElementById("pronounsBank");
+  bankEl.innerHTML = "";
+  PRONOUNS.forEach(word => {
+    const chip = document.createElement("div");
+    chip.className = "pronoun-chip";
+    chip.textContent = word;
+    chip.draggable = true;
+    chip.dataset.word = word;
+
+    // Drag start (Desktop / compatible browsers)
+    chip.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", word);
+      selectChip(word);
+    });
+
+    // Tap-to-select (iPad friendly)
+    chip.addEventListener("click", () => {
+      if (selectedChipValue === word) {
+        clearSelectedChip();
+      } else {
+        selectChip(word);
+      }
+    });
+
+    bankEl.appendChild(chip);
+  });
+}
+
+function selectChip(word) {
+  selectedChipValue = word;
+  document.querySelectorAll(".pronoun-chip").forEach(c => {
+    c.classList.toggle("selected-chip", c.dataset.word === word);
+  });
+}
+
+function clearSelectedChip() {
+  selectedChipValue = null;
+  document.querySelectorAll(".pronoun-chip").forEach(c => c.classList.remove("selected-chip"));
+}
+
+function setQuestionCount(n) {
+  questionCount = n;
+  [5, 10, 15].forEach(num => {
+    document.getElementById(`btnCount${num}`).classList.toggle("active", num === n);
+  });
+  generateSession();
+}
+
+function placeWordInSlot(slot, word) {
+  slot.textContent = word;
+  slot.dataset.value = word;
+  slot.classList.add("filled");
+  slot.classList.remove("correct-slot", "wrong-slot");
+}
+
+function generateSession() {
+  clearSelectedChip();
+  const banner = document.getElementById("score-banner");
+  banner.style.display = "none";
+  banner.innerHTML = "";
+
+  const mastered = getMasteredSet();
+  const unmasteredPool = shuffle(BANK_50.filter(item => !mastered.has(item.id)));
+  const masteredPool = shuffle(BANK_50.filter(item => mastered.has(item.id)));
+
+  // Prioriza preguntas que aún no ha tenido bien; si ya casi acaba las 50, completa con las ya dominadas
+  const chosen = [...unmasteredPool, ...masteredPool].slice(0, questionCount);
+
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+
+  chosen.forEach((item, idx) => {
+    const isMastered = mastered.has(item.id);
+    const card = document.createElement("div");
+    card.className = "exercise-card" + (isMastered ? " previously-mastered" : "");
+    card.dataset.id = item.id;
+    card.dataset.answer = item.answer;
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+    top.innerHTML = `<span class="q-number">Question ${idx + 1}</span>` +
+      (isMastered ? `<span class="mastered-badge">✅ Already mastered</span>` : ``);
+
+    const prompt = document.createElement("div");
+    prompt.className = "prompt-sentence";
+    prompt.textContent = item.prompt;
+
+    const line = document.createElement("div");
+    line.className = "answer-line";
+
+    const prefixSpan = document.createElement("span");
+    prefixSpan.textContent = item.prefix;
+
+    const slot = document.createElement("div");
+    slot.className = "drop-slot";
+    slot.textContent = "___";
+    slot.dataset.value = "";
+
+    // Eventos Drag & Drop
+    slot.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      slot.classList.add("drag-over");
+    });
+
+    slot.addEventListener("dragleave", () => {
+      slot.classList.remove("drag-over");
+    });
+
+    slot.addEventListener("drop", (e) => {
+      e.preventDefault();
+      slot.classList.remove("drag-over");
+      const word = e.dataTransfer.getData("text/plain") || selectedChipValue;
+      if (word) {
+        placeWordInSlot(slot, word);
+        clearSelectedChip();
+      }
+    });
+
+    // Evento Tap en iPad: si hay chip seleccionado lo coloca; si ya tiene palabra y no hay chip, la borra
+    slot.addEventListener("click", () => {
+      if (selectedChipValue) {
+        placeWordInSlot(slot, selectedChipValue);
+        clearSelectedChip();
+      } else if (slot.dataset.value) {
+        slot.textContent = "___";
+        slot.dataset.value = "";
+        slot.classList.remove("filled", "correct-slot", "wrong-slot");
+      }
+    });
+
+    const suffixSpan = document.createElement("span");
+    suffixSpan.textContent = item.suffix;
+
+    line.appendChild(prefixSpan);
+    line.appendChild(slot);
+    line.appendChild(suffixSpan);
+
+    card.appendChild(top);
+    card.appendChild(prompt);
+    card.appendChild(line);
+    container.appendChild(card);
+  });
+}
+
+function gradeAll() {
+  const cards = document.querySelectorAll(".exercise-card");
+  let totalCorrect = 0;
+  const totalQuestions = cards.length;
+  const mastered = getMasteredSet();
+
+  cards.forEach(card => {
+    const id = Number(card.dataset.id);
+    const expected = card.dataset.answer;
+    const slot = card.querySelector(".drop-slot");
+    const userVal = slot.dataset.value;
+
+    slot.classList.remove("correct-slot", "wrong-slot");
+
+    if (userVal === expected) {
+      slot.classList.add("correct-slot");
+      totalCorrect++;
+      mastered.add(id);
+
+      // Mostrar insignia de dominada en la tarjeta al instante
+      const top = card.querySelector(".card-top");
+      if (!top.querySelector(".mastered-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "mastered-badge";
+        badge.textContent = "✅ Mastered!";
+        top.appendChild(badge);
+      }
+      card.classList.add("previously-mastered");
+    } else {
+      slot.classList.add("wrong-slot");
+    }
+  });
+
+  saveMasteredSet(mastered);
+
+  const banner = document.getElementById("score-banner");
+  const ratio = totalCorrect / totalQuestions;
+  let saludo = "";
+
+  if (ratio === 1) {
+    saludo = "🌟 Awesome job! Every single one is correct!";
+  } else if (ratio >= 0.8) {
+    saludo = "👏 Great job! Check the red box and try again.";
+  } else if (ratio >= 0.5) {
+    saludo = "💪 Good try! Fix the red boxes and check again.";
+  } else {
+    saludo = "🧐 Keep practicing! Check who owns the object in each sentence.";
+  }
+
+  banner.style.display = "block";
+  banner.innerHTML = `${saludo}<br>Score: <strong>${totalCorrect} out of ${totalQuestions}</strong> (Total mastered: ${mastered.size}/50)`;
+  banner.scrollIntoView({ behavior: "smooth" });
+}
+
+renderBank();
+updateMasteryUI();
+generateSession();
+</script>
+</body>
+</html>

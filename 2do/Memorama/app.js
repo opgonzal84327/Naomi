@@ -115,23 +115,42 @@ function getAllDecks() {
   return [...baseWithOverrides, ...customList];
 }
 
-function populateDeckSelect() {
-  const select = document.getElementById("deck-select");
-  if (!select) return;
-  const currentVal = select.value;
-  select.innerHTML = "";
+function getAllDecks() {
+  const loteriaAsMemoryDecks = (typeof LOTERIA_DECKS !== "undefined" ? LOTERIA_DECKS : []).map(ld => ({
+    id: ld.id,
+    title: ld.title,
+    lang: ld.lang || "en-US",
+    pairs: ld.cards.map(c => ({
+      a: { type: "text", value: c.word, speak: c.speak || c.word },
+      b: {
+        type: c.boardType === "math" ? "text" : c.boardType,
+        value: c.boardVal,
+        speak: c.boardVal
+      }
+    }))
+  }));
 
-  getAllDecks().forEach(deck => {
-    const opt = document.createElement("option");
-    opt.value = deck.id;
-    opt.textContent = `${deck.title} (${deck.pairs.length} pares)`;
-    select.appendChild(opt);
+  const combinedStatic = [...DEFAULT_DECKS, ...loteriaAsMemoryDecks];
+
+  const baseWithOverrides = combinedStatic.map(deck => {
+    const overrides = (state.deckOverrides && state.deckOverrides[deck.id]) || null;
+    if (!overrides) return deck;
+    const updatedPairs = deck.pairs.map((pair, idx) => {
+      if (overrides[idx]) {
+        return {
+          ...pair,
+          b: { type: "image", value: overrides[idx], fallbackEmoji: pair.b.value }
+        };
+      }
+      return pair;
+    });
+    return { ...deck, pairs: updatedPairs };
   });
 
-  if (currentVal && getAllDecks().some(d => d.id === currentVal)) {
-    select.value = currentVal;
-  }
+  const customList = Object.values(state.customDecks || {});
+  return [...baseWithOverrides, ...customList];
 }
+
 
 // =========================================================
 // 4. NAVEGACIÓN ENTRE PANTALLAS Y AUDIO (VOZ + EFECTOS)

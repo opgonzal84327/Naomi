@@ -106,6 +106,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="decks.js"></script>
+  <script src="loteria-decks.js"></script>
 
   <script>
     // =========================================================
@@ -124,6 +125,19 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+
+    // Lista unificada: Mazos del Memorama + Mazos grandes de Lotería
+    const ALL_STUDIO_DECKS = [
+      ...(typeof DEFAULT_DECKS !== "undefined" ? DEFAULT_DECKS : []),
+      ...(typeof LOTERIA_DECKS !== "undefined" ? LOTERIA_DECKS.map(ld => ({
+        id: ld.id,
+        title: ld.title,
+        pairs: ld.cards.map(c => ({
+          a: { value: c.word },
+          b: { type: c.boardType, value: c.boardVal }
+        }))
+      })) : [])
+    ];
 
     let overrides = {};
     let loadedImg = null;
@@ -145,7 +159,7 @@
     function initStudio() {
       const deckSel = document.getElementById("studio-deck-select");
       deckSel.innerHTML = "";
-      DEFAULT_DECKS.forEach(d => {
+      ALL_STUDIO_DECKS.forEach(d => {
         const opt = document.createElement("option");
         opt.value = d.id;
         opt.textContent = d.title;
@@ -164,7 +178,7 @@
 
     function loadDeckWords() {
       const deckId = document.getElementById("studio-deck-select").value;
-      const deck = DEFAULT_DECKS.find(d => d.id === deckId);
+      const deck = ALL_STUDIO_DECKS.find(d => d.id === deckId);
       const wordSel = document.getElementById("studio-word-select");
       wordSel.innerHTML = "";
       if (!deck) return;
@@ -181,7 +195,7 @@
     function showCurrentCard() {
       const deckId = document.getElementById("studio-deck-select").value;
       const idx = parseInt(document.getElementById("studio-word-select").value, 10);
-      const deck = DEFAULT_DECKS.find(d => d.id === deckId);
+      const deck = ALL_STUDIO_DECKS.find(d => d.id === deckId);
       if (!deck || isNaN(idx)) return;
 
       const pair = deck.pairs[idx];
@@ -275,7 +289,7 @@
       if (!loadedImg) return alert("Primero sube una imagen.");
       const deckId = document.getElementById("studio-deck-select").value;
       const idx = parseInt(document.getElementById("studio-word-select").value, 10);
-      const deck = DEFAULT_DECKS.find(d => d.id === deckId);
+      const deck = ALL_STUDIO_DECKS.find(d => d.id === deckId);
       const wordName = deck.pairs[idx].a.value.toLowerCase().replace(/\s+/g, "-");
 
       const link = document.createElement("a");
@@ -305,4 +319,3 @@
   </script>
 </body>
 </html>
-

@@ -82,9 +82,9 @@ function listenDeckOverrides() {
 
 function populateLoteriaDeckSelect() {
   const select = document.getElementById("loteria-deck-select");
-  if (!select || typeof LOTERIA_DECKS === "undefined") return;
+  if (!select) return;
   select.innerHTML = "";
-  LOTERIA_DECKS.forEach(deck => {
+  getAllLoteriaDecks().forEach(deck => {
     const opt = document.createElement("option");
     opt.value = deck.id;
     opt.textContent = deck.title;
@@ -203,7 +203,7 @@ function createLoteriaRoom() {
   const gameMode = document.getElementById("game-mode-select").value;
   const callerSpeed = parseInt(document.getElementById("caller-speed-select").value, 10);
 
-  const deckObj = LOTERIA_DECKS.find(d => d.id === deckId) || LOTERIA_DECKS[0];
+  const deckObj = getAllLoteriaDecks().find(d => d.id === deckId) || LOTERIA_DECKS[0];
   const code = generateRoomCode();
   const drawnDeck = buildLoteriaDeck(deckObj, deckSize);
 
@@ -290,7 +290,7 @@ function startLoteriaMatch() {
 function startNewRound() {
   if (!state.isHost || !state.roomData) return;
   const room = state.roomData;
-  const deckObj = LOTERIA_DECKS.find(d => d.id === room.deckId) || LOTERIA_DECKS[0];
+  const deckObj = getAllLoteriaDecks().find(d => d.id === room.deckId) || LOTERIA_DECKS[0];
   const newDeck = buildLoteriaDeck(deckObj, room.deckSize);
   const nextRound = (room.roundNumber || 1) + 1;
 
@@ -564,4 +564,24 @@ function showVictoryModal(room) {
 
   document.getElementById("btn-modal-new-round").classList.toggle("hidden", !state.isHost);
   modal.classList.remove("hidden");
+}
+
+function getAllLoteriaDecks() {
+  const baseLoteria = typeof LOTERIA_DECKS !== "undefined" ? LOTERIA_DECKS : [];
+  const memoryDecks = typeof DEFAULT_DECKS !== "undefined" ? DEFAULT_DECKS : [];
+
+  const convertedMemory = memoryDecks.map(md => ({
+    id: md.id,
+    title: `${md.title} (${md.pairs.length} cartas)`,
+    lang: md.lang || "en-US",
+    cards: md.pairs.map((p, idx) => ({
+      id: idx,
+      word: p.a.value,
+      speak: p.a.speak || p.a.value,
+      boardType: p.b.type === "emoji" ? "emoji" : (p.b.type === "image" ? "image" : "math"),
+      boardVal: p.b.value
+    }))
+  }));
+
+  return [...baseLoteria, ...convertedMemory];
 }

@@ -624,3 +624,19 @@ input[type="text"]:focus, select:focus {
   background: #fef3c7;
   border: 2px solid var(--gold);
 }
+/* PISTA VISUAL DE TIPO AL VOLTEAR LA PRIMERA CARTA */
+.memory-card.hint-candidate .card-back {
+  background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+  border: 3px solid #fef08a;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+  transform: scale(1.03);
+}
+
+.memory-card.hint-candidate .card-back::after {
+  content: "🔍✨";
+}
+
+.memory-card.hint-same-side .card-back {
+  opacity: 0.55;
+  filter: grayscale(35%);
+}

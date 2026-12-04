@@ -33,6 +33,8 @@ const state = {
   roomRef: null,
   roomData: null,
   customDecks: {},
+  deckOverrides: {},
+  visualHintEnabled: true, // <-- Agrega esta línea
   localLock: false
 };
 
@@ -259,6 +261,7 @@ function buildCardsFromDeck(deckId, pairsOption) {
     cards.push({
       uid: `c_${idx}_a`,
       pairId: idx,
+      side: "a",
       lang: deck.lang || "en-US",
       content: pair.a,
       flipped: false,
@@ -267,12 +270,14 @@ function buildCardsFromDeck(deckId, pairsOption) {
     cards.push({
       uid: `c_${idx}_b`,
       pairId: idx,
+      side: "b",
       lang: deck.lang || "en-US",
       content: pair.b,
       flipped: false,
       matched: false
     });
   });
+
 
   return cards.sort(() => Math.random() - 0.5);
 }
@@ -491,6 +496,17 @@ function startOnlineGame() {
 // =========================================================
 // 7. LÓGICA DEL TABLERO Y TURNOS
 // =========================================================
+function toggleVisualHint() {
+  state.visualHintEnabled = !state.visualHintEnabled;
+  const btn = document.getElementById("btn-toggle-hint");
+  if (btn) {
+    btn.textContent = state.visualHintEnabled ? "💡 Pista: ON" : "💡 Pista: OFF";
+    btn.classList.toggle("btn-secondary", state.visualHintEnabled);
+    btn.classList.toggle("btn-outline", !state.visualHintEnabled);
+  }
+  renderGameBoard();
+}
+
 function renderGameBoard() {
   const room = state.roomData;
   if (!room) return;
@@ -526,11 +542,19 @@ function renderGameBoard() {
   grid.innerHTML = "";
 
   const flippedIndices = room.flippedIndices || [];
+  // Detecta la primera carta volteada (si solo hay 1 abierta) para activar la pista de tipo
+  const firstFlippedCard = flippedIndices.length === 1 ? cards[flippedIndices[0]] : null;
 
   cards.forEach((card, index) => {
     const isFlipped = card.matched || flippedIndices.includes(index);
+    let hintClass = "";
+
+    if (state.visualHintEnabled && !isFlipped && firstFlippedCard && firstFlippedCard.side) {
+      hintClass = card.side !== firstFlippedCard.side ? "hint-candidate" : "hint-same-side";
+    }
+
     const cardEl = document.createElement("div");
-    cardEl.className = `memory-card ${isFlipped ? "flipped" : ""} ${card.matched ? "matched" : ""}`;
+    cardEl.className = `memory-card ${isFlipped ? "flipped" : ""} ${card.matched ? "matched" : ""} ${hintClass}`;
 
     const frontHtml = buildCardFrontHtml(card);
     cardEl.innerHTML = `
@@ -544,6 +568,7 @@ function renderGameBoard() {
     grid.appendChild(cardEl);
   });
 }
+
 
 
 function buildCardFrontHtml(card) {

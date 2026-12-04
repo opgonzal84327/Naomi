@@ -592,23 +592,25 @@ function gradeAll() {
     totalQuestions++;
     const row = item.querySelector('.choices-row');
     const expected = row.dataset.expected;
-    const selectedBtn = row.querySelector('.choice-btn.selected');
+    // Busca tanto el botón recién elegido como el que ya había quedado en verde
+    const chosenBtn = row.querySelector('.choice-btn.selected, .choice-btn.correct-choice');
 
     row.querySelectorAll('.choice-btn').forEach(b => {
       b.classList.remove('correct-choice', 'wrong-choice');
     });
 
-    if (selectedBtn) {
-      if (selectedBtn.dataset.value === expected) {
-        selectedBtn.classList.remove('selected');
-        selectedBtn.classList.add('correct-choice');
+    if (chosenBtn) {
+      if (chosenBtn.dataset.value === expected) {
+        chosenBtn.classList.remove('selected');
+        chosenBtn.classList.add('correct-choice');
         totalCorrect++;
       } else {
-        selectedBtn.classList.remove('selected');
-        selectedBtn.classList.add('wrong-choice');
+        chosenBtn.classList.remove('selected');
+        chosenBtn.classList.add('wrong-choice');
       }
     }
   });
+
 
   const banner = document.getElementById('score-banner');
   const ratio = totalCorrect / totalQuestions;

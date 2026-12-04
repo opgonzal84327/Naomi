@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎉 Lotería Mágica — Aprende Jugando</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="loteria-style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- CABECERA GLOBAL -->
+    <header class="app-header">
+      <h1 class="logo" onclick="goHome()">🎉 Lotería Mágica 🎉</h1>
+      <div class="header-controls">
+        <div class="voice-controls" title="Velocidad de lectura">
+          <span>🔊 Voz:</span>
+          <select id="voice-speed">
+            <option value="0.65">🐢 Lento</option>
+            <option value="0.95" selected>🐇 Normal</option>
+            <option value="1.2">⚡ Rápido</option>
+          </select>
+        </div>
+        <a href="index.html" class="btn btn-sm btn-outline" title="Ir al Memorama">🃏 Memorama</a>
+      </div>
+    </header>
+
+    <!-- PANTALLA 1: INICIO Y AVATAR -->
+    <section id="screen-home" class="card-panel active">
+      <h2>¡Elige tu personaje!</h2>
+      <div class="form-group">
+        <label for="player-name">Tu nombre:</label>
+        <input type="text" id="player-name" placeholder="Ej. Naomi, Papá, Mamá..." maxlength="16" />
+      </div>
+
+      <div class="form-group">
+        <label>Tu avatar:</label>
+        <div class="avatar-grid" id="avatar-picker">
+          <button type="button" class="avatar-btn selected" data-avatar="🦄">🦄</button>
+          <button type="button" class="avatar-btn" data-avatar="🦖">🦖</button>
+          <button type="button" class="avatar-btn" data-avatar="🐱">🐱</button>
+          <button type="button" class="avatar-btn" data-avatar="🐶">🐶</button>
+          <button type="button" class="avatar-btn" data-avatar="🦊">🦊</button>
+          <button type="button" class="avatar-btn" data-avatar="🐼">🐼</button>
+          <button type="button" class="avatar-btn" data-avatar="🚀">🚀</button>
+          <button type="button" class="avatar-btn" data-avatar="🌟">🌟</button>
+        </div>
+      </div>
+
+      <div class="mode-buttons">
+        <button type="button" class="btn btn-primary" onclick="openSetupScreen()">🏠 Crear Sala de Lotería</button>
+        <button type="button" class="btn btn-secondary" onclick="showJoinBox()">🔑 Unirme con Código</button>
+      </div>
+
+      <div id="join-box" class="join-box hidden">
+        <label for="room-code-input">Código de sala (4 letras):</label>
+        <div class="join-row">
+          <input type="text" id="room-code-input" placeholder="ABCD" maxlength="4" style="text-transform:uppercase;" />
+          <button type="button" class="btn btn-accent" onclick="joinRoom()">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CONFIGURACIÓN DE PARTIDA -->
+    <section id="screen-setup" class="card-panel hidden">
+      <h2>⚙️ Configurar Lotería</h2>
+
+      <div class="form-group">
+        <label for="loteria-deck-select">Tema a practicar:</label>
+        <select id="loteria-deck-select"></select>
+      </div>
+
+      <div class="setup-grid">
+        <div class="form-group">
+          <label for="deck-size-select">Cartas en el mazo:</label>
+          <select id="deck-size-select">
+            <option value="30">30 cartas (Rápida)</option>
+            <option value="40">40 cartas (Media)</option>
+            <option value="54" selected>54 cartas (Completa)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="board-size-select">Tamaño de tabla:</label>
+          <select id="board-size-select">
+            <option value="9">3 × 3 (9 casillas - Niños)</option>
+            <option value="16" selected>4 × 4 (16 casillas - Clásica)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="game-mode-select">Modo de juego:</label>
+          <select id="game-mode-select">
+            <option value="normal" selected>👀 Normal (Texto + Voz + Historial)</option>
+            <option value="audio">🎧 Solo Audio (Reto Avanzado sin historial)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="caller-speed-select">Velocidad del Gritón:</label>
+          <select id="caller-speed-select">
+            <option value="0">🖐️ Manual (Yo paso la carta)</option>
+            <option value="4500">⚡ Rápido (cada 4.5 seg)</option>
+            <option value="6500" selected>🐇 Normal (cada 6.5 seg)</option>
+            <option value="9000">🐢 Tranquilo (cada 9 seg)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setup-actions">
+        <button type="button" class="btn btn-outline" onclick="goHome()">⬅️ Volver</button>
+        <button type="button" class="btn btn-primary" onclick="createLoteriaRoom()">🚀 Abrir Sala</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: SALA DE ESPERA (LOBBY) -->
+    <section id="screen-lobby" class="card-panel hidden">
+      <h2>Sala de Lotería: <span id="lobby-code" class="code-badge">----</span></h2>
+      <p class="subtitle">Comparte este código para que entren desde otro iPad o celular</p>
+      <div id="lobby-config-summary" class="summary-pill"></div>
+      <div id="lobby-players" class="players-list"></div>
+
+      <div class="setup-actions">
+        <button type="button" class="btn btn-outline" onclick="leaveRoom()">Salir</button>
+        <button type="button" id="btn-start-loteria" class="btn btn-primary" onclick="startLoteriaMatch()">▶️ ¡Comenzar Lotería!</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: TABLERO DE JUEGO -->
+    <section id="screen-game" class="game-area hidden">
+      <!-- BARRA SUPERIOR DE JUGADORES Y CONTROLES DEL ANFITRIÓN -->
+      <div class="game-top-bar">
+        <div class="room-tag">Sala: <strong id="game-room-code">----</strong></div>
+        <div id="players-bar" class="players-bar"></div>
+        <div class="host-controls">
+          <button type="button" id="btn-pause-game" class="btn btn-sm btn-secondary hidden" onclick="togglePauseGame()">⏸️ Pausa</button>
+          <button type="button" id="btn-new-round" class="btn btn-sm btn-accent hidden" onclick="startNewRound()">🔄 Nueva Ronda</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="leaveRoom()">Salir</button>
+        </div>
+      </div>
+
+      <!-- AVISO DE PAUSA SINCRONIZADO -->
+      <div id="pause-banner" class="pause-banner hidden">
+        ⏸️ <strong>Juego en pausa</strong> — ¡Volvemos enseguida!
+      </div>
+
+      <!-- ZONA DEL GRITÓN (CARTA ACTUAL) -->
+      <div class="caller-card-box">
+        <div class="caller-status">
+          <span id="deck-counter">Carta 0 / 54</span>
+          <span id="mode-badge" class="mode-badge">👀 Normal</span>
+        </div>
+
+        <div id="current-called-display" class="called-display">
+          <span class="waiting-text">Preparando el mazo...</span>
+        </div>
+
+        <div class="caller-actions">
+          <button type="button" id="btn-repeat-audio" class="btn btn-sm btn-secondary" onclick="repeatCurrentAudio()">🔁 Repetir palabra</button>
+          <button type="button" id="btn-next-card" class="btn btn-sm btn-primary hidden" onclick="drawNextCard()">➡️ Siguiente carta</button>
+        </div>
+      </div>
+
+      <!-- HISTORIAL DE CARTAS PASADAS (Se oculta en modo Solo Audio) -->
+      <div id="history-strip-wrapper" class="history-wrapper">
+        <span class="history-label">Cartas que ya salieron:</span>
+        <div id="history-strip" class="history-strip"></div>
+      </div>
+
+      <!-- TABLA DEL JUGADOR -->
+      <div id="player-board" class="loteria-board"></div>
+
+      <!-- BOTÓN DE LOTERÍA -->
+      <div class="loteria-claim-bar">
+        <button type="button" id="btn-claim-loteria" class="btn btn-loteria" onclick="claimLoteria()">🎉 ¡LOTERÍA! 🎉</button>
+      </div>
+    </section>
+
+    <!-- MODAL DE GANADOR -->
+    <div id="victory-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🏆 ¡LOTERÍA! 🏆</h2>
+        <p id="victory-text" class="victory-msg"></p>
+        <div class="setup-actions">
+          <button type="button" id="btn-modal-new-round" class="btn btn-primary hidden" onclick="startNewRound()">🔄 Nueva Ronda (Mismo grupo)</button>
+          <button type="button" class="btn btn-outline" onclick="leaveRoom()">🏠 Volver al Inicio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+
+  <!-- Mazos de respaldo (por si ya subiste fotos en imagenes.html) + Mazos exclusivos de Lotería -->
+  <script src="decks.js"></script>
+  <script src="loteria-decks.js"></script>
+  <script src="loteria-app.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@ const CUENTOS = {
         temaTexto: "Empatía y Amistad",
         titulo: "El lenguaje secreto de los árboles",
         resumen: "Bram, un pequeño tejón con una trompeta de bellota, descubre en el bosque que el silencio guarda las mejores canciones.",
-        imagen: "imagenes/arboles.jpg",
+        imagen: "imagenes/arboles.webp",
         emojiRespaldo: "🦡",
         parrafos: [
             "En lo más profundo del Bosque de los Ecos vivía Bram, un pequeño tejón con una trompeta de bellota que llevaba a todas partes. A Bram le encantaba hacer ruido. Tocaba su trompeta al despertar, al buscar moras y hasta cuando perseguía mariposas.",
@@ -38,7 +38,7 @@ const CUENTOS = {
         temaTexto: "Valentía y Confianza",
         titulo: "El puente de los monos valientes",
         resumen: "Milo, un pequeño mono tití, descubre que dar un pasito pequeñito basta para cruzar el Puente de las Lianas Colgantes.",
-        imagen: "imagenes/monos.jpg",
+        imagen: "imagenes/monos.webp",
         emojiRespaldo: "🐒",
         parrafos: [
             "En la selva de las lianas doradas, Milo, un pequeño mono tití de cola anillada, tenía un secreto: sus patas eran muy rápidas en el suelo, pero cuando miraba hacia las ramas altas, su panza se llenaba de mariposas nerviosas.",
@@ -72,7 +72,7 @@ const CUENTOS = {
         temaTexto: "Paciencia y Calma",
         titulo: "El castillo de las mil piezas",
         resumen: "Cuando un abejorro tira su torre, la ardilla Pip descubre entre las piezas caídas un pasadizo secreto para construir algo mejor.",
-        imagen: "imagenes/castillo.jpg",
+        imagen: "imagenes/castillo.webp",
         emojiRespaldo: "🐿️",
         parrafos: [
             "En la colina de los vientos suaves vivía Pip, una ardilla arquitecta famosa por construir los palacios de bellotas, ramitas y piedras de río más altos del bosque.",
@@ -106,7 +106,7 @@ const CUENTOS = {
         temaTexto: "Valentía y Confianza",
         titulo: "La pista de las flechas invisibles",
         resumen: "Lía, una pequeña nutria patinadora, aprende el secreto de una libélula para deslizarse tranquila y segura por su propio carril de hielo.",
-        imagen: "imagenes/patines.jpg",
+        imagen: "imagenes/patines.webp",
         emojiRespaldo: "🦦",
         parrafos: [
             "En el Valle de Cristal, donde los caminos estaban hechos de hielo pulido que no derretía el sol, vivía Lía, una pequeña nutria a la que le encantaba deslizarse sobre sus patines de concha nacarada.",
@@ -139,7 +139,7 @@ const CUENTOS = {
         temaTexto: "Empatía y Amistad",
         titulo: "El secreto de las agujetas",
         resumen: "Tadeo, un erizo veloz, recuerda lo difícil que era atar sus propias botas para enseñar con paciencia al pequeño Nino.",
-        imagen: "imagenes/agujetas.jpg",
+        imagen: "imagenes/agujetas.webp",
         emojiRespaldo: "🦔",
         parrafos: [
             "En la Aldea de los Erizos Saltarines vivía Tadeo, un erizo veloz que sabía trepar árboles en tres segundos, hacer volteretas hacia atrás y atar las lianas de sus botas con los ojos cerrados.",
@@ -174,7 +174,7 @@ const CUENTOS = {
         temaTexto: "Valentía y Confianza",
         titulo: "El botón de las sombras traviesas",
         resumen: "Clara, una pequeña gata blanca, descubre con su linterna de estrella que las sombras y los ruidos de la noche son solo un teatro mágico.",
-        imagen: "imagenes/sombras.jpg",
+        imagen: "imagenes/sombras.webp",
         emojiRespaldo: "🐱",
         parrafos: [
             "En una casa en lo alto de una colina vivía Clara, una pequeña gata blanca con ojos color miel. Durante el día, Clara era la exploradora más valiente del jardín. Pero cuando llegaba la noche y se apagaban las luces, su cuarto parecía transformarse.",
@@ -207,7 +207,7 @@ const CUENTOS = {
         temaTexto: "Trabajo en Equipo",
         titulo: "La directora de la orquesta sin músicos",
         resumen: "Oli, una pequeña nutria con batuta de sauce, descubre que la música en grupo suena mucho mejor cuando todos inventan juntos.",
-        imagen: "imagenes/orquesta.jpg",
+        imagen: "imagenes/orquesta.webp",
         emojiRespaldo: "🦦",
         parrafos: [
             "En el Bosque de las Campanas vivía Oli, una pequeña nutria con una batuta hecha de rama de sauce. Oli era brillante inventando juegos y canciones. En su madriguera, donde jugaba sola con sus caracoles y piedras pintadas, ella decidía exactamente cómo sonaba cada nota y cuándo empezaba el concierto.",
@@ -245,7 +245,7 @@ const CUENTOS = {
         temaTexto: "Calma y Ritmos",
         titulo: "El mapa de las nubes quietas",
         resumen: "Rayo, un halcón súper veloz, aprende a bajar el ritmo junto al perezoso Lento para descubrir el secreto del Nido del Arcoíris.",
-        imagen: "imagenes/nubes.jpg",
+        imagen: "imagenes/nubes.webp",
         emojiRespaldo: "🦅",
         parrafos: [
             "En lo alto de la Montaña de Algodón vivía Rayo, un pequeño halcón peregrino al que le encantaba hacer todo a máxima velocidad. Comía sus bayas en dos bocados, volaba dando piruetas supersónicas y siempre llegaba el primero a todas partes.",
@@ -280,7 +280,7 @@ const CUENTOS = {
         temaTexto: "Empatía y Amistad",
         titulo: "El semáforo de las palabras",
         resumen: "Jimena aprende un truco muy divertido para esperar su turno cuando mamá y papá quieren platicar al llegar a casa.",
-        imagen: "imagenes/semaforo.jpg",
+        imagen: "imagenes/semaforo.webp",
         emojiRespaldo: "🚦",
         parrafos: [
             "A Jimena le encantaba la hora en que se abría la puerta principal. Cuando ella se quedaba en casa con su papá, esperaba toda la tarde el sonido de las llaves de su mamá. Y cuando se quedaba con su mamá, contaba los minutos para escuchar los pasos de su papá llegando del trabajo.",
@@ -330,7 +330,7 @@ const CUENTOS = {
         temaTexto: "Energía y Preparación",
         titulo: "El secreto de los cohetes antes de despegar",
         resumen: "Astro, un pequeño zorro piloto, descubre por qué calentar los propulsores de su nave espacial es el secreto para hacer acrobacias increíbles.",
-        imagen: "imagenes/cohetes.jpg",
+        imagen: "imagenes/cohetes.webp",
         emojiRespaldo: "🚀",
         parrafos: [
             "En la Base Espacial de la Luna de Queso vivía Astro, un pequeño zorro piloto que tenía la nave más rápida de toda la galaxia: el <em>Cometa Veloz</em>.",
@@ -364,7 +364,7 @@ const CUENTOS = {
         temaTexto: "Esfuerzo y Dedicación",
         titulo: "El puente al que le faltaban tres tablas",
         resumen: "Beni, un castor carpintero muy veloz, descubre por qué colocar hasta la última tabla hace que el Desfile de los Caracoles Luminosos brille completo.",
-        imagen: "imagenes/puente-tablas.jpg",
+        imagen: "imagenes/puente-tablas.webp",
         emojiRespaldo: "🦫",
         parrafos: [
             "En el Bosque de los Arroyos Cantarines vivía Beni, un pequeño castor carpintero al que le encantaba construir puentes de madera para cruzar de una orilla a otra. Beni era muy rápido con su martillo y su serrucho, pero tenía una costumbre: cuando un puente ya estaba casi listo, le daban ganas de irse a jugar al tobogán de barro y dejaba los últimos detalles sin terminar.",
@@ -397,7 +397,7 @@ const CUENTOS = {
         temaTexto: "Actitud Positiva",
         titulo: "Los dos pares de lentes de Maya",
         resumen: "Maya, una pequeña zorrita exploradora, encuentra dos pares de lentes mágicos que transforman las tareas aburridas en una búsqueda de tesoros.",
-        imagen: "imagenes/lentes-maya.jpg",
+        imagen: "imagenes/lentes-maya.webp",
         emojiRespaldo: "🦊",
         parrafos: [
             "En la Aldea de las Flores de Cristal vivía Maya, una pequeña zorrita con una cola esponjosa a la que le encantaba explorar. Un día, mientras buscaba piedras brillantes cerca de una cueva de cuarzo, encontró una cajita de madera tallada que tenía adentro dos pares de lentes mágicos: unos con cristales de color gris nublado y otros con cristales de color amarillo sol.",
@@ -428,7 +428,7 @@ const CUENTOS = {
         temaTexto: "Autonomía y Confianza",
         titulo: "La mochila de las herramientas invisibles",
         resumen: "Kira, una pequeña tejón exploradora, descubre que su mochila de hojas de plata guarda su propio ingenio y fuerza para superar retos sin ayuda.",
-        imagen: "imagenes/mochila.jpg",
+        imagen: "imagenes/mochila.webp",
         emojiRespaldo: "🦡",
         parrafos: [
             "En el Bosque de los Cerezos Brillantes vivía Kira, una pequeña tejón exploradora que llevaba a todas partes una mochila tejida con hojas de plata. Kira estaba convencida de que su mochila estaba vacía porque nunca encontraba nada dentro cuando metía la pata.",
@@ -461,7 +461,7 @@ const CUENTOS = {
         temaTexto: "Valentía y Superación",
         titulo: "Las medallas de los exploradores de ruedas",
         resumen: "Bruno, un pequeño pangolín patinador, descubre junto a la ardilla Tina que los raspones son medallas de valentía al intentar trucos nuevos.",
-        imagen: "imagenes/medallas-ruedas.jpg",
+        imagen: "imagenes/medallas-ruedas.webp",
         emojiRespaldo: "🛼",
         parrafos: [
             "En la Ciudad de los Toboganes de Piedra vivía Bruno, un pequeño pangolín al que le encantaba rodar a toda velocidad por las rampas del parque usando sus patines de madera pulida.",
@@ -495,7 +495,7 @@ const CUENTOS = {
         temaTexto: "Aventuras y Risa",
         titulo: "La nube que tenía hipo",
         resumen: "Nubarrón, una nube elegante con sombrero de copa, sufre un ataque de hipo gigante que hace llover calcetines rayados y burbujas de fresa.",
-        imagen: "imagenes/nube-hipo.jpg",
+        imagen: "imagenes/nube-hipo.webp",
         emojiRespaldo: "☁️",
         parrafos: [
             "En lo más alto del cielo azul vivía Nubarrón, una nube gordita y muy elegante que siempre llevaba un sombrero de copa hecho de neblina. A Nubarrón le encantaba hacer llover gotitas frescas sobre los jardines para que crecieran las flores.",
@@ -531,7 +531,7 @@ const CUENTOS = {
         temaTexto: "Aventuras y Risa",
         titulo: "El dragón que estornudaba confeti",
         resumen: "Chispas, un pequeño dragón turquesa alérgico al polen, descubre que sus estornudos de confeti y serpentinas son el secreto para la mejor fiesta del reino.",
-        imagen: "imagenes/dragon-confeti.jpg",
+        imagen: "imagenes/dragon-confeti.webp",
         emojiRespaldo: "🐲",
         parrafos: [
             "En la Cueva de los Cristales Tibios vivía Chispas, un pequeño dragón de escamas color turquesa al que le encantaba coleccionar flores de diente de león. Todos los dragones de la montaña sabían lanzar llamas gigantes para tostar malvaviscos o iluminar las cuevas oscuras. Pero Chispas tenía una alergia muy particular al polen de las flores amarillas.",
@@ -565,7 +565,7 @@ const CUENTOS = {
         temaTexto: "Aventuras y Risa",
         titulo: "El misterio del calcetín izquierdo",
         resumen: "Rayas, un calcetín derecho con lunares amarillos, cruza una puerta secreta detrás de la lavadora para descubrir el parque de diversiones de Calcetilandia.",
-        imagen: "imagenes/calcetin-izquierdo.jpg",
+        imagen: "imagenes/calcetin-izquierdo.webp",
         emojiRespaldo: "🧦",
         parrafos: [
             "En el cuarto de lavandería, justo detrás de la lavadora plateada, existía una puerta secreta del tamaño de una galleta. Esa puerta llevaba a Calcetilandia, el reino oculto adonde van a parar todos los calcetines izquierdos que desaparecen misteriosamente cuando se lava la ropa.",
@@ -598,7 +598,7 @@ const CUENTOS = {
         temaTexto: "Aventuras y Risa",
         titulo: "La panadería de los sabores invisibles",
         resumen: "Mili, una pequeña ardilla, visita la panadería de Don Teodoro donde se hornean galletas transparentes con sabor a risa contagiosa y tardes de lluvia.",
-        imagen: "imagenes/panaderia-sabores.jpg",
+        imagen: "imagenes/panaderia-sabores.webp",
         emojiRespaldo: "🥐",
         parrafos: [
             "En el tronco hueco de un roble antiguo, justo donde el viento huele a canela, estaba escondida la Panadería de los Sabores Invisibles. Su dueño era Don Teodoro, un tejón con un gorro de chef tan alto que a veces chocaba con las telarañas del techo.",
@@ -632,7 +632,7 @@ const CUENTOS = {
         temaTexto: "Aventuras y Risa",
         titulo: "El coleccionista de sonidos perdidos",
         resumen: "Tilín, un duende diminuto, atrapa en frasquitos de cristal el bostezo de un tulipán y el estornudo de una mariquita para crear una canción de cuna.",
-        imagen: "imagenes/coleccionista-sonidos.jpg",
+        imagen: "imagenes/coleccionista-sonidos.webp",
         emojiRespaldo: "🧚",
         parrafos: [
             "Debajo de una seta roja con lunares blancos vivía Tilín, un duende diminuto con orejas puntiagudas y una colección muy peculiar. Tilín no juntaba monedas ni piedras brillantes; él coleccionaba sonidos perdidos en frasquitos de cristal con tapón de corcho.",
@@ -664,7 +664,7 @@ const CUENTOS = {
         temaTexto: "Amistad y Flexibilidad",
         titulo: "El club de los columpios de nube",
         resumen: "Cuando su amiga quiere jugar a otra cosa, Nora, una pequeña ardilla voladora, descubre nuevas aventuras construyendo un columpio gigante con otros compañeros del bosque.",
-        imagen: "imagenes/columpios-nube.jpg",
+        imagen: "imagenes/columpios-nube.webp",
         emojiRespaldo: "🐿️",
         parrafos: [
             "En el Bosque de las Hojas Doradas vivía Nora, una pequeña ardilla voladora que siempre jugaba a la hora del recreo con Pipa, una conejita de orejas largas. Hacían todo juntas: juntaban bellotas, saltaban charcos y se columpiaban en las lianas.",
@@ -698,7 +698,7 @@ const CUENTOS = {
         temaTexto: "Autoestima y Confianza",
         titulo: "El cuadro de las mil pinceladas",
         resumen: "Vega, una pequeña nutria artista, descubre que una sola etiqueta no define todo su talento ni quién es ella.",
-        imagen: "imagenes/cuadro-pinceladas.jpg",
+        imagen: "imagenes/cuadro-pinceladas.webp",
         emojiRespaldo: "🦦",
         parrafos: [
             "En el Taller del Arroyo Pintado vivía Vega, una pequeña nutria artista que amaba pintar paisajes del bosque. Vega sabía mezclar colores mágicos: hacía verde hoja con musgo, azul río con moras y dorado sol con polen de flores.",
@@ -731,7 +731,7 @@ const CUENTOS = {
         temaTexto: "Entusiasmo y Perseverancia",
         titulo: "El salto de las piedras dormilonas",
         resumen: "Teo, un pequeño sapo acróbata, descubre que el entusiasmo no aparece antes de empezar, sino justo después de dar el primer salto.",
-        imagen: "imagenes/piedras-dormilonas.jpg",
+        imagen: "imagenes/piedras-dormilonas.webp",
         emojiRespaldo: "🐸",
         parrafos: [
             "En el Estanque de los Nenúfares Brillantes vivía Teo, un pequeño sapo verde al que le encantaba hacer piruetas en el aire. Pero aquella tarde, cuando llegó la hora de practicar su rutina de saltos, Teo sintió que sus patas pesaban como si estuvieran hechas de plomo.",
@@ -763,7 +763,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "El campeonato de burbujas con hipo",
         resumen: "Beto, un cangrejo peluquero en el fondo del mar, intenta hacerle un peinado elegante a un pulpo con ataque de risa.",
-        imagen: "imagenes/burbujas-hipo.jpg",
+        imagen: "imagenes/burbujas-hipo.webp",
         emojiRespaldo: "🦀",
         parrafos: [
             "En el arrecife de Coral Cosquillas funcionaba la peluquería submarina de Beto, un cangrejo muy elegante que usaba sus tenazas como tijeras de oro y peine de concha. Beto era famoso por hacer los peinados más quietos y serios de todo el océano.",
@@ -795,7 +795,7 @@ const CUENTOS = {
         temaTexto: "Paciencia y Manejo de la Frustración",
         titulo: "El nudo de los hilos de luna",
         resumen: "Luna, una pequeña araña tejedora, descubre que tirar con fuerza solo aprieta los enredos, mientras que respirar y soltar abre el camino.",
-        imagen: "imagenes/hilos-luna.jpg",
+        imagen: "imagenes/hilos-luna.webp",
         emojiRespaldo: "🕷️",
         parrafos: [
             "En lo alto de un pino plateado vivía Luna, una pequeña arañita tejedora famosa por crear telarañas que brillaban como encaje de cristal bajo las estrellas. Aquella noche preparaba una hamaca especial para atrapar gotas de rocío.",
@@ -828,7 +828,7 @@ const CUENTOS = {
 		temaTexto: "Pura Risa y Fantasía",
 		titulo: "El torneo de los sombreros saltarines",
 		resumen: "Pipo, un mapache sombrerero, organiza un desfile elegante donde los sombreros cobran vida y deciden bailar por su cuenta.",
-		imagen: "imagenes/sombreros-saltarines.jpg",
+		imagen: "imagenes/sombreros-saltarines.webp",
 		emojiRespaldo: "🦝",
 		parrafos: [
 			"En la plaza del Roble Risueño vivía Pipo, un mapache sombrerero muy presumido que fabricaba los sombreros más extravagantes del bosque: sombreros con plumas de pavo real, copas altas de nube y viseras hechas de hojas gigantes.",
@@ -860,7 +860,7 @@ const CUENTOS = {
 		temaTexto: "Empatía y Escucha Activa",
 		titulo: "El eco de las hojas susurrantes",
 		resumen: "Gala, una venadita muy rápida y parlanchina, descubre lo mágico que pasa cuando hace silencio para escuchar las ideas de los demás.",
-		imagen: "imagenes/hojas-susurrantes.jpg",
+		imagen: "imagenes/hojas-susurrantes.webp",
 		emojiRespaldo: "🦌",
 		parrafos: [
 			"En el Claro de los Sauces vivía Gala, una venadita llena de energía a la que se le ocurrían mil ideas por minuto. Cada vez que sus amigos empezaban a contar algo, Gala daba un saltito emocionada y terminaba la frase por ellos antes de que pudieran acabar.",
@@ -893,7 +893,7 @@ const CUENTOS = {
 		temaTexto: "Atención y Superación",
 		titulo: "La viga de las luciérnagas doradas",
 		resumen: "Nala, una ardilla voladora acróbata, descubre que poner sus ojos y oídos en cada detalle es el secreto para lograr una pirueta que parecía imposible.",
-		imagen: "imagenes/viga-luciernagas.jpg",
+		imagen: "imagenes/viga-luciernagas.webp",
 		emojiRespaldo: "🐿️",
 		parrafos: [
 			"En lo alto de los árboles del Bosque Acróbata vivía Nala, una ardilla voladora a la que le encantaba practicar saltos, giros y equilibrio sobre ramas delgadas como cintas.",
@@ -925,7 +925,7 @@ const CUENTOS = {
         temaTexto: "Amistad y Seguridad Emocional",
         titulo: "El bosque de las luces cambiantes y la ardillita Mía",
         resumen: "Mía, una pequeña ardilla de corazón gigante, descubre que los cambios de humor de una amiga no definen quién es ella y que el amor en su madriguera es tan constante como el sol.",
-        imagen: "imagenes/bosque-luces-cambiantes.jpg",
+        imagen: "imagenes/bosque-luces-cambiantes.webp",
         emojiRespaldo: "🐿️",
         parrafos: [
             "Había una vez, en un bosque muy grande y lleno de árboles altos, una pequeña ardilla llamada Mía. Mía tenía la cola más esponjosa del bosque y un corazón muy grande al que le encantaba compartir bellotas y jugar a las escondidas.",
@@ -961,7 +961,7 @@ const CUENTOS = {
         temaTexto: "Amistad y Seguridad Emocional",
         titulo: "El pequeño pulpo y las medusas de colores",
         resumen: "Nilo, un pequeño pulpo curioso del arrecife, descubre que las palabras hirientes de un amigo confundido son solo burbujas de aire que no cambian quién es él.",
-        imagen: "imagenes/pulpo-medusas-colores.jpg",
+        imagen: "imagenes/pulpo-medusas-colores.webp",
         emojiRespaldo: "🐙",
         parrafos: [
             "En lo más profundo de un arrecife de coral vivía un pequeño pulpo llamado Nilo. Nilo era muy curioso, le encantaba hacer burbujas en forma de estrella y siempre tenía sus tentáculos listos para ayudar a los demás.",
@@ -995,7 +995,7 @@ const CUENTOS = {
         temaTexto: "Amor Incondicional y Seguridad",
         titulo: "El faro que nunca se apaga",
         resumen: "Tadeo, un pequeño barquito de vela, descubre que aunque a veces escuche una llamada de atención firme para cuidarlo, la luz de su Faro jamás se apaga.",
-        imagen: "imagenes/faro-nunca-apaga.jpg",
+        imagen: "imagenes/faro-nunca-apaga.webp",
         emojiRespaldo: "⛵",
         parrafos: [
             "En una isla muy tranquila vivía un pequeño barquito de vela llamado Tadeo. A Tadeo le encantaba navegar cerca de la orilla, pintar estelas blancas en el agua y aprender a dirigir su propio timón.",
@@ -1032,7 +1032,7 @@ const CUENTOS = {
         temaTexto: "Amistad y Límites Sanos",
         titulo: "El jardín de las mariposas de viento",
         resumen: "Sofía, una pequeña catarina alegre, descubre que no necesita perseguir a una mariposa cambiante cuando el jardín está lleno de amigos firmes como árboles.",
-        imagen: "imagenes/jardin-mariposas-viento.jpg",
+        imagen: "imagenes/jardin-mariposas-viento.webp",
         emojiRespaldo: "🐞",
         parrafos: [
             "En un prado lleno de flores de colores vivía una pequeña catarina llamada Sofía. A Sofía le encantaba pintar puntitos en las hojas y reírse hasta que le doliera la pancita.",
@@ -1068,7 +1068,7 @@ const CUENTOS = {
         temaTexto: "Amor Incondicional y Trabajo en Equipo",
         titulo: "La pequeña águila y la montaña del viento",
         resumen: "Kira, una pequeña águila aprendiendo a volar, descubre que tiene el mejor equipo del mundo: un papá entrenador que fortalece sus alas y una mamá que es su calma y calor.",
-        imagen: "imagenes/aguila-montana-viento.jpg",
+        imagen: "imagenes/aguila-montana-viento.webp",
         emojiRespaldo: "🦅",
         parrafos: [
             "En lo alto de una montaña muy grande vivía una pequeña águila llamada Kira. A Kira le encantaba aprender a volar, hacer giros en el aire y deslizarse sobre las nubes como si fueran pistas de hielo.",
@@ -1104,7 +1104,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "La escuela de vuelos para pingüinos despistados",
         resumen: "Tito, un pingüino con bufanda de rayas, intenta ganar el concurso de vuelo usando un paraguas de flores y dos globos de gelatina.",
-        imagen: "imagenes/pinguinos-despistados.jpg",
+        imagen: "imagenes/pinguinos-despistados.webp",
         emojiRespaldo: "🐧",
         parrafos: [
             "En el Glaciar de los Carámbanos Risueños se organizó el primer concurso anual de vuelo para aves sin alas. El jurado estaba formado por tres focas con gafas de sol y una morsa con bigotes de helado.",
@@ -1137,7 +1137,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "El restaurante de los espaguetis bailarines",
         resumen: "Bruno, un oso chef muy elegante, cocina por error una olla de pasta con polvo de cosquillas que empieza a bailar salsa por toda la cocina.",
-        imagen: "imagenes/espaguetis-bailarines.jpg",
+        imagen: "imagenes/espaguetis-bailarines.webp",
         emojiRespaldo: "🐻",
         parrafos: [
             "En el corazón del bosque funcionaba El Tenador Dorado, el restaurante más fino de toda la montaña, dirigido por el chef Bruno, un oso pardo con un gorro blanco tan alto que a veces chocaba con las lámparas.",
@@ -1170,7 +1170,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "La orquesta de los hipopótamos con tutú",
         resumen: "Pancha, una hipopótama directora de ballet, organiza una función de gala donde los instrumentos musicales intercambian sus sonidos.",
-        imagen: "imagenes/hipopotamos-tutu.jpg",
+        imagen: "imagenes/hipopotamos-tutu.webp",
         emojiRespaldo: "🦛",
         parrafos: [
             "En la laguna del Sauce Brillante vivía Pancha, una hipopótama enorme que amaba usar tutús de tul color rosa neón y zapatillas de ballet con moños dorados.",
@@ -1202,7 +1202,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "El peluquero de los leones despeinados",
         resumen: "Rufus, un pequeño ratón estilista, intenta domar la melena eléctrica de un león que acaba de frotarse contra diez globos de fiesta.",
-        imagen: "imagenes/leones-despeinados.jpg",
+        imagen: "imagenes/leones-despeinados.webp",
         emojiRespaldo: "🦁",
         parrafos: [
             "En medio de la sabana funcionaba la estética más famosa del reino animal, atendida por Rufus, un ratoncito muy elegante que usaba una escalera de caracol para poder alcanzar las cabezas de sus clientes.",
@@ -1235,7 +1235,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "La carrera de caracoles con patines turbo",
         resumen: "Beto, un caracol muy tranquilo, decide ponerse unos mini patines de cuatro ruedas con resortes para competir contra una liebre presumida.",
-        imagen: "imagenes/caracoles-patines.jpg",
+        imagen: "imagenes/caracoles-patines.webp",
         emojiRespaldo: "🐌",
         parrafos: [
             "En el jardín de las lechugas gigantes se organizó una carrera de velocidad. Todos esperaban que ganara la liebre Relámpago, hasta que llegó a la línea de salida Beto, un caracol con casco de bellota y cuatro mini patines de ruedas luminosas.",
@@ -1268,7 +1268,7 @@ const CUENTOS = {
         temaTexto: "Pura Risa y Fantasía",
         titulo: "El fantasma alérgico a las sábanas",
         resumen: "Gasparín, un pequeño fantasma del castillo encantado, intenta asustar a unos ratones pero cada vez que se pone su sábana le da un ataque de estornudos.",
-        imagen: "imagenes/fantasma-alergico.jpg",
+        imagen: "imagenes/fantasma-alergico.webp",
         emojiRespaldo: "👻",
         parrafos: [
             "En la torre más alta del Castillo de los Búhos vivía Gasparín, un fantasmita muy amable que tenía que pasar su examen anual de sustos para graduarse de fantasma oficial.",
@@ -1293,7 +1293,197 @@ const CUENTOS = {
                 texto: "Si tú fueras la maestra de la escuela de fantasmas, ¿qué prueba divertida les pondrías para graduarse?"
             }
         ]
+    },
+    39: {
+        numero: "39",
+        categoria: "risa", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Pura Risa y Fantasía",
+        titulo: "El pulpo que olvidó cómo contar sus brazos",
+        resumen: "Oli, un pulpo muy distraído, intenta ponerse ocho calcetines de rayas antes de salir a pasear pero siempre le sobra o le falta uno.",
+        imagen: "imagenes/pulpo-calcetines.webp",
+        emojiRespaldo: "🐙",
+        parrafos: [
+            "En la cueva del Coral Azul vivía Oli, un pulpo morado al que le encantaba usar calcetines de colores brillantes en cada uno de sus ocho tentáculos.",
+            "Una mañana tenía prisa por llegar a la fiesta de burbujas, así que sacó ocho calcetines recién lavados y empezó a ponérselos rapidísimo: uno verde, uno amarillo, uno de lunares y uno de rayas.",
+            "Cuando terminó, empezó a contarlos para estar seguro: <em>«Uno, dos, tres, cuatro, cinco, seis, siete... ¡Oigan! ¿Dónde quedó mi octavo brazo?»</em>. Oli miró debajo de una piedra, detrás de una esponja y hasta dentro de una almeja vacía, sin darse cuenta de que tenía ese tentáculo escondido detrás de su propia cabeza rascándose la nuca.",
+            "Como pensó que le sobraba un calcetín, se lo puso en la punta de la nariz como gorrito de fiesta. Luego bajó su brazo escondido, volvió a contar y gritó: <em>«¡Ahora tengo nueve brazos! ¡Me creció uno nuevo!»</em>.",
+            "Empezó a bailar de emoción moviendo todos sus tentáculos como espaguetis locos, pero se le enredaron los calcetines entre sí y terminó rodando por el fondo del mar como una pelota gigante de estambre multicolor.",
+            "Al llegar rodando a la fiesta con un calcetín en la nariz y los brazos hechos un moño gigante, todos los peces aplaudieron creyendo que era un nuevo baile submarino, y Oli se coronó como el rey de la pista."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Calcetines locos:",
+                texto: "Si tuvieras ocho brazos como Oli, ¿de qué colores o dibujos te gustaría que fueran tus ocho calcetines?"
+            },
+            {
+                negrita: "El baile de estambre:",
+                texto: "¿Cómo se vería bailar dando vueltas como una pelota de calcetines de colores?"
+            },
+            {
+                negrita: "Despistados:",
+                texto: "¿Alguna vez has buscado algo por toda la casa y resulta que lo tenías en la mano o puesto encima?"
+            }
+        ]
+    },
+    40: {
+        numero: "40",
+        categoria: "risa", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Pura Risa y Fantasía",
+        titulo: "La fábrica de nubes con sabor a fruta",
+        resumen: "Nube, un pequeño duende meteorólogo, aprieta por error el botón de «Tormenta de Palomitas» en lugar de lluvia ligera.",
+        imagen: "imagenes/nubes-sabor-fruta.webp",
+        emojiRespaldo: "🍿",
+        parrafos: [
+            "En lo más alto del cielo funcionaba la Fábrica de Clima Fantástico, atendida por Nube, un duende con gafas gigantes encargado de mezclar el viento suave y las gotitas de lluvia.",
+            "Aquella tarde tenía que enviar una llovizna tranquila con olor a sandía sobre el bosque para refrescar las flores. Nube se acercó al tablero lleno de palancas brillantes, pero una mariposa se posó justo en su nariz haciéndole cosquillas.",
+            "<em>«¡A-A-ACHÚÚÚ!»</em>, estornudó Nube, cayendo de panza sobre el botón rojo gigante que decía: <em>«NO TOCAR: TORMENTA DE PALOMITAS DE MAÍZ»</em>.",
+            "De inmediato, las nubes blancas se pusieron gorditas como almohadas y empezaron a hacer: <em>«¡POP, POP, POP-POP-POP!»</em>. En lugar de agua, del cielo cayó una lluvia tibia de palomitas esponjosas por todo el bosque.",
+            "Los conejos sacaron paraguas volteados al revés para atraparlas, los osos corrían con la boca abierta mirando hacia arriba y las ardillas hacían muñecos de palomitas en lugar de muñecos de nieve.",
+            "Nube intentó detener la máquina jalando otra palanca, pero activó el viento de algodón de azúcar rosa, dejando a todo el bosque peinado con copetes dulces y pegajosos en medio de una fiesta gigante."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Lluvia deliciosa:",
+                texto: "Si pudieras apretar un botón mágico en el cielo para que lloviera tu comida o postre favorito, ¿qué caería de las nubes?"
+            },
+            {
+                negrita: "Paraguas al revés:",
+                texto: "¿Qué cosas divertidas usarías tú en el jardín para atrapar palomitas que caen del cielo?"
+            },
+            {
+                negrita: "Copete de algodón:",
+                texto: "¿Qué animal del bosque crees que se vería más chistoso con un peinado gigante de algodón de azúcar rosa?"
+            }
+        ]
+    },
+    41: {
+        numero: "41",
+        categoria: "risa", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Pura Risa y Fantasía",
+        titulo: "El camaleón que cambiaba de color al reírse",
+        resumen: "Coco, un camaleón muy serio que intenta jugar a las escondidas, no puede evitar convertirse en una bola disco brillante cada vez que alguien cuenta un chiste.",
+        imagen: "imagenes/camaleon-bola-disco.webp",
+        emojiRespaldo: "🦎",
+        parrafos: [
+            "En la selva de las Hojas Gigantes vivía Coco, un camaleón que era el campeón indiscutible de las escondidas. Si se paraba sobre un tronco café, se volvía café; si tocaba una flor amarilla, se volvía amarillo.",
+            "Una tarde, los monos y los tucanes organizaron el gran torneo de escondidas. Coco encontró el escondite perfecto sobre una rama verde oscuro y se quedó tan quieto como una estatua de piedra.",
+            "Todo iba genial hasta que un tucán pasó volando con un plátano equilibrado en la punta del pico y tropezó con una liana, haciendo una mueca tan chistosa que Coco no pudo aguantar la risa.",
+            "En cuanto soltó el primer <em>«¡JI, JI, JI!»</em>, su piel mágica se volvió color rosa fluorescente brillante. Coco se tapó la boca con las patitas, pero al verse rosa en el reflejo de una gota de agua le dio todavía más risa: <em>«¡JA, JA, JA!»</em>.",
+            "Con cada carcajada, Coco empezaba a parpadear como foco de feria: naranja neón, azul eléctrico, morado brillante y verde limón, iluminando todo el árbol como si fuera una bola disco en medio de la selva.",
+            "Aunque lo encontraron de inmediato, todos los animales se contagiaron de su risa y terminaron bailando debajo de la rama mientras Coco seguía cambiando de colores al ritmo de las carcajadas."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Bola disco mágica:",
+                texto: "Si tu piel cambiara de color según lo que sientes como la de Coco, ¿de qué color te pondrías cuando te da un ataque de risa?"
+            },
+            {
+                negrita: "El tucán equilibrista:",
+                texto: "¿Qué mueca o caída chistosa te hace reír tanto que no puedes aguantar la carcajada?"
+            },
+            {
+                negrita: "Escondite secreto:",
+                texto: "Si jugaras a las escondidas en una selva mágica, ¿en qué lugar divertido te esconderías?"
+            }
+        ]
+    },
+    42: {
+        numero: "42",
+        categoria: "empatia", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Flexibilidad y Juego en Equipo",
+        titulo: "El castillo de las dos torres",
+        resumen: "Milo, un castor arquitecto, y Tina, una tejón exploradora, descubren que combinar sus dos ideas distintas crea una fortaleza mucho más divertida.",
+        imagen: "imagenes/castillo-dos-torres.webp",
+        emojiRespaldo: "🦫",
+        parrafos: [
+            "A la orilla del río cristalino vivía Milo, un pequeño castor al que le encantaba construir fortalezas perfectamente cuadradas con troncos lisos y puentes derechos.",
+            "Una tarde llegó a jugar Tina, una tejón llena de imaginación que traía hojas gigantes y lianas curvas. Milo empezó a acomodar sus troncos en fila recta, pero Tina puso una liana curva encima diciendo: <em>«¡Hagamos un tobogán de agua gigante que dé vueltas como serpiente!»</em>.",
+            "Milo frunció el ceño y sintió que sus bigotes se ponían tiesos. <em>«No, los castillos tienen que ser derechos y cuadrados, así no es como yo lo planeé»</em>, dijo queriendo quitar la liana. Tina se cruzó de brazos con las orejas bajas, y el juego se detuvo por completo.",
+            "Milo miró sus troncos cuadrados que estaban muy quietos y luego miró a Tina sentada sola sobre una piedra. Se dio cuenta de que tener todo exactamente como él quería era muy aburrido si no tenía con quién reírse.",
+            "Entonces Milo tuvo una idea: tomó uno de sus troncos derechos y lo conectó justo a la entrada de la liana curva de Tina. <em>«¿Y si construimos la torre cuadrada arriba y usamos tu tobogán de serpiente para bajar directo al río?»</em>, propuso sonriendo.",
+            "Los ojos de Tina brillaron de emoción. Trabajando juntos, unieron la torre firme de Milo con el tobogán curvo de Tina, creando el parque acuático más increíble del bosque donde pasaron toda la tarde deslizándose entre risas."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Unir dos ideas:",
+                texto: "Cuando estás jugando con una amiga o amigo y cada quien quiere jugar a algo distinto, ¿cómo pueden mezclar las dos ideas en un solo juego?"
+            },
+            {
+                negrita: "Parque acuático del bosque:",
+                texto: "Si pudieras construir una fortaleza mágica con toboganes y puentes en el río, ¿qué le agregarías tú?"
+            },
+            {
+                negrita: "Cambiar de plan:",
+                texto: "¿Cómo se siente por dentro cuando soltamos la terquedad y probamos la idea divertida de alguien más?"
+            }
+        ]
+    },
+    43: {
+        numero: "43",
+        categoria: "valentia", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Valentía ante Ruidos Nocturnos",
+        titulo: "El detective de los ruidos misteriosos",
+        resumen: "Leo, un pequeño erizo curioso, decide investigar los sonidos extraños de la noche con su linterna de luciérnaga y descubre una orquesta secreta.",
+        imagen: "imagenes/detective-ruidos-nocturnos.webp",
+        emojiRespaldo: "🦔",
+        parrafos: [
+            "En una casita acogedora dentro del tronco de un roble vivía Leo, un pequeño erizo al que le encantaba jugar de día, pero cuando llegaba la noche y se apagaban las velas, su corazón empezaba a latir rápido.",
+            "Cada vez que cerraba los ojos, escuchaba sonidos misteriosos afuera de su ventana: <em>«¡CRIC-CRIC! ¡SHHHH! ¡TOC-TOC!»</em>. Leo se tapaba hasta la nariz con su cobija de musgo imaginando que había monstruos gigantes rondando el bosque.",
+            "Una noche, Leo recordó que tenía su sombrero de detective y una pequeña linterna hecha con una luciérnaga brillante. En lugar de quedarse escondido temblando, decidió asomar la nariz por la ventana para resolver el misterio.",
+            "Apuntó su luz hacia el sonido de <em>«¡TOC-TOC!»</em> y soltó una risita: era solo una piña de pino balanceándose con la brisa y golpeando suavemente contra la corteza del árbol.",
+            "Luego iluminó el sonido de <em>«¡SHHHH!»</em> y vio que eran las hojas de los árboles bailando con el viento nocturno como si se contaran secretos para dormir. Y el <em>«¡CRIC-CRIC!»</em> venía de un pequeño grillo con violín que daba su concierto de buenas noches.",
+            "Leo guardó su linterna de luciérnaga, se acomodó en su cama con una sonrisa tranquila y se quedó dormido escuchando la música suave del bosque, sabiendo que los ruidos de la noche eran solo amigos haciendo sus tareas."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Detective nocturno:",
+                texto: "Si pudieras investigar con una linterna mágica los ruidos que se escuchan en la noche en casa, ¿qué cosas normales crees que encontrarías?"
+            },
+            {
+                negrita: "La orquesta de la noche:",
+                texto: "De todos los sonidos que descubrió Leo (el viento, la piña de pino y el grillo), ¿cuál te parece más relajante para dormir?"
+            },
+            {
+                negrita: "Tu linterna de luciérnaga:",
+                texto: "Si tuvieras una luciérnaga amiga en tu cuarto, ¿de qué color te gustaría que alumbrara?"
+            }
+        ]
+    },
+    44: {
+        numero: "44",
+        categoria: "frustracion", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Paciencia y Constancia",
+        titulo: "La semilla del bambú dorado",
+        resumen: "Bram, un pequeño panda jardinero, descubre que regar una semilla todos los días sin verla salir no es tiempo perdido, sino magia creciendo bajo tierra.",
+        imagen: "imagenes/semilla-bambu-dorado.webp",
+        emojiRespaldo: "🐼",
+        parrafos: [
+            "En un jardín tranquilo entre montañas de niebla vivía Bram, un pequeño panda que amaba plantar flores y árboles. Un día encontró una semilla brillante del famoso Bambú Dorado, el árbol más alto y flexible del bosque.",
+            "Bram plantó la semilla con mucho cuidado, la cubrió de tierra tibia y la regó con agua fresca del manantial. Al día siguiente corrió emocionado a mirarla, pero la tierra seguía completamente lisa.",
+            "Pasó una semana, luego dos, y no salía ni una sola hojita verde. Bram sintió que la paciencia se le acababa como agua en una cubeta rota. <em>«¡Esta semilla no sirve! Llevo días regándola y no pasa nada»</em>, resopló cruzándose de brazos.",
+            "Justo cuando iba a guardar su regadera para rendirse, vio a una pequeña lombriz asomarse por la tierra. <em>«¡Hola, Bram! Qué bueno que sigues regando, allá abajo está pasando lo más increíble»</em>, le dijo la lombriz.",
+            "Bram pegó su oreja al suelo y escuchó un suave rumor bajo la tierra. La lombriz le explicó que el Bambú Dorado pasaba semanas enteras construyendo raíces súper largas y fuertes hacia abajo antes de asomarse hacia el sol, para que ningún viento pudiera tumbarlo jamás.",
+            "Animado por ese secreto invisible, Bram siguió regando su semilla con calma y alegría cada mañana. Un buen día, el brote verde salió disparado hacia el cielo, creciendo fuerte y derecho gracias a toda la paciencia que Bram había sembrado."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Raíces invisibles:",
+                texto: "¿Qué cosas que tú practicas (en patines, gimnasia, natación o lectura) son como las raíces del bambú que van creciendo poco a poco cada día?"
+            },
+            {
+                negrita: "El secreto bajo tierra:",
+                texto: "Si pudieras ponerte unos lentes mágicos para ver lo que pasa debajo de la tierra en un jardín, ¿qué dibujarías?"
+            },
+            {
+                negrita: "Cuidar tu semilla:",
+                texto: "¿Qué truco divertido puedes hacer cuando sientes desesperación de que algo tarde un poquito en salir?"
+            }
+        ]
     }
-
-
 };

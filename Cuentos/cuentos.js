@@ -1485,5 +1485,135 @@ const CUENTOS = {
                 texto: "¿Qué truco divertido puedes hacer cuando sientes desesperación de que algo tarde un poquito en salir?"
             }
         ]
+    },
+    45: {
+        numero: "45",
+        categoria: "risa", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Pura Risa y Fantasía (Parte 1 de 4)",
+        titulo: "El duende verde de la montaña helada",
+        resumen: "Gruñis, un peludo duende color verde limón que vive en lo alto del Monte Copo, busca una forma chistosa de detener el ruido navideño del valle.",
+        imagen: "imagenes/grinch-parte-1.webp",
+        emojiRespaldo: "🎄",
+        parrafos: [
+            "En lo más alto del Monte Copo, dentro de una cueva llena de eco y almohadas de nieve, vivía Gruñis: un duende muy peludo de color verde limón brillante, con cejas despeinadas y unos zapatos tres tallas más grandes que sus pies.",
+            "Gruñis vivía acompañado únicamente por Max, un perrito súper alegre con orejas largas que movía la cola tan rápido que a veces barría toda la nieve de la entrada. A Gruñis le encantaba el silencio absoluto, tanto que a veces le hablaba al viento para pedirle que caminara de puntitas.",
+            "Pero allá abajo, en el Valle Cascabel, todos los habitantes amaban las fiestas de invierno. Cada diciembre colgaban millones de luces parpadeantes, horneaban montañas de galletas de jengibre y tocaban campanas gigantes que hacían: <em>«¡DIN, DON, TIN-TILÍN!»</em> desde el amanecer.",
+            "Aquella mañana, Gruñis se tapó las orejas con dos orejeras de peluche y una almohada encima, pero el sonido de las trompetas de caramelo y los cantos alegres subía flotando hasta su cueva como burbujas musicales.",
+            "<em>«¡Demasiado ruido! ¡Demasiadas luces! ¡Demasiado brillo!»</em>, rezongó Gruñis dando saltitos con sus zapatos gigantes. <em>«Si no puedo dormir la siesta con tanto cascabel, ¡entonces bajaré al valle y me llevaré la fiesta entera guardada en costales!»</em>.",
+            "Una sonrisa traviesa se dibujó en su cara verde, tan grande que casi le llega hasta las orejas. Gruñis sacó su libreta de inventos locos y empezó a dibujar un plan para disfrazarse de Santa Claus y bajarse hasta el último moño del valle."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "El disfraz loco:",
+                texto: "Si tuvieras que ayudar al duende Gruñis a armar un disfraz de Santa Claus usando cosas chistosas de una cueva, ¿qué usarías para la barba y el gorro?"
+            },
+            {
+                negrita: "El ayudante Max:",
+                texto: "¿Cómo crees que se veía el perrito Max cuando Gruñis intentó ponerle una rama en la cabeza para que pareciera reno?"
+            },
+            {
+                negrita: "Tu propia cueva:",
+                texto: "Si pudieras decorar la cueva helada de Gruñis con luces mágicas, ¿qué colores le pondrías para que se viera súper divertida?"
+            }
+        ]
+    },
+    46: {
+        numero: "46",
+        categoria: "risa", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Pura Risa y Fantasía (Parte 2 de 4)",
+        titulo: "El plan del trineo con resortes",
+        resumen: "Disfrazado con un traje rojo chueco y un trineo lleno de costales, Gruñis baja al Valle Cascabel en plena noche para llevarse hasta el último adorno.",
+        imagen: "imagenes/grinch-parte-2.webp",
+        emojiRespaldo: "🛷",
+        parrafos: [
+            "Cuando cayó la noche y todo el Valle Cascabel dormía profundamente bajo cobijas calientitas, Gruñis salió de su cueva estrenando su disfraz: un abrigo rojo hecho con cortinas viejas, un cinturón de cuero gigante y un gorro con un pompón tan pesado que se le iba de lado.",
+            "Para jalar su trineo de madera con resortes, Gruñis le ató al perrito Max un solo cuerno de reno en la cabeza usando una bufanda de rayas. Max estaba tan feliz de salir a pasear de noche que daba saltitos como canguro por toda la nieve.",
+            "Bajaron resbalando por la montaña a toda velocidad: <em>«¡ZUUUUM-BOING!»</em>. Al llegar a la primera casita del valle, Gruñis se deslizó por la chimenea como si fuera un tobogán de ladrillos y aterrizó en la sala levantando una nube de hollín.",
+            "De puntitas y haciendo muecas graciosas, fue metiendo en sus costales gigantes todas las cajas de regalos, los bastones de caramelo, las esferas brillantes y hasta los calcetines colgados en la pared.",
+            "De pronto, una pequeña habitante del valle llamada Cindi bajó en pijama por un vaso de agua y lo vio justo cuando intentaba meter el enorme árbol iluminado por la chimenea. <em>«¿Santa Claus, por qué te llevas nuestro árbol?»</em>, preguntó tallándose los ojos.",
+            "<em>«Oh, es que tiene una lucecita fundida y lo llevo a mi taller para repararlo»</em>, inventó Gruñis poniendo voz dulce mientras empujaba el árbol hacia arriba: <em>«¡PLOP!»</em>. Con el trineo cargado hasta el tope como una montaña gigante, Gruñis y Max subieron de regreso hacia lo más alto del Monte Copo."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "La excusa rápida:",
+                texto: "¿Qué otra excusa chistosa se te ocurre que pudo haber dicho Gruñis cuando Cindi lo atrapó con el árbol en la mano?"
+            },
+            {
+                negrita: "Un trineo gigante:",
+                texto: "¿Cómo crees que lograron subir toda esa montaña de cajas, árboles y esferas hasta lo alto de la montaña helada?"
+            },
+            {
+                negrita: "¿Qué pasará al amanecer?:",
+                texto: "Ahora que las casas del valle se quedaron sin regalos ni adornos, ¿qué crees que van a hacer los habitantes cuando despierten?"
+            }
+        ]
+    },
+    47: {
+        numero: "47",
+        categoria: "empatia", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "El Verdadero Espíritu Festivo (Parte 3 de 4)",
+        titulo: "El misterio de las canciones sin regalos",
+        resumen: "Al amanecer, Gruñis espera escuchar llantos desde la cima de la montaña, pero descubre que la alegría del valle no estaba guardada dentro de las cajas.",
+        imagen: "imagenes/grinch-parte-3.webp",
+        emojiRespaldo: "🎶",
+        parrafos: [
+            "En la punta más alta del Monte Copo, justo al borde de un acantilado nevado, Gruñis sostenía su trineo cargado hasta el cielo con todos los regalos, esferas y dulces del Valle Cascabel, listo para dejarlos caer por la ladera.",
+            "Antes de soltar el trineo, Gruñis se puso su mano detrás de una oreja peluda para escuchar el sonido que tanto esperaba: <em>«Ya casi amaneció. En tres, dos, uno... ¡todos allá abajo van a empezar a llorar porque no hay regalos!»</em>.",
+            "Pero en lugar de llantos o gritos de enojo, subió flotando por el aire frío un sonido completamente distinto. Era una melodía cálida y alegre que empezaba bajito y se iba haciendo cada vez más grande.",
+            "Gruñis abrió los ojos como platos y miró hacia abajo. En el centro de la plaza, todos los habitantes del valle, altos y chiquitos, se habían tomado de las manos formando un círculo gigante y cantaban felices bajo el sol de la mañana, sin importarles que no hubiera ni una sola caja ni un solo moño.",
+            "Gruñis se rascó su cabeza verde con total confusión. Había detenido las luces, había guardado los bastones de caramelo y había escondido todos los juguetes, pero la fiesta había llegado de todas formas.",
+            "Se quedó mirando el valle en silencio durante un largo minuto, pensando con mucha curiosidad: <em>«¿Cómo es posible que estén tan contentos sin regalos? ¿Será que las fiestas de verdad no se compran en una tienda... sino que viven adentro de las personas que se quieren?»</em>."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "El secreto descubierto:",
+                texto: "¿Por qué crees que los habitantes del Valle Cascabel seguían cantando tan felices aunque sus salas estuvieran vacías?"
+            },
+            {
+                negrita: "Lo que no cabe en una caja:",
+                texto: "Si pudieras llenar una caja invisible con las cosas más bonitas de las fiestas que no se compran en tiendas, ¿qué meterías adentro?"
+            },
+            {
+                negrita: "La cara de Gruñis:",
+                texto: "¿Cómo te imaginas la cara de sorpresa de Gruñis cuando escuchó las canciones en lugar de llantos?"
+            }
+        ]
+    },
+    48: {
+        numero: "48",
+        categoria: "empatia", // Opciones: 'valentia', 'empatia', 'frustracion', 'risa'
+        temaTexto: "Generosidad y Alegría Compartida (Parte 4 de 4)",
+        titulo: "El corazón que creció tres tallas",
+        resumen: "Tras sentir un calorcito nuevo en el pecho, Gruñis baja a toda velocidad en su trineo para devolver todo y celebrar en el centro del valle.",
+        imagen: "imagenes/grinch-parte-4.webp",
+        emojiRespaldo: "❤️",
+        parrafos: [
+            "En cuanto Gruñis comprendió el misterio de las canciones sin regalos, sintió un cosquilleo tibio en medio del pecho. Su corazón, que antes era chiquito y apretado como una pasa, empezó a latir con fuerza y creció tres tallas de golpe, llenándolo de una energía alegre que nunca había sentido.",
+            "En ese mismo instante, el trineo gigante empezó a resbalar por el borde del acantilado hacia el abismo. <em>«¡Oh, no! ¡Los regalos de los niños!»</em>, gritó Gruñis dando un salto acrobático para sujetar la cuerda con todas sus fuerzas.",
+            "El peso era enorme y sus zapatos grandes patinaban en el hielo, pero el perrito Max corrió a morder el extremo de la soga y juntos jalaron con todas sus ganas hasta poner el trineo a salvo sobre la nieve firme.",
+            "Sin perder un segundo, Gruñis subió de un brinco al asiento delantero, se acomodó su gorro rojo y bajó como rayo brillante por la ladera del Monte Copo: <em>«¡YUUUJUUU, ABRA PASO QUE AHÍ VAMOS!»</em>.",
+            "Entró directo a la plaza del Valle Cascabel tocando una campana alegre y devolvió cada árbol, cada esfera y cada caja a su lugar. Todos los habitantes lo recibieron con aplausos y abrazos, invitándolo a sentarse en el lugar más especial de la mesa.",
+            "Esa tarde, Gruñis partió el gran pastel festivo rodeado de nuevos amigos y con Max moviendo la cola a su lado, descubriendo que compartir la alegría era mil veces más divertido que quedarse solo en la montaña."
+        ],
+        tituloPreguntas: "Para seguir imaginando juntos",
+        preguntas: [
+            {
+                negrita: "Un corazón gigante:",
+                texto: "¿Cómo se siente en tu pecho cuando haces algo bonito por alguien más y ves su cara de alegría?"
+            },
+            {
+                negrita: "Rescate en la nieve:",
+                texto: "¿Qué te pareció el trabajo en equipo entre Gruñis y el perrito Max para salvar el trineo en el borde de la montaña?"
+            },
+            {
+                negrita: "La gran fiesta:",
+                texto: "Si te invitaran al banquete del Valle Cascabel junto a Gruñis y Max, ¿qué postre mágico llevarías tú para compartir?"
+            }
+        ]
     }
+
+
 };

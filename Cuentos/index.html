@@ -17,12 +17,19 @@
         </header>
 
         <!-- BOTONES PARA FILTRAR POR TEMA -->
-        <div class="filtros">
-            <button class="boton-filtro activo" onclick="filtrarCuentos('todos', this)">Todos los cuentos</button>
-            <button class="boton-filtro" onclick="filtrarCuentos('valentia', this)">🦁 Valentía y Miedos</button>
-            <button class="boton-filtro" onclick="filtrarCuentos('empatia', this)">💛 Empatía y Amistad</button>
-            <button class="boton-filtro" onclick="filtrarCuentos('frustracion', this)">🌈 Paciencia y Calma</button>
-            <button class="boton-filtro" onclick="filtrarCuentos('risa', this)">✨ Aventuras y Risa</button>
+        <div class="filtros" id="filtros-tema">
+            <button class="boton-filtro activo" onclick="filtrarPorTema('todos', this)">Todos los cuentos</button>
+            <button class="boton-filtro" onclick="filtrarPorTema('valentia', this)">🦁 Valentía y Miedos</button>
+            <button class="boton-filtro" onclick="filtrarPorTema('empatia', this)">💛 Empatía y Amistad</button>
+            <button class="boton-filtro" onclick="filtrarPorTema('frustracion', this)">🌈 Paciencia y Calma</button>
+            <button class="boton-filtro" onclick="filtrarPorTema('risa', this)">✨ Aventuras y Risa</button>
+        </div>
+
+        <!-- BOTONES PARA FILTRAR POR ESTADO DE LECTURA -->
+        <div class="filtros" id="filtros-estado" style="margin-top: -10px;">
+            <button class="boton-filtro activo" onclick="filtrarPorEstado('todos', this)">📖 Todos</button>
+            <button class="boton-filtro" onclick="filtrarPorEstado('por-leer', this)">🆕 Por leer</button>
+            <button class="boton-filtro" onclick="filtrarPorEstado('leidos', this)">⭐ Leídos</button>
         </div>
 
         <!-- CONTENEDOR VACÍO (Se rellena automáticamente desde cuentos.js) -->
@@ -44,6 +51,9 @@
         const contenedor = document.getElementById('contenedor-cuentos');
         const leidos = JSON.parse(localStorage.getItem('cuentos_leidos')) || [];
 
+        let temaActual = 'todos';
+        let estadoActual = 'todos';
+
         // Generar tarjetas automáticamente desde el objeto CUENTOS
         if (typeof CUENTOS !== 'undefined') {
             const ids = Object.keys(CUENTOS);
@@ -51,7 +61,8 @@
             // Actualizar contador de cuentos leídos
             const contadorEl = document.getElementById('contador-leidos');
             const totalLeidos = ids.filter(id => leidos.includes(String(id))).length;
-            contadorEl.innerText = `⭐ Llevamos ${totalLeidos} de ${ids.length} cuentos leídos`;
+            const totalPorLeer = ids.length - totalLeidos;
+            contadorEl.innerText = `⭐ Llevamos ${totalLeidos} de ${ids.length} cuentos leídos (${totalPorLeer} por leer)`;
 
             ids.forEach(id => {
                 const c = CUENTOS[id];
@@ -61,6 +72,7 @@
                 tarjeta.href = `cuento.html?id=${id}`;
                 tarjeta.className = yaLeido ? 'tarjeta-cuento leido' : 'tarjeta-cuento';
                 tarjeta.setAttribute('data-categoria', c.categoria);
+                tarjeta.setAttribute('data-leido', yaLeido ? 'si' : 'no');
 
                 const insigniaHTML = yaLeido 
                     ? '<span class="insignia-leido">⭐ Leído</span>' 
@@ -84,18 +96,31 @@
             });
         }
 
-        function filtrarCuentos(categoria, botonSeleccionado) {
-            const botones = document.querySelectorAll('.boton-filtro');
-            botones.forEach(btn => btn.classList.remove('activo'));
+        function filtrarPorTema(categoria, botonSeleccionado) {
+            temaActual = categoria;
+            document.querySelectorAll('#filtros-tema .boton-filtro').forEach(btn => btn.classList.remove('activo'));
             botonSeleccionado.classList.add('activo');
+            aplicarFiltrosCombinados();
+        }
 
+        function filtrarPorEstado(estado, botonSeleccionado) {
+            estadoActual = estado;
+            document.querySelectorAll('#filtros-estado .boton-filtro').forEach(btn => btn.classList.remove('activo'));
+            botonSeleccionado.classList.add('activo');
+            aplicarFiltrosCombinados();
+        }
+
+        function aplicarFiltrosCombinados() {
             const tarjetas = document.querySelectorAll('.tarjeta-cuento');
             tarjetas.forEach(tarjeta => {
-                if (categoria === 'todos' || tarjeta.getAttribute('data-categoria') === categoria) {
-                    tarjeta.style.display = 'flex';
-                } else {
-                    tarjeta.style.display = 'none';
-                }
+                const coincideTema = (temaActual === 'todos' || tarjeta.getAttribute('data-categoria') === temaActual);
+                const esLeido = tarjeta.getAttribute('data-leido') === 'si';
+
+                let coincideEstado = true;
+                if (estadoActual === 'leidos') coincideEstado = esLeido;
+                if (estadoActual === 'por-leer') coincideEstado = !esLeido;
+
+                tarjeta.style.display = (coincideTema && coincideEstado) ? 'flex' : 'none';
             });
         }
 

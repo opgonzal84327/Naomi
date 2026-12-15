@@ -619,6 +619,286 @@ const cuentos = [
         correcta: 1
       }
     ]
+  }  ,
+  {
+    id: "fairy-forest-cafe",
+    titulo: "The Magic Forest Café",
+    tema: "🧚‍♀️ Magia y Comida",
+    imagen: "./img/fairy-forest-cafe.webp",
+    parrafos: [
+      "Fairy Bella opens a magic café in the woods. She puts a clean plate, a bowl, a glass, a napkin, a fork, a knife, and a spoon on each table.",
+      "Chef Fox cooks hot soup, tasty meatballs, sausages, potatoes, and green vegetables. Little Bear orders a big burger, crispy fries, and a fresh salad.",
+      "For drinks, Bella brings cold water, sweet soda, and a strawberry milkshake. Everyone enjoys the yummy lunch together.",
+      "Later, they share sweet fruit, creamy yoghurt, cheese and crackers, apple pie, and chocolate cake with vanilla ice cream."
+    ],
+    verbos: [
+      {
+        palabra: "Opens",
+        significado: "Abre",
+        ejemplo: "My mom opens the door in the morning.",
+        traduccionEjemplo: "Mi mamá abre la puerta en la mañana."
+      },
+      {
+        palabra: "Cooks",
+        significado: "Cocina",
+        ejemplo: "Dad cooks delicious pasta on Sundays.",
+        traduccionEjemplo: "Papá cocina pasta deliciosa los domingos."
+      },
+      {
+        palabra: "Share",
+        significado: "Comparten",
+        ejemplo: "We share our toys at school.",
+        traduccionEjemplo: "Compartimos nuestros juguetes en la escuela."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Woods",
+        significado: "Bosque",
+        ejemplo: "Many birds live in the green woods.",
+        traduccionEjemplo: "Muchos pájaros viven en el bosque verde."
+      },
+      {
+        palabra: "Tasty",
+        significado: "Sabroso / Rico",
+        ejemplo: "This red apple is very tasty.",
+        traduccionEjemplo: "Esta manzana roja es muy sabrosa."
+      },
+      {
+        palabra: "Sweet",
+        significado: "Dulce",
+        ejemplo: "My grandmother makes sweet cookies.",
+        traduccionEjemplo: "Mi abuela hace galletas dulces."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "What does Fairy Bella put on each table?",
+        opciones: ["Toys and books", "A plate, bowl, glass, napkin, fork, knife, and spoon", "Flowers and leaves"],
+        correcta: 1
+      },
+      {
+        pregunta: "What does Little Bear order?",
+        opciones: ["A burger, fries, and salad", "Only hot soup", "Fish and rice"],
+        correcta: 0
+      },
+      {
+        pregunta: "What do they share at the end of the meal?",
+        opciones: ["Bread and butter", "Fruit, yoghurt, cheese and crackers, apple pie, chocolate cake, and ice cream", "Pancakes and honey"],
+        correcta: 1
+      }
+    ]
   }
+  ,
+  {
+    id: "wizard-feast-adventure",
+    titulo: "Oliver the Owl's Royal Feast",
+    tema: "🦉 Aventura y Magia",
+    imagen: "./img/wizard-feast-adventure.webp",
+    parrafos: [
+      "Oliver the Owl finds a magic wand near the river. He waves it to set a plate, a bowl, a glass, a napkin, a fork, a knife, and a spoon.",
+      "With another spell, warm soup, meatballs, sausages, potatoes, and vegetables appear. His friend Bunny brings a burger, fries, and a green salad.",
+      "They drink fresh water, fizzy soda, and a chocolate milkshake. The forest animals laugh and dance around the table.",
+      "Finally, Oliver makes apple pie, chocolate cake, ice cream, fruit, yoghurt, and cheese and crackers for dessert."
+    ],
+    verbos: [
+      {
+        palabra: "Finds",
+        significado: "Encuentra",
+        ejemplo: "She finds her lost pencil under the desk.",
+        traduccionEjemplo: "Ella encuentra su lápiz perdido debajo del escritorio."
+      },
+      {
+        palabra: "Waves",
+        significado: "Agita / Mueve",
+        ejemplo: "The boy waves his hand to say hello.",
+        traduccionEjemplo: "El niño agita su mano para decir hola."
+      },
+      {
+        palabra: "Appear",
+        significado: "Aparecen",
+        ejemplo: "Bright stars appear in the night sky.",
+        traduccionEjemplo: "Estrellas brillantes aparecen en el cielo nocturno."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Magic wand",
+        significado: "Varita mágica",
+        ejemplo: "The fairy holds a shiny magic wand.",
+        traduccionEjemplo: "El hada sostiene una varita mágica brillante."
+      },
+      {
+        palabra: "River",
+        significado: "Río",
+        ejemplo: "Ducks swim in the cold river.",
+        traduccionEjemplo: "Los patos nadan en el río frío."
+      },
+      {
+        palabra: "Spell",
+        significado: "Hechizo",
+        ejemplo: "The friendly wizard casts a good spell.",
+        traduccionEjemplo: "El mago amigable lanza un buen hechizo."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "Where does Oliver the Owl find a magic wand?",
+        opciones: ["Near the river", "Inside a cave", "In a treehouse"],
+        correcta: 0
+      },
+      {
+        pregunta: "What does Bunny bring to the feast?",
+        opciones: ["Pizza and tacos", "A burger, fries, and a green salad", "Cereal and milk"],
+        correcta: 1
+      },
+      {
+        pregunta: "What does Oliver make for dessert?",
+        opciones: ["Candy and popcorn", "Apple pie, chocolate cake, ice cream, fruit, yoghurt, and cheese and crackers", "Jelly and donuts"],
+        correcta: 1
+      }
+    ]
+  }  ,
+  {
+    id: "cloud-castle-banquet",
+    titulo: "The Cloud Castle Banquet",
+    tema: "🦄 Fantasía y Aventura",
+    imagen: "./img/cloud-castle-banquet.webp",
+    parrafos: [
+      "Ruby the Unicorn flies to a shiny cloud castle. She sets a plate, a bowl, a glass, a napkin, a fork, a knife, and a spoon.",
+      "Magic fairies serve hot soup, meatballs, sausages, potatoes, and vegetables. Baby Dragon eats a tasty burger, golden fries, and a crunchy salad.",
+      "They drink clear water, bubbly soda, and a banana milkshake. Everyone smiles and tells funny stories.",
+      "After lunch, they taste fresh fruit, sweet yoghurt, cheese and crackers, warm apple pie, chocolate cake, and cold ice cream."
+    ],
+    verbos: [
+      {
+        palabra: "Flies",
+        significado: "Vuela",
+        ejemplo: "A small blue bird flies over the garden.",
+        traduccionEjemplo: "Un pequeño pájaro azul vuela sobre el jardín."
+      },
+      {
+        palabra: "Serve",
+        significado: "Sirven",
+        ejemplo: "They serve warm bread at the restaurant.",
+        traduccionEjemplo: "Ellos sirven pan calientito en el restaurante."
+      },
+      {
+        palabra: "Taste",
+        significado: "Prueban",
+        ejemplo: "We taste different flavors of juice.",
+        traduccionEjemplo: "Probamos diferentes sabores de jugo."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Castle",
+        significado: "Castillo",
+        ejemplo: "The king and queen live in a big castle.",
+        traduccionEjemplo: "El rey y la reina viven en un gran castillo."
+      },
+      {
+        palabra: "Cloud",
+        significado: "Nube",
+        ejemplo: "Look at that white cloud shaped like a dog.",
+        traduccionEjemplo: "Mira esa nube blanca con forma de perro."
+      },
+      {
+        palabra: "Crunchy",
+        significado: "Crujiente",
+        ejemplo: "Carrots are very crunchy and healthy.",
+        traduccionEjemplo: "Las zanahorias son muy crujientes y saludables."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "Where does Ruby the Unicorn fly?",
+        opciones: ["To a dark cave", "To a shiny cloud castle", "To the deep ocean"],
+        correcta: 1
+      },
+      {
+        pregunta: "What does Baby Dragon eat?",
+        opciones: ["A burger, fries, and a salad", "Fish and noodles", "Eggs and toast"],
+        correcta: 0
+      },
+      {
+        pregunta: "What do they do after lunch?",
+        opciones: ["They go to sleep", "They taste fruit, yoghurt, cheese and crackers, apple pie, chocolate cake, and ice cream", "They fly back home"],
+        correcta: 1
+      }
+    ]
+  }
+  ,
+  {
+    id: "gnome-birthday-picnic",
+    titulo: "Gnome Toby's Birthday Picnic",
+    tema: "🍄 Magia y Amigos",
+    imagen: "./img/gnome-birthday-picnic.webp",
+    parrafos: [
+      "Toby the Gnome celebrates his birthday under a giant mushroom. His friends bring a plate, a bowl, a glass, a napkin, a fork, a knife, and a spoon.",
+      "Squirrel cooks yummy soup, meatballs, sausages, potatoes, and vegetables. Turtle carries a big burger, crispy fries, and a fresh salad.",
+      "Toby pours pure water, orange soda, and a vanilla milkshake. Little fairies sprinkle magic dust over the food.",
+      "Finally, they enjoy sweet fruit, cold yoghurt, cheese and crackers, apple pie, chocolate cake, and strawberry ice cream."
+    ],
+    verbos: [
+      {
+        palabra: "Celebrates",
+        significado: "Celebra",
+        ejemplo: "My family celebrates my birthday in July.",
+        traduccionEjemplo: "Mi familia celebra mi cumpleaños en julio."
+      },
+      {
+        palabra: "Carries",
+        significado: "Carga / Lleva",
+        ejemplo: "The boy carries his heavy backpack to school.",
+        traduccionEjemplo: "El niño lleva su mochila pesada a la escuela."
+      },
+      {
+        palabra: "Pours",
+        significado: "Sirve (líquidos)",
+        ejemplo: "She pours milk into her cereal bowl.",
+        traduccionEjemplo: "Ella sirve leche en su tazón de cereal."
+      }
+    ],
+    vocabulario: [
+      {
+        palabra: "Gnome",
+        significado: "Gnomo / Duende",
+        ejemplo: "There is a tiny statue of a gnome in the garden.",
+        traduccionEjemplo: "Hay una pequeña estatua de un gnomo en el jardín."
+      },
+      {
+        palabra: "Mushroom",
+        significado: "Hongo / Seta",
+        ejemplo: "A red mushroom grows near the old tree.",
+        traduccionEjemplo: "Un hongo rojo crece cerca del árbol viejo."
+      },
+      {
+        palabra: "Magic dust",
+        significado: "Polvo mágico",
+        ejemplo: "The fairy uses magic dust to fly.",
+        traduccionEjemplo: "El hada usa polvo mágico para volar."
+      }
+    ],
+    preguntas: [
+      {
+        pregunta: "Where does Toby the Gnome celebrate his birthday?",
+        opciones: ["Inside a boat", "Under a giant mushroom", "On top of a mountain"],
+        correcta: 1
+      },
+      {
+        pregunta: "Who carries the burger, fries, and salad?",
+        opciones: ["Turtle", "Squirrel", "Toby"],
+        correcta: 0
+      },
+      {
+        pregunta: "What do little fairies sprinkle over the food?",
+        opciones: ["Sugar and salt", "Magic dust", "Flower petals"],
+        correcta: 1
+      }
+    ]
+  }
+
+
 ];
 

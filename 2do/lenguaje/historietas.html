@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Armar Historietas y Onomatopeyas - 2.º Primaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="padding-bottom: 48px;">
+  <div class="container">
+    <header>
+      <h1>💬 Armar Historietas</h1>
+      <p class="subtitle">Completa los globos de diálogo y sonidos (onomatopeyas) en cada viñeta</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Historietas por ronda</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="2">2</button>
+          <button type="button" class="option-btn" data-value="3">3</button>
+          <button type="button" class="option-btn" data-value="5">5</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevas historietas</button>
+    </section>
+
+    <section class="section-box">
+      <div class="section-header">
+        <h2 class="section-title">🎨 Lee la secuencia de viñetas y complétala</h2>
+        <p class="section-desc">
+          1) Toca un globo vacío o etiqueta de sonido para iluminarlo de amarillo.<br>
+          2) Toca la frase o sonido correcto de abajo (fíjate en los signos <strong>¿?</strong> y <strong>¡!</strong>).
+        </p>
+      </div>
+      <div class="items-list" id="comics-list"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis historietas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="historietas.js"></script>
+</body>
+</html>

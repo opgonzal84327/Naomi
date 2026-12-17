@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mayúsculas y Signos de Puntuación - 2.º Primaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✍️ Editora de Textos: Mayúsculas y Signos</h1>
+      <p class="subtitle">Corrige las mayúsculas y coloca puntos, comas y signos de pregunta o exclamación</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Ejercicios</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="5">5</button>
+          <button type="button" class="option-btn" data-value="7">7</button>
+          <button type="button" class="option-btn" data-value="10">10</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Tema</span>
+        <div class="btn-group" id="mode-selector">
+          <button type="button" class="option-btn active" data-value="all">Todo mezclado</button>
+          <button type="button" class="option-btn" data-value="caps">Mayúsculas</button>
+          <button type="button" class="option-btn" data-value="signs">Signos (¿? ¡!)</button>
+          <button type="button" class="option-btn" data-value="comma">Comas en listas</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos ejercicios</button>
+    </section>
+
+    <section class="section-box">
+      <div class="section-header">
+        <h2 class="section-title">🔍 Lee con atención y corrige</h2>
+        <p class="section-desc">
+          • En <strong>Mayúsculas</strong>: toca las palabras que deben iniciar con letra mayúscula.<br>
+          • En <strong>Signos y Comas</strong>: toca una casilla amarilla y elige el signo en la barra de abajo.
+        </p>
+      </div>
+      <div class="items-list" id="lang-list"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis respuestas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Barra fija inferior de signos de puntuación -->
+  <aside class="punct-dock" aria-label="Barra de signos de puntuación">
+    <div class="dock-inner">
+      <div class="dock-hint">✏️ Toca un signo para colocarlo en la casilla iluminada (usa ⌫ para borrar)</div>
+      <div class="punct-keys-row" id="punct-keys-row"></div>
+    </div>
+  </aside>
+
+  <script src="puntuacion.js"></script>
+</body>
+</html>

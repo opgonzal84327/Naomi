@@ -1,0 +1,1017 @@
+:root {
+  --bg: #fdfbf7;
+  --card: #ffffff;
+  --primary: #0d9488;      /* Verde esmeralda para Español */
+  --primary-light: #ccfbf1;
+  --secondary: #f59e0b;    /* Ámbar cálido */
+  --accent: #e11d48;       /* Rosa coral para acentos */
+  --accent-light: #ffe4e6;
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --error: #dc2626;
+  --error-bg: #fee2e2;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 16px 16px 135px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.65rem;
+  color: var(--primary);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+/* Panel de configuración */
+.controls-panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.control-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.option-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--border);
+  background: #fff;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.option-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.new-btn {
+  min-height: 48px;
+  padding: 10px 20px;
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.3);
+}
+
+/* Contenedor principal */
+.section-box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border-top: 6px solid var(--primary);
+}
+
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+  color: var(--primary);
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* Tarjetas de ejercicios de Español */
+.lang-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.lang-card.row-ok {
+  background: #f0fdf4;
+  border-color: var(--success);
+}
+
+.lang-card.row-bad {
+  background: #fef2f2;
+  border-color: var(--error);
+}
+
+.lang-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.lb-caps  { background: #ccfbf1; color: #0f766e; }
+.lb-signs { background: #ffe4e6; color: #be123c; }
+.lb-comma { background: #fef3c7; color: #b45309; }
+
+.correction-hint {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--error);
+  display: none;
+}
+
+.correction-hint.show {
+  display: inline-block;
+}
+
+/* Oración interactiva */
+.sentence-stage {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* Palabras tocables para Mayúsculas */
+.word-chip {
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: #f1f5f9;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.word-chip.capitalized {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: #0f766e;
+}
+
+.word-chip.chip-ok {
+  background: var(--success-bg) !important;
+  border-color: var(--success) !important;
+  color: #14532d !important;
+}
+
+.word-chip.chip-bad {
+  background: var(--error-bg) !important;
+  border-color: var(--error) !important;
+  color: #7f1d1d !important;
+}
+
+/* Casillas para signos de puntuación */
+.punct-slot {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 2.5px dashed #94a3b8;
+  border-radius: 10px;
+  background: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.punct-slot.active-slot {
+  border-style: solid;
+  border-color: #f59e0b;
+  background: #fef3c7;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.punct-slot.filled:not(.active-slot) {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.punct-slot.slot-ok {
+  border-color: var(--success) !important;
+  background: var(--success-bg) !important;
+  color: #14532d !important;
+}
+
+.punct-slot.slot-bad {
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+  color: #7f1d1d !important;
+}
+
+/* Barra fija inferior de signos */
+.punct-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-top: 3px solid var(--primary-light);
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.14);
+  padding: 10px 12px 14px;
+  z-index: 1000;
+}
+
+.dock-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.dock-hint {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.punct-keys-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.punct-key {
+  height: 50px;
+  background: var(--accent);
+  color: #fff;
+  border: 2.5px solid #9f1239;
+  border-radius: 12px;
+  font-size: 1.45rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(225, 29, 72, 0.25);
+}
+
+.punct-key.clear-key {
+  background: #64748b;
+  border-color: #334155;
+  font-size: 1.1rem;
+}
+
+/* Botón calificar y marcador */
+.footer-actions {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.grade-btn {
+  min-height: 56px;
+  padding: 14px 36px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
+
+.score-banner {
+  display: none;
+  background: var(--card);
+  border: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  width: 100%;
+  max-width: 520px;
+}
+
+.score-banner.show {
+  display: block;
+}
+
+.score-stars {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.score-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 6px;
+}
+/* =========================================================
+   ESTILOS EXTRA PARA ORTOGRAFÍA BÁSICA (ortografia.html)
+   ========================================================= */
+.ortho-sentence {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.blank-pill {
+  display: inline-block;
+  min-width: 54px;
+  padding: 2px 10px;
+  margin: 0 2px;
+  border-bottom: 3.5px solid var(--primary);
+  background: var(--primary-light);
+  color: #0f766e;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.blank-pill.pill-ok {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: #14532d;
+}
+
+.blank-pill.pill-bad {
+  background: var(--error-bg);
+  border-color: var(--error);
+  color: #7f1d1d;
+}
+
+.syllable-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.syllable-btn {
+  min-width: 78px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 2.5px solid var(--border);
+  background: #ffffff;
+  border-radius: 13px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.syllable-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.syllable-btn.choice-ok {
+  background: var(--success-bg) !important;
+  border-color: var(--success) !important;
+  color: #14532d !important;
+}
+
+.syllable-btn.choice-bad {
+  background: var(--error-bg) !important;
+  border-color: var(--error) !important;
+  color: #7f1d1d !important;
+}
+
+/* Tijeras de palabras (Segmentación) */
+.scissors-stage {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 16px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.letter-char {
+  display: inline-block;
+  padding: 4px 1px;
+  color: var(--text);
+}
+
+.cut-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 42px;
+  cursor: pointer;
+  border-radius: 6px;
+  position: relative;
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+
+.cut-gap::after {
+  content: '';
+  width: 2px;
+  height: 22px;
+  background: #e2e8f0;
+  border-radius: 2px;
+}
+
+.cut-gap.cut-active {
+  width: 34px;
+  background: #fef3c7;
+  border: 1.5px dashed #f59e0b;
+  margin: 0 3px;
+}
+
+.cut-gap.cut-active::after {
+  content: '✂️';
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: 0.95rem;
+}
+
+.cut-gap.gap-ok {
+  background: var(--success-bg) !important;
+  border-color: var(--success) !important;
+}
+
+.cut-gap.gap-bad {
+  background: var(--error-bg) !important;
+  border-color: var(--error) !important;
+}
+/* =========================================================
+   ESTILOS EXTRA PARA SUSTANTIVOS COMUNES Y PROPIOS (sustantivos.html)
+   ========================================================= */
+.noun-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  min-height: 58px;
+  justify-content: center;
+}
+
+.noun-token {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  background: var(--primary-light);
+  color: #0f766e;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.noun-token.selected-token {
+  background: #f59e0b;
+  border-color: #b45309;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.noun-token.placed-hidden {
+  display: none;
+}
+
+.noun-buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.noun-bucket {
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.noun-bucket.bucket-common {
+  border-top: 5px solid #0ea5e9;
+}
+
+.noun-bucket.bucket-proper {
+  border-top: 5px solid #e11d48;
+}
+
+.bucket-header {
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bucket-common .bucket-header {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.bucket-proper .bucket-header {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.bucket-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.bucket-chip {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  background: #f1f5f9;
+  border: 2px solid #94a3b8;
+  color: var(--text);
+}
+
+.bucket-chip.chip-ok {
+  background: var(--success-bg) !important;
+  border-color: var(--success) !important;
+  color: #14532d !important;
+}
+
+.bucket-chip.chip-bad {
+  background: var(--error-bg) !important;
+  border-color: var(--error) !important;
+  color: #7f1d1d !important;
+}
+/* =========================================================
+   ESTILOS EXTRA PARA INSTRUCTIVOS DESORDENADOS (instructivos.html)
+   ========================================================= */
+.inst-materials {
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  color: #92400e;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ordered-zone {
+  background: #ffffff;
+  border: 2.5px solid var(--primary-light);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 76px;
+}
+
+.zone-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.pool-zone {
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-card {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.step-card:active {
+  transform: scale(0.99);
+}
+
+.step-card.placed {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: #0f766e;
+}
+
+.step-num-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-card.step-ok {
+  border-color: var(--success) !important;
+  background: var(--success-bg) !important;
+  color: #14532d !important;
+}
+
+.step-card.step-bad {
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+  color: #7f1d1d !important;
+}
+/* =========================================================
+   ESTILOS EXTRA PARA COMPRENSIÓN LECTORA (lectura.html)
+   ========================================================= */
+.story-box {
+  background: #ffffff;
+  border: 2.5px solid var(--primary-light);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.story-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.story-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.story-paragraph {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+}
+
+.story-highlight {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.comp-question-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comp-question-card.row-ok {
+  background: #f0fdf4;
+  border-color: var(--success);
+}
+
+.comp-question-card.row-bad {
+  background: #fef2f2;
+  border-color: var(--error);
+}
+
+.comp-q-text {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.comp-options-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comp-opt-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.comp-opt-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.comp-opt-btn.choice-ok {
+  background: var(--success-bg) !important;
+  border-color: var(--success) !important;
+  color: #14532d !important;
+}
+
+.comp-opt-btn.choice-bad {
+  background: var(--error-bg) !important;
+  border-color: var(--error) !important;
+  color: #7f1d1d !important;
+}
+/* =========================================================
+   ESTILOS EXTRA PARA ARMAR HISTORIETAS (historietas.html)
+   ========================================================= */
+.comic-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.comic-panel {
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 205px;
+  position: relative;
+  box-shadow: 3px 3px 0 #1e293b;
+}
+
+.panel-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-bottom-right-radius: 10px;
+}
+
+.speech-bubble {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 16px;
+  padding: 8px 10px;
+  margin-top: 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speech-bubble.target-slot {
+  border-style: dashed;
+  border-width: 2.5px;
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: #0f766e;
+}
+
+.speech-bubble.target-slot.active-slot {
+  border-style: solid;
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.speech-bubble.slot-ok {
+  border-style: solid !important;
+  border-color: var(--success) !important;
+  background: var(--success-bg) !important;
+  color: #14532d !important;
+}
+
+.speech-bubble.slot-bad {
+  border-style: solid !important;
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+  color: #7f1d1d !important;
+}
+
+.panel-scene {
+  font-size: 2.5rem;
+  text-align: center;
+  padding: 6px 0;
+  line-height: 1.2;
+}
+
+.onomatopoeia-tag {
+  align-self: center;
+  background: #fef08a;
+  border: 2px solid #eab308;
+  color: #854d0e;
+  font-size: 0.95rem;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+  transform: rotate(-3deg);
+  cursor: pointer;
+}
+
+.onomatopoeia-tag.target-slot {
+  border-style: dashed;
+  background: #ffe4e6;
+  border-color: var(--accent);
+  color: #be123c;
+  min-width: 110px;
+  text-align: center;
+}
+
+.onomatopoeia-tag.target-slot.active-slot {
+  border-style: solid;
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.onomatopoeia-tag.slot-ok {
+  border-style: solid !important;
+  border-color: var(--success) !important;
+  background: var(--success-bg) !important;
+  color: #14532d !important;
+}
+
+.onomatopoeia-tag.slot-bad {
+  border-style: solid !important;
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+  color: #7f1d1d !important;
+}
+
+.comic-bank {
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.comic-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.comic-chip:active {
+  transform: scale(0.97);
+}

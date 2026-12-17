@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Taller de Instructivos Desordenados - 2.º Primaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="padding-bottom: 48px;">
+  <div class="container">
+    <header>
+      <h1>📋 Taller de Instructivos Desordenados</h1>
+      <p class="subtitle">Lee los pasos y ordénalos desde el principio hasta el final</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Instructivos</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="3">3</button>
+          <button type="button" class="option-btn" data-value="5">5</button>
+          <button type="button" class="option-btn" data-value="7">7</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Tipo</span>
+        <div class="btn-group" id="category-selector">
+          <button type="button" class="option-btn active" data-value="all">Todo mezclado</button>
+          <button type="button" class="option-btn" data-value="receta">Recetas</button>
+          <button type="button" class="option-btn" data-value="manualidad">Manualidades y cuidados</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos instructivos</button>
+    </section>
+
+    <section class="section-box">
+      <div class="section-header">
+        <h2 class="section-title">🔢 Ordena la secuencia (1 al 4)</h2>
+        <p class="section-desc">
+          Fíjate en palabras clave como <strong>Primero, Después, Luego y Finalmente</strong>. Toca cada paso de abajo en el orden en que debe hacerse.
+        </p>
+      </div>
+      <div class="items-list" id="inst-list"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis instructivos</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="instructivos.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ortografía Básica y Segmentación - 2.º Primaria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="padding-bottom: 48px;">
+  <div class="container">
+    <header>
+      <h1>✂️ Ortografía Básica y Palabras</h1>
+      <p class="subtitle">Completa las palabras con las letras correctas y separa las oraciones pegadas</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Ejercicios</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="6">6</button>
+          <button type="button" class="option-btn" data-value="9">9</button>
+          <button type="button" class="option-btn" data-value="12">12</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Regla ortográfica</span>
+        <div class="btn-group" id="rule-selector">
+          <button type="button" class="option-btn active" data-value="all">Todo mezclado</button>
+          <button type="button" class="option-btn" data-value="rmb">r/rr y mb/mp</button>
+          <button type="button" class="option-btn" data-value="gce">gue/gui/güe/güi y ce/ci/que/qui</button>
+          <button type="button" class="option-btn" data-value="split">Separar palabras</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos ejercicios</button>
+    </section>
+
+    <section class="section-box">
+      <div class="section-header">
+        <h2 class="section-title">📝 Lee con atención y resuelve</h2>
+        <p class="section-desc">
+          • En <strong>Completa la palabra</strong>: toca la sílaba o letras correctas.<br>
+          • En <strong>Separar palabras</strong>: toca el espacio entre letras donde va la tijera ✂️ para separar cada palabra.
+        </p>
+      </div>
+      <div class="items-list" id="ortho-list"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis respuestas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="ortografia.js"></script>
+</body>
+</html>

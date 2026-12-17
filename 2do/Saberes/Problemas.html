@@ -25,7 +25,7 @@
     padding: 16px;
     background-color: var(--bg-color);
     color: #1e293b;
-    padding-bottom: 60px;
+    padding-bottom: 155px; /* Espacio para el teclado fijo inferior */
   }
 
   .container {
@@ -156,49 +156,58 @@
     border-radius: 12px;
     margin-bottom: 16px;
   }
-
-  .choices-row {
+  .answer-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
     justify-content: center;
-  }
-
-  .choice-btn {
-    flex: 1;
-    min-width: 150px;
-    padding: 12px 14px;
+    gap: 10px;
     font-size: 1.2rem;
     font-weight: bold;
+    color: #334155;
+  }
+
+  /* Casilla numérica táctil */
+  .num-box {
+    min-width: 135px;
+    height: 52px;
+    padding: 0 16px;
     border-radius: 14px;
-    border: 3px solid #94a3b8;
-    background: white;
-    color: #1e293b;
+    border: 3px dashed #64748b;
+    background: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    box-shadow: 0 3px 0 rgba(0,0,0,0.08);
-    transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    user-select: none;
+    transition: all 0.15s;
   }
 
-  .choice-btn:active {
-    transform: translateY(2px);
+  .num-box.empty::after {
+    content: '?';
+    color: #94a3b8;
   }
 
-  .choice-btn.selected {
-    background: #dbeafe;
-    border-color: #2563eb;
-    color: #1e3a8a;
-    transform: scale(1.02);
+  .num-box.active-box {
+    border: 3px solid #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    transform: scale(1.03);
   }
 
-  .choice-btn.correct-choice {
+  .num-box.correct-box {
+    border: 3px solid var(--correct) !important;
     background: #dcfce7 !important;
-    border-color: var(--correct) !important;
     color: #166534 !important;
+    box-shadow: none !important;
+    cursor: default;
   }
 
-  .choice-btn.wrong-choice {
+  .num-box.wrong-box {
+    border: 3px solid var(--wrong) !important;
     background: #fee2e2 !important;
-    border-color: var(--wrong) !important;
     color: #991b1b !important;
   }
 
@@ -242,6 +251,74 @@
     font-weight: bold;
     color: #854d0e;
   }
+
+  /* Teclado numérico fijo inferior */
+  .numpad-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    border-top: 4px solid #3b82f6;
+    padding: 10px 12px 14px 12px;
+    z-index: 999;
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.22);
+  }
+
+  .numpad-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .numpad-hint {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .numpad-keys {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .numpad-keys {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    body {
+      padding-bottom: 195px;
+    }
+  }
+  .key-btn {
+    padding: 12px 4px;
+    font-size: 1.35rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #94a3b8;
+    user-select: none;
+    transition: transform 0.08s, background 0.1s;
+  }
+
+  .key-btn:active {
+    transform: translateY(2px);
+    background: #dbeafe;
+  }
+
+  .key-btn.key-del {
+    background: #fee2e2;
+    color: #991b1b;
+    box-shadow: 0 3px 0 #f87171;
+    font-size: 1.15rem;
+  }
 </style>
 </head>
 <body>
@@ -271,7 +348,7 @@
   </header>
 
   <div class="instructions-bar">
-    ✏️ Lee con atención cada historia, haz tu suma o resta en el cuaderno y toca la respuesta correcta.
+    ✏️ Lee con atención cada historia, haz tu suma o resta en el cuaderno y escribe el número en la casilla.
   </div>
 
   <div class="problems-list" id="problems-container"></div>
@@ -284,12 +361,33 @@
   <div id="score-banner"></div>
 </div>
 
+<!-- TECLADO NUMÉRICO FIJO -->
+<div class="numpad-dock">
+  <div class="numpad-inner">
+    <div class="numpad-hint" id="numpadHint">👆 Toca una casilla blanca y escribe tu respuesta</div>
+    <div class="numpad-keys">
+      <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+      <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+      <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+      <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+      <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+      <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+      <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+      <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+      <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+      <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+      <button type="button" class="key-btn key-del" onclick="pressBackspace()">⌫ Borrar</button>
+    </div>
+  </div>
+</div>
+
 <!-- Banco de problemas externo -->
-<script src="Problemas1.js"></script>
+<script src="problemas.js"></script>
 
 <script>
 let currentLevel = '2cifras';
 let currentCount = 5;
+let activeBox = null;
 
 function shuffle(array) {
   const arr = [...array];
@@ -308,7 +406,6 @@ function setLevel(level) {
   initGame();
 }
 
-
 function setCount(count) {
   currentCount = count;
   document.getElementById('btnCount5').classList.toggle('active-count', count === 5);
@@ -317,10 +414,77 @@ function setCount(count) {
   initGame();
 }
 
+// Separa el número y la unidad de cadenas como "$53" o "45 colores"
+function parseAnswerParts(correctStr) {
+  const str = String(correctStr).trim();
+  if (str.startsWith('$')) {
+    return {
+      prefix: '$',
+      number: str.replace(/[^0-9]/g, ''),
+      suffix: 'pesos'
+    };
+  }
+  const numMatch = str.match(/\d+/);
+  const number = numMatch ? numMatch[0] : '';
+  const suffix = str.replace(/\d+/, '').trim();
+  return { prefix: '', number, suffix };
+}
+function createNumBox(expectedNumber) {
+  const box = document.createElement('div');
+  box.className = 'num-box empty';
+  box.dataset.expected = String(expectedNumber);
+  box.dataset.value = '';
+
+  box.addEventListener('click', () => {
+    if (box.classList.contains('correct-box')) return;
+
+    document.querySelectorAll('.num-box.active-box').forEach(b => b.classList.remove('active-box'));
+    box.classList.remove('wrong-box');
+    box.classList.add('active-box');
+    activeBox = box;
+    document.getElementById('numpadHint').textContent = '⌨️ Escribiendo en el problema seleccionado';
+  });
+
+  return box;
+}
+
+function pressDigit(digit) {
+  if (!activeBox || activeBox.classList.contains('correct-box')) {
+    const firstPending = document.querySelector('.num-box:not(.correct-box)');
+    if (!firstPending) return;
+    firstPending.click();
+  }
+
+  let current = activeBox.dataset.value || '';
+  if (current.length >= 4) return;
+  if (current === '0') current = '';
+
+  const nextVal = current + digit;
+  activeBox.dataset.value = nextVal;
+  activeBox.textContent = nextVal;
+  activeBox.classList.remove('empty', 'wrong-box');
+}
+
+function pressBackspace() {
+  if (!activeBox || activeBox.classList.contains('correct-box')) return;
+
+  let current = activeBox.dataset.value || '';
+  const nextVal = current.slice(0, -1);
+  activeBox.dataset.value = nextVal;
+  activeBox.textContent = nextVal;
+  activeBox.classList.remove('wrong-box');
+
+  if (nextVal === '') {
+    activeBox.classList.add('empty');
+  }
+}
+
 function initGame() {
+  activeBox = null;
   const banner = document.getElementById('score-banner');
   banner.style.display = 'none';
   banner.innerHTML = '';
+  document.getElementById('numpadHint').textContent = '👆 Toca una casilla blanca y escribe tu respuesta';
 
   const container = document.getElementById('problems-container');
   container.innerHTML = '';
@@ -340,80 +504,78 @@ function initGame() {
     textBox.className = 'problem-text';
     textBox.textContent = prob.texto;
 
-    const choicesRow = document.createElement('div');
-    choicesRow.className = 'choices-row';
-    choicesRow.dataset.expected = prob.correcta;
+    const parts = parseAnswerParts(prob.correcta);
 
-    shuffle(prob.opciones).forEach(opt => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'choice-btn';
-      btn.textContent = opt;
-      btn.dataset.value = opt;
+    const ansRow = document.createElement('div');
+    ansRow.className = 'answer-row';
 
-      btn.addEventListener('click', () => {
-        choicesRow.querySelectorAll('.choice-btn').forEach(b => {
-          b.classList.remove('selected', 'correct-choice', 'wrong-choice');
-        });
-        btn.classList.add('selected');
-      });
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = parts.prefix ? `Respuesta: ${parts.prefix}` : 'Respuesta:';
+    ansRow.appendChild(labelSpan);
 
-      choicesRow.appendChild(btn);
-    });
+    const box = createNumBox(parts.number);
+    ansRow.appendChild(box);
+
+    if (parts.suffix) {
+      const unitSpan = document.createElement('span');
+      unitSpan.textContent = parts.suffix;
+      ansRow.appendChild(unitSpan);
+    }
 
     card.appendChild(header);
     card.appendChild(textBox);
-    card.appendChild(choicesRow);
+    card.appendChild(ansRow);
     container.appendChild(card);
   });
+
+  const first = document.querySelector('.num-box');
+  if (first) first.click();
 }
 
 function gradeAll() {
   let totalCorrect = 0;
   let totalQuestions = 0;
 
-  document.querySelectorAll('.question-item').forEach(item => {
+  document.querySelectorAll('.num-box').forEach(box => {
     totalQuestions++;
-    const row = item.querySelector('.choices-row');
-    const expected = row.dataset.expected;
-    // Busca tanto el botón recién elegido como el que ya había quedado en verde
-    const chosenBtn = row.querySelector('.choice-btn.selected, .choice-btn.correct-choice');
+    box.classList.remove('active-box', 'wrong-box');
 
-    row.querySelectorAll('.choice-btn').forEach(b => {
-      b.classList.remove('correct-choice', 'wrong-choice');
-    });
+    const val = (box.dataset.value || '').trim();
+    const expected = box.dataset.expected;
 
-    if (chosenBtn) {
-      if (chosenBtn.dataset.value === expected) {
-        chosenBtn.classList.remove('selected');
-        chosenBtn.classList.add('correct-choice');
-        totalCorrect++;
-      } else {
-        chosenBtn.classList.remove('selected');
-        chosenBtn.classList.add('wrong-choice');
-      }
+    if (val === expected) {
+      box.classList.add('correct-box');
+      totalCorrect++;
+    } else {
+      box.classList.add('wrong-box');
     }
   });
 
+  const firstWrong = document.querySelector('.num-box.wrong-box');
+  if (firstWrong) {
+    activeBox = firstWrong;
+    firstWrong.classList.add('active-box');
+  } else {
+    activeBox = null;
+  }
 
   const banner = document.getElementById('score-banner');
   const ratio = totalCorrect / totalQuestions;
   let saludo = '';
 
   if (ratio === 1) {
-    saludo = '🌟 ¡Excelente, todo perfecto!';
+    saludo = '🌟 ¡Excelente, resolviste todos los problemas!';
   } else if (ratio >= 0.8) {
-    saludo = '👏 ¡Muy bien! Casi lo logras todo, revisa las rojas.';
+    saludo = '👏 ¡Muy bien! Casi todos perfectos, revisa los rojos.';
   } else if (ratio >= 0.5) {
-    saludo = '💪 ¡Buen intento! Revisa con calma los cuadros en rojo.';
+    saludo = '💪 ¡Buen intento! Revisa con calma los problemas en rojo.';
   } else {
     saludo = '🧐 ¡A practicar un poco más! Revisa los errores en rojo y vuelve a intentarlo.';
   }
 
   banner.style.display = 'block';
-  banner.innerHTML = `${saludo}<br>Obtuviste <strong>${totalCorrect} de ${totalQuestions}</strong> aciertos.`;
+  banner.innerHTML = `${saludo}<br>Resolviste <strong>${totalCorrect} de ${totalQuestions}</strong> problemas correctamente.`;
   banner.scrollIntoView({ behavior: 'smooth' });
-
 }
 
 initGame();

@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Multiplicación con Arreglos - 2.º Primaria</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-light: #e0e7ff;
+      --secondary: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 16px 170px; /* Espacio extra abajo para el banco fijo */
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Panel de control superior */
+    .controls-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .option-btn {
+      min-height: 42px;
+      padding: 6px 13px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .option-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .new-btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(14, 165, 233, 0.3);
+    }
+
+    /* Tarjetas de ejercicios */
+    .exercises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .exercise-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 3px solid transparent;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .exercise-card.correct {
+      border-color: var(--success);
+      background: #f7fee7;
+    }
+
+    .exercise-card.incorrect {
+      border-color: var(--error);
+      background: #fff5f5;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .badge-observe {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-build {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .status-tag {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .card-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    /* Arreglo visual (Tipo A) */
+    .visual-array {
+      display: inline-grid;
+      gap: 8px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .array-item {
+      font-size: 1.85rem;
+      line-height: 1;
+    }
+
+    /* Cuadrícula interactiva (Tipo B) */
+    .build-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clear-grid-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .interactive-grid {
+      display: inline-grid;
+      gap: 5px;
+      padding: 10px;
+      background: #f1f5f9;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      touch-action: none;
+    }
+
+    .grid-cell {
+      width: 40px;
+      height: 40px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .grid-cell.selected {
+      background: var(--primary);
+      border-color: #3730a3;
+    }
+
+    .grid-cell.hint-correct {
+      outline: 3px dashed var(--success);
+      outline-offset: -3px;
+    }
+
+    /* Zona de casillas (Dropzones táctiles) */
+    .inputs-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 450px;
+    }
+
+    .prompt-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .highlight-mult {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+    }
+
+    .math-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .math-row label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: block;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+
+    .drop-slot {
+      width: 60px;
+      height: 50px;
+      border: 2.5px dashed #94a3b8;
+      border-radius: 12px;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drop-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .drop-slot.drag-over {
+      border-color: var(--secondary);
+      background: #e0f2fe;
+      transform: scale(1.06);
+    }
+
+    .drop-slot.slot-ok {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .drop-slot.slot-bad {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-ok {
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .feedback-bad {
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    /* Botón calificar y marcador */
+    .footer-actions {
+      margin-top: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .grade-btn {
+      min-height: 54px;
+      padding: 12px 34px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+    }
+
+    .score-banner {
+      display: none;
+      background: var(--card);
+      border: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .score-stars {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .score-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 4px;
+    }
+
+    /* BANCO FIJO INFERIOR DE FICHAS */
+    .number-bank-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 3px solid var(--primary-light);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+      padding: 10px 16px 14px;
+      z-index: 1000;
+    }
+
+    .bank-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .bank-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bank-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-height: 96px;
+      overflow-y: auto;
+    }
+
+    .num-tile {
+      min-width: 50px;
+      height: 46px;
+      padding: 0 12px;
+      background: var(--primary);
+      color: #fff;
+      border: 2.5px solid #3730a3;
+      border-radius: 12px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      box-shadow: 0 3px 6px rgba(79, 70, 229, 0.25);
+      touch-action: none;
+    }
+
+    .num-tile.selected-tile {
+      background: #f59e0b;
+      border-color: #b45309;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 6px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .num-tile.used {
+      display: none;
+    }
+
+    /* Ficha flotante al arrastrar con el dedo en iPad */
+    .floating-clone {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      min-width: 54px;
+      height: 50px;
+      padding: 0 14px;
+      background: #f59e0b;
+      color: #fff;
+      border: 2.5px solid #b45309;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    @media (max-width: 600px) {
+      .grid-cell {
+        width: 34px;
+        height: 34px;
+      }
+      .array-item {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🟦 Multiplicación con Arreglos</h1>
+      <p class="subtitle">Arrastra o toca los números de abajo para llenar cada casilla</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración de ejercicios">
+      <div class="control-group">
+        <span class="control-label">Ejercicios</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="5">5</button>
+          <button type="button" class="option-btn" data-value="7">7</button>
+          <button type="button" class="option-btn" data-value="10">10</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Números hasta</span>
+        <div class="btn-group" id="max-selector">
+          <button type="button" class="option-btn active" data-value="5">Hasta el 5</button>
+          <button type="button" class="option-btn" data-value="6">Hasta el 6</button>
+          <button type="button" class="option-btn" data-value="9">Hasta el 9</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Suma iterada</span>
+        <div class="btn-group" id="sum-selector">
+          <button type="button" class="option-btn active" data-value="false">Directo</button>
+          <button type="button" class="option-btn" data-value="true">Con ayuda</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos ejercicios</button>
+    </section>
+
+    <main class="exercises-list" id="exercises-container"></main>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis respuestas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Banco fijo inferior -->
+  <aside class="number-bank-dock" aria-label="Banco de números">
+    <div class="bank-inner">
+      <div class="bank-hint">
+        <span>🔢 Banco de números (arrastra o toca número + casilla)</span>
+        <span id="remaining-count"></span>
+      </div>
+      <div class="bank-tiles" id="bank-tiles"></div>
+    </div>
+  </aside>
+
+  <script>
+    const EMOJIS = ['🍪', '⭐', '🍎', '🐞', '💎', '🧁', '🍓', '🐝', '🌸', '🎈'];
+
+    const state = {
+      count: 5,
+      maxFactor: 5,
+      showRepeatedSum: false,
+      exercises: [],
+      selectedTileId: null
+    };
+
+    const container = document.getElementById('exercises-container');
+    const scoreBanner = document.getElementById('score-banner');
+    const bankTilesEl = document.getElementById('bank-tiles');
+    const remainingCountEl = document.getElementById('remaining-count');
+
+    function setupOptionGroup(groupId, callback) {
+      const group = document.getElementById(groupId);
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('.option-btn');
+        if (!btn) return;
+        group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        callback(btn.dataset.value);
+        generateExercises();
+      });
+    }
+    setupOptionGroup('count-selector', (val) => state.count = Number(val));
+    setupOptionGroup('max-selector', (val) => state.maxFactor = Number(val));
+    setupOptionGroup('sum-selector', (val) => state.showRepeatedSum = (val === 'true'));
+
+    document.getElementById('generate-btn').addEventListener('click', generateExercises);
+    document.getElementById('grade-btn').addEventListener('click', gradeExercises);
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateRemainingBadge() {
+      const left = bankTilesEl.querySelectorAll('.num-tile:not(.used)').length;
+      remainingCountEl.textContent = left > 0 ? `Quedan ${left}` : '¡Listo!';
+    }
+
+    function selectTile(tileId) {
+      bankTilesEl.querySelectorAll('.num-tile').forEach(t => t.classList.remove('selected-tile'));
+      if (state.selectedTileId === tileId) {
+        state.selectedTileId = null;
+        return;
+      }
+      state.selectedTileId = tileId;
+      if (tileId) {
+        const el = bankTilesEl.querySelector(`.num-tile[data-tile-id="${tileId}"]`);
+        if (el && !el.classList.contains('used')) {
+          el.classList.add('selected-tile');
+        } else {
+          state.selectedTileId = null;
+        }
+      }
+    }
+
+    function releaseSlotTile(slot) {
+      const oldTileId = slot.dataset.tileId;
+      if (oldTileId) {
+        const oldTile = bankTilesEl.querySelector(`.num-tile[data-tile-id="${oldTileId}"]`);
+        if (oldTile) oldTile.classList.remove('used', 'selected-tile');
+      }
+      slot.dataset.tileId = '';
+      slot.dataset.value = '';
+      slot.textContent = '';
+      slot.classList.remove('filled', 'slot-ok', 'slot-bad');
+    }
+
+    function placeTileInSlot(tileId, slot) {
+      const tile = bankTilesEl.querySelector(`.num-tile[data-tile-id="${tileId}"]`);
+      if (!tile || tile.classList.contains('used')) return;
+
+      if (slot.dataset.tileId) {
+        releaseSlotTile(slot);
+      }
+
+      slot.dataset.tileId = tileId;
+      slot.dataset.value = tile.dataset.value;
+      slot.textContent = tile.dataset.value;
+      slot.classList.add('filled');
+      slot.classList.remove('slot-ok', 'slot-bad');
+
+      tile.classList.add('used');
+      tile.classList.remove('selected-tile');
+      state.selectedTileId = null;
+      updateRemainingBadge();
+    }
+
+    function generateExercises() {
+      scoreBanner.classList.remove('show');
+      container.innerHTML = '';
+      bankTilesEl.innerHTML = '';
+      state.exercises = [];
+      state.selectedTileId = null;
+
+      const usedPairs = new Set();
+      const neededNumbers = [];
+
+      for (let i = 0; i < state.count; i++) {
+        const type = (i % 2 === 0) ? 'observe' : 'build';
+        let rows, cols, key;
+        let attempts = 0;
+
+        do {
+          rows = randInt(2, state.maxFactor);
+          cols = randInt(2, state.maxFactor);
+          key = `${type}-${rows}x${cols}`;
+          attempts++;
+        } while (usedPairs.has(key) && attempts < 30);
+
+        usedPairs.add(key);
+
+        const total = rows * cols;
+        const emoji = EMOJIS[i % EMOJIS.length];
+        const gridSize = Math.max(state.maxFactor, 6);
+
+        if (type === 'observe') {
+          if (state.showRepeatedSum) {
+            for (let r = 0; r < rows; r++) neededNumbers.push(cols);
+            neededNumbers.push(total);
+          }
+          neededNumbers.push(rows, cols, total);
+        } else {
+          neededNumbers.push(total);
+        }
+
+        const exercise = {
+          id: i,
+          type,
+          rows,
+          cols,
+          total,
+          emoji,
+          gridSize,
+          selectedCells: new Set()
+        };
+
+        state.exercises.push(exercise);
+        renderExerciseCard(exercise, i + 1);
+      }
+
+      const cards = Array.from(container.children);
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        container.appendChild(cards[j]);
+      }
+      Array.from(container.children).forEach((card, idx) => {
+        const numSpan = card.querySelector('.ex-num');
+        if (numSpan) numSpan.textContent = `Ejercicio ${idx + 1}`;
+      });
+
+      shuffleArray(neededNumbers);
+      neededNumbers.forEach((num, idx) => {
+        const tileId = `tile-${idx}`;
+        const tile = document.createElement('div');
+        tile.className = 'num-tile';
+        tile.dataset.tileId = tileId;
+        tile.dataset.value = num;
+        tile.textContent = num;
+        setupTileTouchAndClick(tile);
+        bankTilesEl.appendChild(tile);
+      });
+
+      updateRemainingBadge();
+    }
+    function setupTileTouchAndClick(tile) {
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      let clone = null;
+      let currentHoverSlot = null;
+
+      tile.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        startX = e.clientX;
+        startY = e.clientY;
+        isDragging = false;
+
+        const onPointerMove = (moveEvent) => {
+          const dx = Math.abs(moveEvent.clientX - startX);
+          const dy = Math.abs(moveEvent.clientY - startY);
+
+          if (!isDragging && (dx > 8 || dy > 8)) {
+            isDragging = true;
+            selectTile(null);
+            clone = document.createElement('div');
+            clone.className = 'floating-clone';
+            clone.textContent = tile.dataset.value;
+            document.body.appendChild(clone);
+          }
+
+          if (isDragging && clone) {
+            clone.style.left = `${moveEvent.clientX}px`;
+            clone.style.top = `${moveEvent.clientY}px`;
+
+            const elemBelow = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
+            const slot = elemBelow && elemBelow.closest('.drop-slot');
+
+            if (currentHoverSlot && currentHoverSlot !== slot) {
+              currentHoverSlot.classList.remove('drag-over');
+            }
+            currentHoverSlot = slot;
+            if (currentHoverSlot) {
+              currentHoverSlot.classList.add('drag-over');
+            }
+          }
+        };
+
+        const onPointerUp = () => {
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+
+          if (clone) {
+            clone.remove();
+            clone = null;
+          }
+
+          if (currentHoverSlot) {
+            currentHoverSlot.classList.remove('drag-over');
+            placeTileInSlot(tile.dataset.tileId, currentHoverSlot);
+            currentHoverSlot = null;
+          } else if (!isDragging) {
+            selectTile(tile.dataset.tileId);
+          }
+        };
+
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+      });
+    }
+
+    function createDropSlot(roleClass, ariaLabel) {
+      return `<div class="drop-slot ${roleClass}" data-value="" data-tile-id="" role="button" tabindex="0" aria-label="${ariaLabel}"></div>`;
+    }
+
+    function renderExerciseCard(ex, number) {
+      const card = document.createElement('article');
+      card.className = 'exercise-card';
+      card.dataset.id = ex.id;
+
+      const isObserve = ex.type === 'observe';
+      const badgeClass = isObserve ? 'badge-observe' : 'badge-build';
+      const badgeText = isObserve ? '👀 Observa y resuelve' : '🎨 Construye el arreglo';
+
+      let leftVisualHTML = '';
+
+      if (isObserve) {
+        let itemsHTML = '';
+        for (let r = 0; r < ex.rows; r++) {
+          for (let c = 0; c < ex.cols; c++) {
+            itemsHTML += `<span class="array-item">${ex.emoji}</span>`;
+          }
+        }
+        leftVisualHTML = `
+          <div class="visual-array" style="grid-template-columns: repeat(${ex.cols}, auto);">
+            ${itemsHTML}
+          </div>`;
+      } else {
+        let cellsHTML = '';
+        for (let r = 0; r < ex.gridSize; r++) {
+          for (let c = 0; c < ex.gridSize; c++) {
+            cellsHTML += `<button type="button" class="grid-cell" data-r="${r}" data-c="${c}" aria-label="Fila ${r + 1}, columna ${c + 1}"></button>`;
+          }
+        }
+        leftVisualHTML = `
+          <div class="build-area">
+            <div class="interactive-grid" style="grid-template-columns: repeat(${ex.gridSize}, 1fr);">
+              ${cellsHTML}
+            </div>
+            <button type="button" class="clear-grid-btn">🧹 Limpiar cuadrícula</button>
+          </div>`;
+      }
+
+      let repeatedSumHTML = '';
+      if (isObserve && state.showRepeatedSum) {
+        let sumSlots = '';
+        for (let r = 0; r < ex.rows; r++) {
+          sumSlots += createDropSlot('sum-slot', `Cantidad en fila ${r + 1}`);
+          if (r < ex.rows - 1) sumSlots += `<span>+</span>`;
+        }
+        repeatedSumHTML = `
+          <div class="math-row">
+            <label>1. Suma iterada (cuántos hay en cada fila):</label>
+            ${sumSlots}
+            <span>=</span>
+            ${createDropSlot('sum-total-slot', 'Total de la suma')}
+          </div>`;
+      }
+      let rightInputsHTML = '';
+      if (isObserve) {
+        rightInputsHTML = `
+          <div class="inputs-area">
+            <p class="prompt-text">Cuenta las filas (acostadas) y las columnas (paradas):</p>
+            ${repeatedSumHTML}
+            <div class="math-row">
+              <label>${state.showRepeatedSum ? '2. Multiplicación:' : 'Completa la multiplicación:'}</label>
+              ${createDropSlot('rows-slot', 'Número de filas')}
+              <span>filas ×</span>
+              ${createDropSlot('cols-slot', 'Número de columnas')}
+              <span>columnas =</span>
+              ${createDropSlot('total-slot', 'Resultado total')}
+            </div>
+            <div class="feedback-box"></div>
+          </div>`;
+      } else {
+        rightInputsHTML = `
+          <div class="inputs-area">
+            <p class="prompt-text">Pinta un arreglo de <span class="highlight-mult">${ex.rows} filas × ${ex.cols} columnas</span> en la cuadrícula.</p>
+            <div class="math-row">
+              <label>¿Cuántos cuadritos pintaste en total?</label>
+              <span>${ex.rows} × ${ex.cols} =</span>
+              ${createDropSlot('total-slot', 'Resultado total')}
+            </div>
+            <div class="feedback-box"></div>
+          </div>`;
+      }
+
+      card.innerHTML = `
+        <div class="card-header">
+          <span class="badge ${badgeClass}"><span class="ex-num">Ejercicio ${number}</span> · ${badgeText}</span>
+          <span class="status-tag"></span>
+        </div>
+        <div class="card-body">
+          ${leftVisualHTML}
+          ${rightInputsHTML}
+        </div>`;
+
+      // Eventos en las casillas (tocar para colocar ficha seleccionada o devolver ficha al banco)
+      card.querySelectorAll('.drop-slot').forEach(slot => {
+        slot.addEventListener('click', () => {
+          if (state.selectedTileId) {
+            placeTileInSlot(state.selectedTileId, slot);
+          } else if (slot.dataset.tileId) {
+            releaseSlotTile(slot);
+            updateRemainingBadge();
+          }
+        });
+      });
+
+      // Eventos para cuadrícula interactiva
+      if (!isObserve) {
+        const grid = card.querySelector('.interactive-grid');
+        const clearBtn = card.querySelector('.clear-grid-btn');
+
+        const toggleCell = (cell, forceState = null) => {
+          if (!cell || !cell.classList.contains('grid-cell')) return;
+          const coord = `${cell.dataset.r},${cell.dataset.c}`;
+          const shouldSelect = forceState !== null ? forceState : !ex.selectedCells.has(coord);
+
+          if (shouldSelect) {
+            ex.selectedCells.add(coord);
+            cell.classList.add('selected');
+          } else {
+            ex.selectedCells.delete(coord);
+            cell.classList.remove('selected');
+          }
+        };
+
+        let isDragging = false;
+        let dragTargetState = true;
+
+        grid.addEventListener('pointerdown', (e) => {
+          const cell = e.target.closest('.grid-cell');
+          if (!cell) return;
+          e.preventDefault();
+          isDragging = true;
+          const coord = `${cell.dataset.r},${cell.dataset.c}`;
+          dragTargetState = !ex.selectedCells.has(coord);
+          toggleCell(cell, dragTargetState);
+        });
+
+        grid.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const elem = document.elementFromPoint(e.clientX, e.clientY);
+          const cell = elem && elem.closest('.grid-cell');
+          if (cell && grid.contains(cell)) {
+            toggleCell(cell, dragTargetState);
+          }
+        });
+
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        clearBtn.addEventListener('click', () => {
+          ex.selectedCells.clear();
+          grid.querySelectorAll('.grid-cell').forEach(c => {
+            c.classList.remove('selected', 'hint-correct');
+          });
+        });
+      }
+
+      container.appendChild(card);
+    }
+
+    function markSlot(slot, isValid) {
+      slot.classList.remove('slot-ok', 'slot-bad');
+      slot.classList.add(isValid ? 'slot-ok' : 'slot-bad');
+    }
+
+    function gradeExercises() {
+      let correctCount = 0;
+
+      state.exercises.forEach((ex) => {
+        const card = container.querySelector(`.exercise-card[data-id="${ex.id}"]`);
+        const statusTag = card.querySelector('.status-tag');
+        const feedbackBox = card.querySelector('.feedback-box');
+
+        card.classList.remove('correct', 'incorrect');
+        feedbackBox.classList.remove('show', 'feedback-ok', 'feedback-bad');
+
+        let allGood = true;
+        let messages = [];
+
+        if (ex.type === 'observe') {
+          if (state.showRepeatedSum) {
+            const sumSlots = card.querySelectorAll('.sum-slot');
+            let sumPartsOk = true;
+            sumSlots.forEach(slot => {
+              const val = Number(slot.dataset.value);
+              const ok = slot.dataset.value !== '' && val === ex.cols;
+              markSlot(slot, ok);
+              if (!ok) sumPartsOk = false;
+            });
+
+            const sumTotalSlot = card.querySelector('.sum-total-slot');
+            const sumTotalOk = sumTotalSlot.dataset.value !== '' && Number(sumTotalSlot.dataset.value) === ex.total;
+            markSlot(sumTotalSlot, sumTotalOk);
+
+            if (!sumPartsOk || !sumTotalOk) {
+              allGood = false;
+              const expectedStr = Array(ex.rows).fill(ex.cols).join(' + ');
+              messages.push(`En la suma iterada son ${ex.rows} filas de ${ex.cols}: <b>${expectedStr} = ${ex.total}</b>.`);
+            }
+          }
+
+          const rowsSlot = card.querySelector('.rows-slot');
+          const colsSlot = card.querySelector('.cols-slot');
+          const totalSlot = card.querySelector('.total-slot');
+
+          const rowsOk = rowsSlot.dataset.value !== '' && Number(rowsSlot.dataset.value) === ex.rows;
+          const colsOk = colsSlot.dataset.value !== '' && Number(colsSlot.dataset.value) === ex.cols;
+          const totalOk = totalSlot.dataset.value !== '' && Number(totalSlot.dataset.value) === ex.total;
+
+          markSlot(rowsSlot, rowsOk);
+          markSlot(colsSlot, colsOk);
+          markSlot(totalSlot, totalOk);
+
+          if (!rowsOk || !colsOk || !totalOk) {
+            allGood = false;
+            messages.push(`La multiplicación correcta es <b>${ex.rows} filas × ${ex.cols} columnas = ${ex.total}</b>.`);
+          }
+        } else {
+          const totalSlot = card.querySelector('.total-slot');
+          const totalOk = totalSlot.dataset.value !== '' && Number(totalSlot.dataset.value) === ex.total;
+          markSlot(totalSlot, totalOk);
+
+          let minR = Infinity, maxR = -Infinity, minC = Infinity, maxC = -Infinity;
+          ex.selectedCells.forEach(coord => {
+            const [r, c] = coord.split(',').map(Number);
+            if (r < minR) minR = r;
+            if (r > maxR) maxR = r;
+            if (c < minC) minC = c;
+            if (c > maxC) maxC = c;
+          });
+
+          const height = ex.selectedCells.size > 0 ? (maxR - minR + 1) : 0;
+          const width = ex.selectedCells.size > 0 ? (maxC - minC + 1) : 0;
+          const isExactRectangle = (
+            ex.selectedCells.size === ex.total &&
+            height === ex.rows &&
+            width === ex.cols
+          );
+
+          card.querySelectorAll('.grid-cell').forEach(cell => {
+            cell.classList.remove('hint-correct');
+            if (!isExactRectangle) {
+              const r = Number(cell.dataset.r);
+              const c = Number(cell.dataset.c);
+              if (r < ex.rows && c < ex.cols) {
+                cell.classList.add('hint-correct');
+              }
+            }
+          });
+
+          if (!isExactRectangle) {
+            allGood = false;
+            messages.push(`Debes pintar un rectángulo completo de <b>${ex.rows} filas hacia abajo × ${ex.cols} columnas hacia la derecha</b> (te marqué un ejemplo con línea punteada).`);
+          }
+          if (!totalOk) {
+            allGood = false;
+            messages.push(`El total correcto de ${ex.rows} × ${ex.cols} es <b>${ex.total}</b>.`);
+          }
+        }
+
+        if (allGood) {
+          correctCount++;
+          card.classList.add('correct');
+          statusTag.textContent = '✅ ¡Excelente!';
+          statusTag.style.color = 'var(--success)';
+          feedbackBox.innerHTML = '¡Todo correcto! Muy bien hecho.';
+          feedbackBox.classList.add('show', 'feedback-ok');
+        } else {
+          card.classList.add('incorrect');
+          statusTag.textContent = '❌ Revisa este';
+          statusTag.style.color = 'var(--error)';
+          feedbackBox.innerHTML = messages.join('<br>');
+          feedbackBox.classList.add('show', 'feedback-bad');
+        }
+      });
+
+      const total = state.exercises.length;
+      const pct = Math.round((correctCount / total) * 100);
+      let stars = '⭐⭐⭐';
+      let sub = '¡Dominaste los arreglos rectangulares!';
+
+      if (pct < 60) {
+        stars = '⭐';
+        sub = 'Revisa las pistas en rojo y vuelve a intentarlo.';
+      } else if (pct < 100) {
+        stars = '⭐⭐';
+        sub = '¡Casi perfecto! Revisa los detalles marcados.';
+      }
+
+      document.getElementById('score-stars').textContent = stars;
+      document.getElementById('score-text').textContent = `Obtuviste ${correctCount} de ${total} correctas`;
+      document.getElementById('score-sub').textContent = sub;
+      scoreBanner.classList.add('show');
+      scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    generateExercises();
+  </script>
+</body>
+</html>

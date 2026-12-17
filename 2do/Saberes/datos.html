@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tablas de Conteo y Pictogramas - 2.º Primaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Tablas de Conteo y Pictogramas</h1>
+      <p class="subtitle">Organiza objetos en tablas y lee gráficas con dibujos</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Valor del dibujo (Pictograma)</span>
+        <div class="btn-group" id="scale-selector">
+          <button type="button" class="option-btn active" data-value="1">Cada dibujo = 1</button>
+          <button type="button" class="option-btn" data-value="2">Cada dibujo = 2</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos datos</button>
+    </section>
+
+    <!-- ACTIVIDAD 1: Tabla de conteo -->
+    <section class="section-box sec-one" id="sec1-box">
+      <div class="section-header">
+        <h2 class="section-title">🧮 Actividad 1: Cuenta y llena la tabla</h2>
+        <p class="section-desc" id="sec1-desc">Cuenta cuántos objetos hay de cada tipo y escribe el total en la tabla.</p>
+      </div>
+
+      <div class="data-box-messy" id="messy-box"></div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Objeto</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="count-table-body"></tbody>
+      </table>
+
+      <div class="items-list" id="sec1-questions"></div>
+    </section>
+
+    <!-- ACTIVIDAD 2: Pictograma -->
+    <section class="section-box sec-two" id="sec2-box">
+      <div class="section-header">
+        <h2 class="section-title" id="picto-title">📈 Actividad 2: Lee el pictograma</h2>
+        <p class="section-desc">Fíjate muy bien en cuánto vale cada dibujo antes de responder.</p>
+      </div>
+
+      <div class="picto-key-banner" id="picto-key"></div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Registro</th>
+          </tr>
+        </thead>
+        <tbody id="picto-table-body"></tbody>
+      </table>
+
+      <div class="items-list" id="sec2-questions"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis respuestas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Teclado fijo inferior 0-9 + Borrar -->
+  <aside class="digit-dock" aria-label="Teclado numérico">
+    <div class="dock-inner">
+      <div class="dock-hint">🔢 Toca una casilla amarilla y escribe el número abajo (usa ⌫ para borrar)</div>
+      <div class="digit-keys-row with-backspace" id="digit-keys-row"></div>
+    </div>
+  </aside>
+
+  <script src="datos.js"></script>
+</body>
+</html>

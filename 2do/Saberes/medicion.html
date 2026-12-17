@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Medición: Longitud, Peso, Capacidad y Tiempo - 2.º Primaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📏 Medición: Longitud, Peso, Capacidad y Tiempo</h1>
+      <p class="subtitle">Lee reglas, relojes y elige la unidad correcta para cada situación</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Ejercicios</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="6">6</button>
+          <button type="button" class="option-btn" data-value="9">9</button>
+          <button type="button" class="option-btn" data-value="12">12</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Tema</span>
+        <div class="btn-group" id="topic-selector">
+          <button type="button" class="option-btn active" data-value="all">Todo mezclado</button>
+          <button type="button" class="option-btn" data-value="length">Regla (cm)</button>
+          <button type="button" class="option-btn" data-value="time">Reloj</button>
+          <button type="button" class="option-btn" data-value="units">Unidades y Peso</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos ejercicios</button>
+    </section>
+
+    <section class="section-box sec-one">
+      <div class="section-header">
+        <h2 class="section-title">⏱️ Observa, mide y responde</h2>
+        <p class="section-desc">
+          Usa el teclado de abajo cuando pida un número y toca los botones para elegir horas o unidades.
+        </p>
+      </div>
+      <div class="items-list" id="meas-list"></div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis respuestas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Teclado fijo inferior 0-9 + Borrar -->
+  <aside class="digit-dock" aria-label="Teclado numérico">
+    <div class="dock-inner">
+      <div class="dock-hint">🔢 Toca una casilla amarilla y escribe el número abajo (usa ⌫ para borrar)</div>
+      <div class="digit-keys-row with-backspace" id="digit-keys-row"></div>
+    </div>
+  </aside>
+
+  <script src="medicion.js"></script>
+</body>
+</html>

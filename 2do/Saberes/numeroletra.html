@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Números hasta el 1,000 - Valor Posicional y Escritura</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔢 Números hasta el 1,000</h1>
+      <p class="subtitle">Coloca cada dígito en su posición y relaciona los números escritos</p>
+    </header>
+
+    <section class="controls-panel" aria-label="Configuración">
+      <div class="control-group">
+        <span class="control-label">Total de ejercicios</span>
+        <div class="btn-group" id="count-selector">
+          <button type="button" class="option-btn active" data-value="7">7</button>
+          <button type="button" class="option-btn" data-value="10">10</button>
+          <button type="button" class="option-btn" data-value="15">15</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Rango de números</span>
+        <div class="btn-group" id="max-selector">
+          <button type="button" class="option-btn" data-value="500">Hasta el 500</button>
+          <button type="button" class="option-btn active" data-value="1000">Hasta el 1,000</button>
+        </div>
+      </div>
+
+      <button type="button" class="new-btn" id="generate-btn">🔄 Nuevos ejercicios</button>
+    </section>
+
+    <!-- SECCIÓN 1: De palabras a cuadrícula posicional (UM - C - D - U) -->
+    <section class="section-box sec-one" id="sec1-box">
+      <div class="section-header">
+        <h2 class="section-title">📖 Sección 1: Forma el número por posición</h2>
+        <p class="section-desc">
+          Lee o escucha el número y coloca cada cifra en <strong>UM</strong> (Unidades de Millar),
+          <strong>C</strong> (Centenas), <strong>D</strong> (Decenas) y <strong>U</strong> (Unidades).
+        </p>
+      </div>
+      <div class="items-list" id="sec1-list"></div>
+    </section>
+
+    <!-- SECCIÓN 2: De número a palabras -->
+    <section class="section-box sec-two" id="sec2-box">
+      <div class="section-header">
+        <h2 class="section-title">✍️ Sección 2: De número a palabras</h2>
+        <p class="section-desc">Observa el número y coloca la tarjeta con su nombre correcto (sobran 3 tarjetas de trampa).</p>
+      </div>
+      <div class="items-list" id="sec2-list"></div>
+      <div class="bank-area">
+        <div class="bank-title">
+          <span>Arrastra el nombre escrito o tócalo y luego toca su cuadro:</span>
+          <span id="sec2-remaining"></span>
+        </div>
+        <div class="tiles-pool" id="sec2-bank"></div>
+      </div>
+    </section>
+
+    <footer class="footer-actions">
+      <button type="button" class="grade-btn" id="grade-btn">✅ Calificar mis respuestas</button>
+
+      <div class="score-banner" id="score-banner" role="status">
+        <div class="score-stars" id="score-stars"></div>
+        <p class="score-text" id="score-text"></p>
+        <p class="subtitle" id="score-sub"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Teclado fijo inferior 0-9 para la Sección 1 -->
+  <aside class="digit-dock" id="digit-dock" aria-label="Teclado de dígitos del 0 al 9">
+    <div class="dock-inner">
+      <div class="dock-hint">🔢 Arrastra un dígito a UM, C, D o U (o toca dígito + casilla · toca una casilla llena para borrarla)</div>
+      <div class="digit-keys-row" id="digit-keys-row"></div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

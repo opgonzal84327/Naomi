@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica de Teclado · 2.º Primaria</title>
+  <link rel="stylesheet" href="teclado.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⌨️ Práctica de Teclado</h1>
+      <p>Usa el teclado de tu computadora para escribir las letras y palabras.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="mode-group">
+        <button type="button" class="mode-btn active" data-mode="guide">1. Teclas guía</button>
+        <button type="button" class="mode-btn" data-mode="letters">2. Todas las letras</button>
+        <button type="button" class="mode-btn" data-mode="spanish">3. Palabras Español</button>
+        <button type="button" class="mode-btn" data-mode="english">4. Palabras Inglés</button>
+      </div>
+      <label class="toggle-help">
+        <input type="checkbox" id="toggle-keyboard-guide" checked />
+        <span>Iluminar tecla en pantalla</span>
+      </label>
+    </div>
+
+    <div class="stats-bar">
+      <span>🎯 Progreso: <strong id="stat-progress">0 / 15</strong></span>
+      <span>⭐ Aciertos: <strong id="stat-hits">0</strong></span>
+      <span>❌ Errores: <strong id="stat-errors">0</strong></span>
+      <button type="button" class="btn-restart" id="btn-restart">🔄 Reiniciar</button>
+    </div>
+
+    <main class="stage-card" id="stage-card">
+      <div class="prompt-emoji" id="prompt-emoji">⌨️</div>
+      <div class="word-display" id="word-display"></div>
+      <div class="feedback-msg" id="feedback-msg">Presiona la tecla iluminada en tu teclado</div>
+    </main>
+
+    <section class="visual-keyboard" id="visual-keyboard" aria-label="Teclado de guía"></section>
+
+    <div class="score-banner" id="score-banner">
+      <div class="score-stars" id="score-stars">⭐⭐⭐</div>
+      <div class="score-text" id="score-text">¡Ronda completada!</div>
+      <div class="score-sub" id="score-sub"></div>
+      <button type="button" class="btn-restart" id="btn-play-again">Jugar otra ronda</button>
+    </div>
+  </div>
+
+  <script src="teclado.js"></script>
+</body>
+</html>

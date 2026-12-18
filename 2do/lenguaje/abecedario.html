@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Abecedario y Orden Alfabético · 2.º Primaria</title>
+  <link rel="stylesheet" href="abecedario.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔤 El Abecedario y Orden Alfabético</h1>
+      <p>Encuentra las letras vecinas y ordena las palabras de la A a la Z.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="count-group">
+        <span class="count-label">Ejercicios por sección:</span>
+        <button type="button" class="count-btn" data-count="3">3</button>
+        <button type="button" class="count-btn active" data-count="5">5</button>
+        <button type="button" class="count-btn" data-count="7">7</button>
+      </div>
+      <button type="button" class="btn-new" id="btn-regenerate">🔄 Nuevos ejercicios</button>
+    </div>
+
+    <h2 class="section-title">1️⃣ Vecinos del Abecedario (Antes y Después)</h2>
+    <div id="neighbors-list"></div>
+
+    <h2 class="section-title">2️⃣ Ordena las palabras alfabéticamente</h2>
+    <div id="words-list"></div>
+
+    <div class="actions-footer">
+      <button type="button" class="btn-grade" id="btn-grade">✅ Calificar todo</button>
+    </div>
+
+    <div class="score-banner" id="score-banner">
+      <div class="score-stars" id="score-stars"></div>
+      <div class="score-text" id="score-text"></div>
+      <div class="score-sub" id="score-sub"></div>
+      <div class="abc-review" id="abc-review">
+        Repaso: A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z
+      </div>
+    </div>
+  </div>
+
+  <script src="abecedario.js"></script>
+</body>
+</html>
